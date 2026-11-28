@@ -67,7 +67,7 @@ Considere novamente \(f(x) = x^2 - 4\). Calculando cada valor (lembre que \((-3)
 
 Agora, em vez de olhar apenas para os números, vamos colocar esses pontos no plano cartesiano.
 
-![Gráfico da função f(x)=x²-4: parábola com vértice em (0, -4) cruzando o eixo x em -2 e 2](parabola-x2-menos-4.png)
+![Gráfico da função f(x)=x²-4: parábola com vértice em (0, -4) cruzando o eixo x em -2 e 2](parabola-x2-menos-4.webp)
 
 Legenda do gráfico:
 
@@ -215,7 +215,7 @@ $$
 
 **Gráfico:** o de \(f^{-1}\) é o espelho do de \(f\) em torno da reta \(y=x\).
 
-![Retas f(x)=2x+1 e sua inversa (x-1)/2, simétricas em relação à reta y igual a x](funcao-inversa.png)
+![Retas f(x)=2x+1 e sua inversa (x-1)/2, simétricas em relação à reta y igual a x](funcao-inversa.webp)
 
 **Inversas importantes:** \(\ln\) é a inversa de \(e^x\); \(\sqrt x\) é a inversa de \(x^2\) (para \(x\ge0\)); \(\operatorname{arcsen}\), \(\arccos\) e \(\operatorname{arctg}\) são inversas de \(\operatorname{sen}\), \(\cos\), \(\operatorname{tg}\) (restritas a trechos onde são injetoras).
 

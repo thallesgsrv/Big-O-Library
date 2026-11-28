@@ -149,7 +149,7 @@ Como `hash` é \(O(1)\), as três operações também são. Parece tudo resolvid
 
 O pedido `9301` também termina em 1, então `hash(9301) = 1`, a mesma posição do `4821`. Pelo nosso `put`, o `9301` **sobrescreve** o `4821` em silêncio: o pedido some. E o `get(4821)` passaria a devolver o pedido `9301`, porque só olhamos o índice e nunca conferimos a chave. Isso tem nome: **colisão**. Na verdade, toda chave que termina em 1 vai para a posição 1.
 
-![Função de hash mod 10: 4821 e 9301 colidem no balde 1, enquanto 7305 vai para o balde 5](hash-colisao.png)
+![Função de hash mod 10: 4821 e 9301 colidem no balde 1, enquanto 7305 vai para o balde 5](hash-colisao.webp)
 
 Temos três caminhos:
 
@@ -182,7 +182,7 @@ Como `4821` e `9301` têm o mesmo **hash** (mas chaves diferentes), eles dividem
 
 A tabela agora é uma lista de listas. Cada balde começa como uma lista vazia, e só cresce quando um pedido entra nele:
 
-![Baldes com listas encadeadas: 4821 e 9301 dividem o balde 1; no pior caso todas as chaves caem no mesmo balde](hash-encadeamento.png)
+![Baldes com listas encadeadas: 4821 e 9301 dividem o balde 1; no pior caso todas as chaves caem no mesmo balde](hash-encadeamento.webp)
 
 ```java
 public class TabelaHash {
@@ -255,6 +255,12 @@ public Pedido remove(int chave) {
 }
 ```
 
+### Veja funcionando
+
+Acompanhe o `put` de cinco chaves (repare no balde 1 recebendo três), depois um `get` que acha a chave, um `get` que não acha e um `remove`. Em cada passo, só o balde calculado pelo hash é percorrido.
+
+{{< viz algoritmo="hash" >}}
+
 ### Quanto custa?
 
 Agora as operações percorrem uma lista, então deixaram de ser \(O(1)\) garantido. Imagina que chegam os pedidos `3141`, `5921`, `2651` e `8981`. Todos terminam em 1, então caem no **mesmo balde**:
@@ -291,7 +297,7 @@ Inserindo `4821`, `9301`, `7305`, `5415` e `8541` numa tabela de 10 posições:
 4. `5415`: `(5 + 0) % 10 = 5`. Ocupada. Com `sondagem = 1`, vai para a posição 6. Livre, ocupa.
 5. `8541`: `hash = 1`. Ocupadas a 1 e a 2. Com `sondagem = 2`, `(1 + 2) % 10 = 3`. Livre, ocupa a posição 3.
 
-![Tabela de 10 posições com 4821, 9301, 8541, 7305 e 5415 após as colisões resolvidas por sondagem linear](hash-enderecamento-aberto.png)
+![Tabela de 10 posições com 4821, 9301, 8541, 7305 e 5415 após as colisões resolvidas por sondagem linear](hash-enderecamento-aberto.webp)
 
 ```text
 posição:  0  1     2     3     4  5     6     7  8  9

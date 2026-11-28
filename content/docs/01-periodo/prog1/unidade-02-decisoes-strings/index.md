@@ -22,7 +22,7 @@ date: 2026-10-06
 - **`if`, `elif` e `else`** escolhem o que executar. Só **um** bloco roda: o primeiro cuja condição for verdadeira.
 - A **indentação** (os espaços no começo da linha) faz parte da sintaxe: ela diz o que está dentro do `if`.
 
-![Fluxograma de if, elif e else: cada condição falsa leva à próxima, e o else fica no final](fluxo-decisao.png)
+![Fluxograma de if, elif e else: cada condição falsa leva à próxima, e o else fica no final](fluxo-decisao.webp)
 
 ## Exemplo
 
@@ -63,7 +63,7 @@ Os parênteses importam: `and` é avaliado antes de `or`, e eles deixam claro o 
 
 Uma imagem mental que ajuda:
 
-![A palavra banana com índices positivos de 0 a 5 e negativos de menos 6 a menos 1](indices-string.png)
+![A palavra banana com índices positivos de 0 a 5 e negativos de menos 6 a menos 1](indices-string.webp)
 
 ## Exemplo: `len` e índices
 

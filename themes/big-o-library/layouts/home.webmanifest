@@ -1,0 +1,15 @@
+{{- $icone := dict "any" (slice (dict "src" ("icons/icon-192.png" | relURL) "sizes" "192x192" "type" "image/png" "purpose" "any") (dict "src" ("icons/icon-512.png" | relURL) "sizes" "512x512" "type" "image/png" "purpose" "any") (dict "src" ("icons/icon-maskable-512.png" | relURL) "sizes" "512x512" "type" "image/png" "purpose" "maskable")) -}}
+{{- $m := dict
+  "name" site.Title
+  "short_name" "o(library)"
+  "description" (site.Params.description | default "")
+  "lang" "pt-BR"
+  "id" ("" | relURL)
+  "start_url" ("" | relURL)
+  "scope" ("" | relURL)
+  "display" "standalone"
+  "background_color" "#0B0F14"
+  "theme_color" "#0B0F14"
+  "icons" ($icone.any)
+-}}
+{{- $m | jsonify (dict "indent" "  ") -}}

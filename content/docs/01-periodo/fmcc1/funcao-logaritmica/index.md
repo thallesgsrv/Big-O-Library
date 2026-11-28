@@ -48,7 +48,7 @@ $$
 
 Graficamente, os dois gráficos são **espelhos** um do outro em relação à reta $y=x$ (a diagonal):
 
-![Gráficos de 2 elevado a x, log base 2 de x e a reta y igual a x como espelho](exp-log-espelho.png)
+![Gráficos de 2 elevado a x, log base 2 de x e a reta y igual a x como espelho](exp-log-espelho.webp)
 
 Isso explica as diferenças de domínio e imagem (o que era entrada vira saída e vice-versa):
 
@@ -74,7 +74,7 @@ Agora para $f(x)=\log_{1/2}x$:
 | --- | --- | --- | --- | --- | --- |
 | $\log_{1/2}x$ | $2$ | $1$ | $0$ | $-1$ | $-2$ |
 
-![Dois gráficos: log base 2 de x crescente e log base 1/2 de x decrescente](log-duas-bases.png)
+![Dois gráficos: log base 2 de x crescente e log base 1/2 de x decrescente](log-duas-bases.webp)
 
 O que o gráfico conta:
 
@@ -115,7 +115,7 @@ O domínio de uma função com logaritmo é o conjunto de $x$ que deixam **tudo 
 
 A assíntota vertical é a reta $x=1$ (a mesma curva do $\log_2x$, **deslocada uma unidade para a direita**).
 
-![Gráficos de log base 2 de (x menos 1) com assíntota x igual a 1, e log base 1/2 de (x menos 5) com assíntota x igual a 5](log-deslocado.png)
+![Gráficos de log base 2 de (x menos 1) com assíntota x igual a 1, e log base 1/2 de (x menos 5) com assíntota x igual a 5](log-deslocado.webp)
 
 ### Esboçando $h(x)=\log_{1/2}(x-5)$
 

@@ -1,0 +1,38 @@
+name: Sugerir ou enviar material
+description: Quer sugerir uma disciplina, um assunto novo ou enviar material sem usar Git?
+title: "[material] "
+labels: ["material"]
+body:
+  - type: input
+    id: disciplina
+    attributes:
+      label: Disciplina e período
+      placeholder: "Ex.: Estruturas de Dados, 3º período"
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: O que você quer fazer?
+      options:
+        - Sugerir um assunto para ser escrito
+        - Enviar um material que eu escrevi
+        - Sugerir uma animação de algoritmo
+        - Sugerir exercícios ou um quiz
+        - Outro
+    validations:
+      required: true
+  - type: textarea
+    id: conteudo
+    attributes:
+      label: Descrição ou material
+      description: Pode colar o texto em Markdown aqui. Material de terceiros entra como link para a fonte original, não como cópia.
+    validations:
+      required: true
+  - type: checkboxes
+    id: aceite
+    attributes:
+      label: Licença
+      options:
+        - label: Concordo em publicar o material próprio sob a licença MIT do projeto.
+          required: true

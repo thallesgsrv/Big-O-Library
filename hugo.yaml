@@ -12,8 +12,23 @@ disableKinds:
   - taxonomy
   - term
 
+mediaTypes:
+  application/manifest+json:
+    suffixes: [webmanifest]
+outputFormats:
+  webmanifest:
+    mediaType: application/manifest+json
+    baseName: manifest
+    isPlainText: true
+    notAlternative: true
+  serviceworker:
+    mediaType: text/javascript
+    baseName: sw
+    isPlainText: true
+    notAlternative: true
+
 outputs:
-  home: [html]
+  home: [html, webmanifest, serviceworker]
   section: [html]
 
 

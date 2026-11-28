@@ -53,7 +53,7 @@ Um **ângulo** é formado por **duas semirretas com a mesma origem** (o *vértic
 
 O **radiano** merece uma explicação especial, porque é a unidade "natural" da matemática (e a que as linguagens de programação usam). **1 radiano** é o ângulo que "abre" um arco **do tamanho do raio**:
 
-![Circunferência com um arco de comprimento igual ao raio r, que corresponde a 1 radiano](radiano.png)
+![Circunferência com um arco de comprimento igual ao raio r, que corresponde a 1 radiano](radiano.webp)
 
 **Quantos radianos cabem numa volta?** O perímetro da circunferência é $P=2\pi r$. Como cada "pedaço" de comprimento $r$ vale 1 radiano, cabem $\dfrac{2\pi r}{r}=2\pi$ radianos. Logo:
 
@@ -140,7 +140,7 @@ Logo $A=45^\circ$, $B=55^\circ$ e $C=80^\circ$.
 
 Aqui mora o coração da trigonometria. Num triângulo com um ângulo reto, os lados têm nomes especiais:
 
-![Triângulo retângulo com hipotenusa, cateto oposto e cateto adjacente ao ângulo theta](triangulo-retangulo.png)
+![Triângulo retângulo com hipotenusa, cateto oposto e cateto adjacente ao ângulo theta](triangulo-retangulo.webp)
 
 - **Hipotenusa (H):** o lado **oposto ao ângulo reto** (é sempre o maior).
 - **Catetos:** os outros dois lados. Eles mudam de nome conforme o ângulo de referência $\theta$ que você escolheu:
@@ -233,7 +233,7 @@ Estes três ângulos aparecem tanto que vale decorar a tabela (ela volta na pág
 
 Um barco avista um farol numa ilha. O ângulo de elevação do topo é $30^\circ$. Depois de se aproximar $200$ m em linha reta, o ângulo passa a $60^\circ$. Qual a altura do farol? (Use $\tan30^\circ=\frac{\sqrt3}3$ e $\tan60^\circ=\sqrt3$.)
 
-![Barco em duas posições vendo o farol, com ângulos de 30 e 60 graus e distância de 200 m entre as posições](barco-farol.png)
+![Barco em duas posições vendo o farol, com ângulos de 30 e 60 graus e distância de 200 m entre as posições](barco-farol.webp)
 
 Chame de $x$ a distância final do barco até o farol e de $h$ a altura. Duas tangentes, uma de cada posição:
 

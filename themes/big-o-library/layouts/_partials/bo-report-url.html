@@ -1,0 +1,4 @@
+{{- /* Link "reportar erro": abre o formulário de issue já com a página e o título preenchidos. */ -}}
+{{- $repo := site.Params.repo | default "https://github.com/thallesgsrv/Big-O-Library" -}}
+{{- $q := querify "template" "erro-no-conteudo.yml" "title" (printf "[erro] %s" .Title) "labels" "conteúdo" "pagina" .Permalink -}}
+{{- return (printf "%s/issues/new?%s" $repo $q) -}}

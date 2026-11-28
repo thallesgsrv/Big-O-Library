@@ -34,7 +34,7 @@ A **complexidade** de um algoritmo diz quanto tempo (ou espaço) ele gasta em fu
 | Quadrático | $O(n^2)$ | cresce mais rápido |
 | Exponencial | $O(2^n)$ | cresce **muito** rápido |
 
-![Curvas de n, n ao quadrado e 2 elevado a n até n igual a 10: a exponencial dispara](crescimentos.png)
+![Curvas de n, n ao quadrado e 2 elevado a n até n igual a 10: a exponencial dispara](crescimentos.webp)
 
 **O exemplo das senhas.** Você quer adivinhar uma senha de $n$ dígitos binários (cada dígito é 0 ou 1). No pior caso, são $2^n$ tentativas:
 
@@ -67,7 +67,7 @@ Por que $a>0$ e $a\ne1$? Se $a=1$, $1^x$ é sempre $1$ (vira função constante,
 
 O comportamento depende de **dois** sinais: o de $P_0$ (para cima ou para baixo do eixo $x$) e o tamanho de $a$ (maior ou menor que 1).
 
-![Quatro gráficos de exponenciais conforme P0 e a](exp-quatro-casos.png)
+![Quatro gráficos de exponenciais conforme P0 e a](exp-quatro-casos.webp)
 
 | $P_0$ | $a$ | Comportamento | Exemplo |
 | --- | --- | --- | --- |

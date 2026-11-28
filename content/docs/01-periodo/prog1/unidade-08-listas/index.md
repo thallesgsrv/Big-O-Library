@@ -136,7 +136,7 @@ b.append(4)
 print(a)       # [1, 2, 3, 4]
 ```
 
-![Duas variáveis apontando para a mesma lista versus uma cópia independente](lista-alias.png)
+![Duas variáveis apontando para a mesma lista versus uma cópia independente](lista-alias.webp)
 
 Para copiar de verdade, crie uma lista nova e preencha:
 

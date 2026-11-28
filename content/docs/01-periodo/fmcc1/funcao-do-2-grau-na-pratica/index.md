@@ -157,7 +157,7 @@ O roteiro é quase sempre o mesmo. Traduza a pergunta para um dos quatro element
 
 A trajetória de uma flecha é $h(t)=-3t^2+12t+6$ (metros, segundos).
 
-![Gráfico da altura da flecha, com linhas em 15 m e 10 m e o topo em 18 m](flecha.png)
+![Gráfico da altura da flecha, com linhas em 15 m e 10 m e o topo em 18 m](flecha.webp)
 
 **a) Ela atinge exatamente 15 m? Quando?** Iguale e leve tudo para um lado:
 
@@ -193,7 +193,7 @@ Um drone faz um movimento parabólico: atinge **25 m** de altura em **2 s** e **
 - Começa no chão: $h(0)=0$, ponto $(0,0)$.
 - Volta ao solo em 4 s: $h(4)=0$, ponto $(4,0)$.
 
-![Parábola do drone passando por (0,0), (2,25) e (4,0)](drone.png)
+![Parábola do drone passando por (0,0), (2,25) e (4,0)](drone.webp)
 
 Com $(0,0)$, já sai $c=0$. Sobram:
 

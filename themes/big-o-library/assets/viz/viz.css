@@ -52,6 +52,10 @@
 .viz .bp{fill:var(--cur);text-anchor:middle;font-family:var(--font-mono);font-size:11px;font-weight:700}
 .viz .cell{fill:var(--bg);stroke:var(--strong);stroke-width:1.5}
 .viz .cell.hi{stroke:var(--hot);stroke-width:3}
+.viz .cell.cur{stroke:var(--cur);stroke-width:3}
+.viz .cell.ok{stroke:var(--ok);stroke-width:3}
+.viz .cell.dim{opacity:.4;stroke-dasharray:4 3}
+.viz .n text.d.bad{fill:var(--hot);font-weight:700}
 .viz .cl{fill:currentColor;text-anchor:middle;font-family:var(--font-mono);font-size:13px}
 .viz .rn{fill:currentColor;fill-opacity:.85;font-family:var(--font-mono);font-size:11px}
 .viz .sep{stroke:var(--hot);stroke-dasharray:4 4;stroke-width:2}

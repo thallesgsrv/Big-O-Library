@@ -140,7 +140,7 @@ Marque os pontos e ligue: sai uma **reta**. Duas coisas definem a cara dela:
 - **$a>0$:** reta **crescente** (sobe da esquerda para a direita).
 - **$a<0$:** reta **decrescente** (desce).
 
-![Dois gráficos de retas: f(x)=2x+1 crescente e f(x)=-3x+4 decrescente, com a raiz e o coeficiente linear marcados](afim-retas.png)
+![Dois gráficos de retas: f(x)=2x+1 crescente e f(x)=-3x+4 decrescente, com a raiz e o coeficiente linear marcados](afim-retas.webp)
 
 > [!WARNING]
 > Nem toda reta é função do 1º grau! Uma reta **horizontal**, como $f(x)=2$, é uma função **constante** (aqui $a=0$, e por isso ela não conta como afim). Toda reta **inclinada** (não horizontal e não vertical) é afim. E a reta vertical? Ela nem é função (lembra do teste da reta vertical?).
@@ -195,7 +195,7 @@ m=\frac{-2-3}{3-(-2)}=\frac{-5}{5}=-1
 y-(-2)=-1\,(x-3)\;\Rightarrow\;y+2=-x+3\;\Rightarrow\;f(x)=-x+1
 $$
 
-![Reta f(x)=-x+1 passando pelos pontos (-2,3) e (3,-2)](afim-dois-pontos.png)
+![Reta f(x)=-x+1 passando pelos pontos (-2,3) e (3,-2)](afim-dois-pontos.webp)
 
 **Exemplo 2.** Pontos $(-2,4)$ e $(2,-4)$.
 

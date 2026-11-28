@@ -26,7 +26,7 @@ Ao final você deve conseguir:
 
 Se (1) o primeiro dominó cai e (2) cada dominó que cai derruba o próximo, então **todos** caem.
 
-![Fileira de dominós: o primeiro cai e cada um derruba o próximo](dominos.png)
+![Fileira de dominós: o primeiro cai e cada um derruba o próximo](dominos.webp)
 
 Olha só: a indução não prova um caso de cada vez. Ela garante que a fila de dominós nunca falha, e é isso que vale para todos os números.
 

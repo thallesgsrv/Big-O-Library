@@ -49,7 +49,7 @@ Memória rápida é cara e pequena; memória grande é barata e lenta. Então os
 
 Quando o processador precisa de um dado, ele olha primeiro no cache. Achou? **Cache hit**, rapidinho. Não achou? **Cache miss**, e lá vai ele buscar na RAM, devagar.
 
-![Pirâmide com registradores, cache, RAM e disco: quanto mais perto do processador, mais rápido e menor](hierarquia-memoria.png)
+![Pirâmide com registradores, cache, RAM e disco: quanto mais perto do processador, mais rápido e menor](hierarquia-memoria.webp)
 
 ## O truque do cache: ele traz o vizinho junto
 
@@ -64,7 +64,7 @@ Isso funciona porque os programas costumam seguir duas regras, e o cache aposta 
 
 Um laço que percorre um array em ordem é o sonho do cache: o primeiro acesso dá *miss* e traz 16 inteiros; os 15 seguintes já estão lá, de graça.
 
-![Array com 16 posições dentro de uma linha de cache: o primeiro acesso é miss e os seguintes são hits](linha-de-cache.png)
+![Array com 16 posições dentro de uma linha de cache: o primeiro acesso é miss e os seguintes são hits](linha-de-cache.webp)
 
 ## Experimento: linhas ou colunas?
 

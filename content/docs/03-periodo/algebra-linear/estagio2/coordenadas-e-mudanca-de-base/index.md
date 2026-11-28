@@ -53,7 +53,7 @@ $$
 
 Então \([v]_B = \begin{bmatrix} 3 \\ 2 \end{bmatrix}\). Ou seja, \((5, 1) = 3(1,1) + 2(1,-1)\).
 
-![O vetor (5,1) como 3 vezes (1,1) mais 2 vezes (1,-1), sobre a malha oblíqua da base B](coordenadas-base-b.png)
+![O vetor (5,1) como 3 vezes (1,1) mais 2 vezes (1,-1), sobre a malha oblíqua da base B](coordenadas-base-b.webp)
 
 > [!NOTE]
 > Na base canônica, as coordenadas são os próprios números do vetor: \([(5, 1)]_{\text{can}} = (5, 1)\). Por isso "coordenadas" parecem não fazer nada nessa base: o endereço e o vetor são a mesma lista.

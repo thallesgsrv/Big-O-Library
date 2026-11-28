@@ -1,0 +1,60 @@
+name: Hugo mais recente
+
+# O site está fixado no Hugo 0.165.0 porque versões novas mudaram a marcação das fórmulas (KaTeX/MathML).
+# Este teste roda toda segunda-feira com a versão mais nova do Hugo, para avisar cedo quando der para
+# atualizar (ou quando algo quebrar), em vez de descobrir só quando alguém trocar de versão.
+
+on:
+  schedule:
+    - cron: "0 9 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+jobs:
+  compilar:
+    name: Compilar com o Hugo mais recente
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+
+      - name: Descobrir e instalar o Hugo extended mais recente
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VERSAO="$(gh api repos/gohugoio/hugo/releases/latest --jq '.tag_name' | sed 's/^v//')"
+          echo "HUGO_NOVO=$VERSAO" >> "$GITHUB_ENV"
+          wget -q -O "$RUNNER_TEMP/hugo.deb" "https://github.com/gohugoio/hugo/releases/download/v${VERSAO}/hugo_extended_${VERSAO}_linux-amd64.deb"
+          sudo dpkg -i "$RUNNER_TEMP/hugo.deb"
+          hugo version
+
+      - name: Compilar (falha se o Hugo acusar erro)
+        run: hugo --gc --baseURL / --destination public-novo
+
+      - name: Fórmulas, animações e PWA continuam saindo
+        run: |
+          set -e
+          test -s public-novo/manifest.webmanifest
+          test -s public-novo/sw.js
+          # uma página com fórmulas deve ter a marcação visual do KaTeX
+          grep -rl 'class="katex"' public-novo --include=index.html | head -1 | grep -q .
+          grep -rl 'data-algo=' public-novo --include=index.html | head -1 | grep -q .
+          # o CSS do projeto trata esta classe de fórmula; se o Hugo trocar a marcação, isto avisa
+          COUNT="$(grep -rho 'class="katex-html"' public-novo --include=index.html | wc -l)"
+          echo "blocos katex-html: $COUNT"
+          test "$COUNT" -gt 0
+
+      - name: Abrir issue se falhou
+        if: failure()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TITULO="Hugo ${HUGO_NOVO:-mais recente} quebra o build"
+          if [ -z "$(gh issue list --repo "$GITHUB_REPOSITORY" --state open --search "\"$TITULO\" in:title" --json number --jq '.[0].number')" ]; then
+            gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITULO" \
+              --body "O teste semanal com o Hugo mais recente falhou: $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID. O site continua fixado no Hugo 0.165.0 (veja o README); só atualize depois de corrigir."
+          fi

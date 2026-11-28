@@ -273,12 +273,12 @@ Os algoritmos disponíveis hoje são `selection`, `insertion`, `merge`, `quick`,
 **Imagens e arquivos** ficam na mesma pasta do `index.md` e são referenciados só pelo nome:
 
 ```markdown
-![Árvore binária de busca](arvore-bst.png)
+![Árvore binária de busca](arvore-bst.webp)
 
 [Lista de exercícios 1](lista1.pdf)
 ```
 
-Descreva a imagem no texto alternativo (entre `[ ]`), mantenha imagens abaixo de ~500 KB e dê nomes sem acento e sem espaço aos arquivos.
+Descreva a imagem no texto alternativo (entre `[ ]`), mantenha imagens abaixo de ~500 KB e dê nomes sem acento e sem espaço aos arquivos. Prefira **WebP sem perda** (ou SVG, para diagramas simples) em vez de PNG: fica cerca de 40% menor e a página carrega mais rápido no celular.
 
 ## Modelo para copiar
 

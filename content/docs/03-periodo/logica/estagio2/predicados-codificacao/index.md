@@ -29,7 +29,7 @@ Ao final você deve conseguir:
 
 Boa parte das frases do dia a dia tem uma destas quatro formas, em que $S$ e $P$ são **classes** (conjuntos de objetos):
 
-![As quatro proposições categóricas como diagramas de conjuntos](venn-aeio.png)
+![As quatro proposições categóricas como diagramas de conjuntos](venn-aeio.webp)
 
 | Forma | Frase | Fórmula | Em palavras |
 | --- | --- | --- | --- |

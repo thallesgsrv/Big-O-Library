@@ -103,13 +103,13 @@ Terminologia:
 
 ### Exemplo 1: $p\land(\neg q\lor\neg p)$ é satisfazível?
 
-![Tableau de p ∧ (¬q ∨ ¬p): o ramo p, ¬q fica aberto e o ramo p, ¬p fecha](tableau-exemplo1.png)
+![Tableau de p ∧ (¬q ∨ ¬p): o ramo p, ¬q fica aberto e o ramo p, ¬p fecha](tableau-exemplo1.webp)
 
 O ramo da esquerda tem só $\{p,\neg q\}$ (sem complementares): **aberto**. **Satisfazível.** O modelo vem direto dos literais: $p=V$, $q=F$.
 
 ### Exemplo 2: $(p\lor q)\land(\neg p\land\neg q)$
 
-![Tableau de (p ∨ q) ∧ (¬p ∧ ¬q): os dois ramos fecham, então é insatisfazível](tableau-exemplo2.png)
+![Tableau de (p ∨ q) ∧ (¬p ∧ ¬q): os dois ramos fecham, então é insatisfazível](tableau-exemplo2.webp)
 
 Todos os ramos fecham: **insatisfazível.** Faz sentido: "$p$ ou $q$" e "nem $p$ nem $q$" não convivem.
 

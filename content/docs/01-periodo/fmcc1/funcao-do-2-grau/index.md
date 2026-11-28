@@ -51,7 +51,7 @@ O gráfico é **sempre uma parábola**. Para desenhar uma parábola direito voc�
 3. **Vértice** (o ponto mais alto ou mais baixo)
 4. **Intercepto** (onde corta o eixo $y$)
 
-![Parábola de f(x)=x²-2x-3 com raízes, vértice, intercepto e eixo de simetria marcados](parabola-elementos.png)
+![Parábola de f(x)=x²-2x-3 com raízes, vértice, intercepto e eixo de simetria marcados](parabola-elementos.webp)
 
 ## Os quatro elementos
 
@@ -86,7 +86,7 @@ $$
 x=\frac{-b\pm\sqrt{\Delta}}{2a}
 $$
 
-![Três parábolas: duas raízes, uma raiz e nenhuma raiz](parabola-delta.png)
+![Três parábolas: duas raízes, uma raiz e nenhuma raiz](parabola-delta.webp)
 
 > [!TIP]
 > **Atalhos para equações incompletas** (nem precisa de Bhaskara):
@@ -190,7 +190,7 @@ O que você precisa é de **concavidade + raízes**:
 
 Uma bola chutada tem trajetória $h(t)=-3t^2+9t$, com $t$ em segundos e $h$ em metros.
 
-![Gráfico da altura da bola, subindo até 6,75 m em 1,5 s e caindo ao solo em 3 s](bola.png)
+![Gráfico da altura da bola, subindo até 6,75 m em 1,5 s e caindo ao solo em 3 s](bola.webp)
 
 **a) Quando a bola volta ao solo?** No solo $h=0$:
 

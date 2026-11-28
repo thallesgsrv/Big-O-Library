@@ -84,7 +84,7 @@ Todo computador, sob o controle de um programa, faz quatro coisas:
 > [!TIP]
 > Pense na digestão: entra o alimento (entrada), o estômago trabalha (processamento), o que sobra sai (saída) e parte fica guardada (armazenamento).
 
-![Entrada, processamento e saída em sequência, com o armazenamento ligado ao processamento](quatro-operacoes.png)
+![Entrada, processamento e saída em sequência, com o armazenamento ligado ao processamento](quatro-operacoes.webp)
 
 ## 6. Cursos da área de Computação
 

@@ -27,7 +27,7 @@ Ao final você deve conseguir:
 
 Inserindo `1, 2, 3, 4` numa BST comum, o que acontece:
 
-![Inserindo 1, 2, 3, 4: a BST comum vira uma lista de altura 3 e a AVL fica com altura 2](avl-torta-vs-balanceada.png)
+![Inserindo 1, 2, 3, 4: a BST comum vira uma lista de altura 3 e a AVL fica com altura 2](avl-torta-vs-balanceada.webp)
 
 A **árvore AVL** (de Adelson-Velsky e Landis, os dois autores de 1962) faz exatamente isso. Depois de cada inserção ou remoção, ela confere se ficou torta e, se ficou, **se endireita** com umas manobras chamadas **rotações**. Foi a primeira árvore de busca autobalanceada já inventada.
 
@@ -43,7 +43,7 @@ $$
 
 Uma árvore é AVL se for uma BST e **todo nó** tiver \(fb \in \{-1, 0, +1\}\). Em português: as duas subárvores de qualquer nó diferem em, no máximo, 1 de altura. Usamos a convenção de que subárvore vazia tem altura \(-1\).
 
-![Árvore AVL com fb 0 e árvore desbalanceada com fb igual a menos 2](avl-fator-balanceamento.png)
+![Árvore AVL com fb 0 e árvore desbalanceada com fb igual a menos 2](avl-fator-balanceamento.webp)
 
 ## Por que isso garante \(O(\log n)\)?
 
@@ -65,7 +65,7 @@ Uma **rotação** reorganiza alguns nós para mudar a altura **sem quebrar a reg
 
 **Rotação à direita** em `y` (quando o lado esquerdo está pesado): o filho esquerdo `x` sobe, `y` desce para a direita de `x`, e a subárvore `B`, que estava no meio dos dois, vira filho esquerdo de `y`.
 
-![Rotação à direita em y e rotação à esquerda em x, com as subárvores A, B e C](avl-rotacoes.png)
+![Rotação à direita em y e rotação à esquerda em x, com as subárvores A, B e C](avl-rotacoes.webp)
 
 A ordem dos valores é preservada (\(A < x < B < y < C\)), então continua sendo uma BST. Imagina um galho pesado de um lado: você gira o ponto de apoio e o peso se redistribui. A **rotação à esquerda** é o espelho, na parte de baixo da figura.
 
@@ -140,7 +140,7 @@ private No rotacaoEsquerda(No x) {
 
 Quando um nó chega a \(fb = +2\) ou \(fb = -2\), olhamos **por onde o excesso de altura entrou**. São quatro situações, e em cada desenho abaixo o nó desbalanceado é o do topo.
 
-![Os quatro casos de desbalanceamento da AVL e a árvore resultante de cada correção](avl-quatro-casos.png)
+![Os quatro casos de desbalanceamento da AVL e a árvore resultante de cada correção](avl-quatro-casos.webp)
 
 **Caso 1: esquerda-esquerda.** O peso está no filho esquerdo, e esse filho também pende para a esquerda. Acontece, por exemplo, ao inserir `30, 20, 10`. A correção é uma **rotação à direita** no nó desbalanceado.
 
@@ -289,6 +289,12 @@ public boolean contains(int valor) {
     return false;
 }
 ```
+
+### Veja funcionando
+
+A animação insere `30, 20, 10, 40, 50, 25, 5, 35, 8`. Passe pelos quatro casos (esquerda-esquerda, direita-direita, direita-esquerda e esquerda-direita) e acompanhe o `fb` de cada nó: ele fica laranja quando passa de ±1.
+
+{{< viz algoritmo="avl" >}}
 
 ## Quanto custa?
 

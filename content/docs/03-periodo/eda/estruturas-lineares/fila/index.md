@@ -182,7 +182,11 @@ Mais um `removeFirst()`: o `head` vai para `(1 + 1) % 3 = 2`.
 
 A fila é `"c"` e `"d"`. Estamos tratando o array de forma **circular**: nenhum shift, só o cuidado de usar `% fila.length` sempre que andarmos com `head` ou `tail`.
 
-![Quatro estados de uma fila circular de capacidade 3, com o d voltando para a posição 0](fila-circular.png)
+![Quatro estados de uma fila circular de capacidade 3, com o d voltando para a posição 0](fila-circular.webp)
+
+Execute a animação abaixo e acompanhe o `head` e o `tail`. Repare no `tail` voltando para o índice `0` e, mais adiante, na fila cheia sobrescrevendo o elemento mais antigo.
+
+{{< viz algoritmo="fila" >}}
 
 ### Implementação
 

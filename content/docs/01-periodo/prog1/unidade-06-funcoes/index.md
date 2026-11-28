@@ -61,7 +61,7 @@ print(resultado)  # 14
 
 Acompanhe a pilha (o topo é a linha de cima):
 
-![Seis estados da pilha de chamadas ao executar soma_dobros(3, 4): soma_dobros e dobro entram e saem da pilha até o resultado 14](pilha-de-chamadas.png)
+![Seis estados da pilha de chamadas ao executar soma_dobros(3, 4): soma_dobros e dobro entram e saem da pilha até o resultado 14](pilha-de-chamadas.webp)
 
 Repare que `x` do `dobro` e `a` do `soma_dobros` são pratos diferentes: mesmo que tivessem o mesmo nome, não se misturariam.
 

@@ -49,7 +49,7 @@ A soma sempre é subespaço: se \(u = w_1 + w_2\) e \(u' = w'_1 + w'_2\), então
 
 **Exemplo 3.** Em \(\mathbb{R}^3\), dois planos diferentes pela origem. Eles se encontram numa reta (a interseção), e a soma é o \(\mathbb{R}^3\) inteiro.
 
-![Soma de eixos em R², de eixos em R³ formando o plano z=0, e de dois planos que somam R³ e se cortam numa reta](soma-geometria.png)
+![Soma de eixos em R², de eixos em R³ formando o plano z=0, e de dois planos que somam R³ e se cortam numa reta](soma-geometria.webp)
 
 ## Como calcular na prática
 

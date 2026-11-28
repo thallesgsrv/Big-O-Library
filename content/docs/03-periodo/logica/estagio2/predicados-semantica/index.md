@@ -83,7 +83,7 @@ Agora um modelo com um predicado binário. Símbolos: a constante $\text{joana}$
 
 Para visualizar, desenhamos uma seta $x\to y$ quando $(x,y)$ está na relação:
 
-![Dois modelos para gosta: M1 com todos gostando de a, e M2 com b gostando de a e c gostando de b](modelo-gosta.png)
+![Dois modelos para gosta: M1 com todos gostando de a, e M2 com b gostando de a e c gostando de b](modelo-gosta.webp)
 
 Valor de cada fórmula em $M_1$ (o modelo da esquerda):
 

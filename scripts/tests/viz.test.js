@@ -82,3 +82,46 @@ test('BFS: níveis a partir de A', () => {
   assert.equal(d.C, 1);
   assert.equal(d.F, 1);
 });
+
+test('pilha: esvazia por completo e termina com a exceção do pop em pilha vazia', () => {
+  const st = passos('pilha'), ult = st.at(-1);
+  assert.ok(ult.done && ult.err);
+  assert.ok(ult.cells.every(c => c == null), 'a pilha deveria terminar vazia');
+  assert.equal(new Set(st.map(s => s.cells)).size, st.length, 'pilha: vetores compartilhados entre passos');
+});
+
+test('fila circular: o tail dá a volta no array e a fila termina vazia', () => {
+  const st = passos('fila');
+  assert.ok(st.some(s => /voltou para o começo/.test(s.msg)), 'o tail nunca deu a volta');
+  assert.ok(st.some(s => /sobrescrito/.test(s.msg)), 'não mostrou a fila cheia sobrescrevendo');
+  const ult = st.at(-1);
+  assert.equal(ult.ptr.head, -1);
+  assert.equal(ult.ptr.tail, -1);
+  assert.equal(new Set(st.map(s => s.cells)).size, st.length, 'fila: vetores compartilhados entre passos');
+});
+
+test('tabela hash: colisões no balde 1, busca e remoção corretas', () => {
+  const st = passos('hash');
+  const antes = st.find(s => s.msg.startsWith('get(9301)') === false && s.T[1].length === 3);
+  assert.ok(antes, 'o balde 1 deveria chegar a 3 chaves');
+  const ult = st.at(-1);
+  assert.equal(JSON.stringify(ult.T[1]), '[9301,8541]');
+  assert.equal(JSON.stringify(ult.T[5]), '[7305,5415]');
+  assert.ok(st.some(s => /devolve null/.test(s.msg)), 'a busca por 2651 deveria falhar');
+  assert.equal(new Set(st.map(s => s.T)).size, st.length, 'hash: tabelas compartilhadas entre passos');
+});
+
+test('AVL: os quatro casos aparecem e a árvore final é balanceada e ordenada', () => {
+  const st = passos('avl');
+  for (const caso of ['esquerda-esquerda', 'direita-direita', 'esquerda-direita', 'direita-esquerda']) {
+    assert.ok(st.some(s => s.msg.includes('Caso ' + caso)), 'faltou o caso ' + caso);
+  }
+  const alt = n => (n ? n.h : 0);
+  const emOrdem = n => (n ? [...emOrdem(n.l), n.k, ...emOrdem(n.r)] : []);
+  const confere = n => { if (!n) return; assert.ok(Math.abs(alt(n.l) - alt(n.r)) <= 1, `nó ${n.k} desbalanceado`); assert.equal(n.h, 1 + Math.max(alt(n.l), alt(n.r))); confere(n.l); confere(n.r); };
+  const ult = st.at(-1);
+  confere(ult.tree);
+  assert.equal(emOrdem(ult.tree).join(','), '5,8,10,20,25,30,35,40,50');
+  const comArvore = st.filter(s => s.tree);
+  assert.equal(new Set(comArvore.map(s => s.tree)).size, comArvore.length, 'AVL: árvores compartilhadas entre passos');
+});

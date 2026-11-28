@@ -18,6 +18,9 @@ Toda foto tem `line` (linha do pseudocódigo a destacar) e `msg` (frase que expl
 | *(grafo, padrão)* | grafos, árvores comuns | `dist`, `prev`, `vis` (Set), `pq` (lista de textos), `u`, `v` |
 | `segtree` | árvores de segmentos | `L`, `R`, `sum`, `lz`, `cur`, `take`, `chg`, `op`, `res` |
 | `array` | algoritmos de ordenação (vetores) | `a`, `sorted`, `cur`, `cmp`, `fade`, `rng`, `mid`, `ptr`, `float`, `rows`, `p1`, `p2` |
+| `cells` | pilha e fila em array (células com índices e ponteiros) | `cells`, `ptr`, `hi`, `cur`, `cmp`, `dim`, `err`, `p1`, `p2` |
+| `hash` | tabela hash com encadeamento (baldes e listas) | `T` (lista de listas), `b`, `hot`, `ok`, `p1`, `p2` |
+| `avl` | árvores binárias de busca e AVL | `tree` (`{k, h, l, r}`), `cur`, `hot`, `ok`, `p1`, `p2` |
 
 ### Desenho `array` (ordenação)
 
@@ -37,6 +40,10 @@ Mostra o vetor `a` como barras. Todos os campos abaixo são opcionais, exceto `a
 | `p1`, `p2` (listas de textos) | chips dos painéis laterais (títulos em `t1` e `t2`) |
 
 O vetor de cada passo precisa ser uma cópia (`[...a]`). A altura do desenho se ajusta ao maior número de `rows` entre todos os passos. Exemplos: `selection`, `merge` e `radix` em `viz.js`.
+
+### Estruturas de dados (`cells`, `hash`, `avl`)
+
+Mesma ideia da ordenação: o gerador tira uma "foto" do estado a cada passo, sempre **copiada** (`[...cells]`, `T.map(l => [...l])`, `cl(root)` para a árvore). Exemplos prontos: `pilha`, `fila`, `hash` e `avl` em `viz.js`. Quem usa `cells` pode marcar células fora da estrutura com `dim` (a fila circular usa isso para o que já saiu). Em `avl`, o fator de balanceamento é calculado na hora de desenhar e fica laranja quando passa de ±1. Se o desenho precisar de mais altura, informe `h` na entrada de `ALGOS` (padrão: 300).
 
 Grafos: nós e arestas ficam em `GRAFO`/`LCAG`; opções da entrada: `nw: true` (esconde pesos), `nomin: true` (não destaca o 1º chip do painel), `t1`/`t2` (títulos dos painéis).
 

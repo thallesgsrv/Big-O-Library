@@ -51,7 +51,7 @@ $$
 
 Ou seja, **o cosseno é a "sombra" do ponto no eixo $x$ e o seno é a sombra no eixo $y$**. Esse é o mesmo triângulo retângulo de antes, só que agora a hipotenusa é 1 (então $\operatorname{sen}=CO/1$ e $\cos=CA/1$).
 
-![Ciclo trigonométrico com os ângulos notáveis, o triângulo de 60 graus em destaque e os sinais de seno e cosseno em cada quadrante](ciclo-trigonometrico.png)
+![Ciclo trigonométrico com os ângulos notáveis, o triângulo de 60 graus em destaque e os sinais de seno e cosseno em cada quadrante](ciclo-trigonometrico.webp)
 
 > [!NOTE]
 > Em computação gráfica, é exatamente isto: para posicionar algo a distância $r$ do centro e ângulo $\theta$, use $x=r\cos\theta$ e $y=r\operatorname{sen}\theta$. É assim que um personagem "orbita" ou que um ponteiro de relógio gira. Lembre-se de que as funções da linguagem esperam **radianos**.
@@ -155,7 +155,7 @@ $$
 
 Pitágoras e SOH-CAH-TOA só funcionam em triângulo **retângulo**. Para um triângulo **qualquer**, entram duas leis. Use a notação padrão: o lado $a$ é **oposto** ao ângulo $A$, $b$ ao $B$ e $c$ ao $C$.
 
-![Triângulo qualquer ABC com os lados a, b e c opostos aos vértices A, B e C](triangulo-qualquer.png)
+![Triângulo qualquer ABC com os lados a, b e c opostos aos vértices A, B e C](triangulo-qualquer.webp)
 
 ### Lei dos Senos
 
@@ -230,7 +230,7 @@ O gráfico é a **cossenoide**:
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | $\cos x$ | $1$ | $\frac{\sqrt3}2$ | $\frac{\sqrt2}2$ | $\frac12$ | $0$ | $-1$ | $0$ | $1$ |
 
-![Gráficos da senoide e da cossenoide de menos 2 pi até 2 pi, com os pontos notáveis marcados](seno-e-cosseno.png)
+![Gráficos da senoide e da cossenoide de menos 2 pi até 2 pi, com os pontos notáveis marcados](seno-e-cosseno.webp)
 
 > [!NOTE]
 > **A cossenoide não é uma curva nova:** é a senoide **deslocada** (translação horizontal). Como $\cos x=\operatorname{sen}\!\left(x+\frac\pi2\right)$, o cosseno é o seno adiantado em $\frac\pi2$, ou seja, a senoide empurrada $\frac\pi2$ **para a esquerda**. (Olhando o gráfico: o seno começa em $0$ subindo, e o cosseno começa em $1$, no topo.)
@@ -244,7 +244,7 @@ A **função tangente** é $f(x)=\tan x=\dfrac{\operatorname{sen}x}{\cos x}$.
 - **Imagem:** todo $\mathbb R$ (perto de $\pm\frac\pi2$ ela vai para $\pm\infty$).
 - **Período:** $\pi$ (e **não** $2\pi$): $\tan x=\tan(x+k\pi)$.
 
-![Gráfico da tangentoide com assíntotas verticais em múltiplos ímpares de pi sobre 2](tangentoide.png)
+![Gráfico da tangentoide com assíntotas verticais em múltiplos ímpares de pi sobre 2](tangentoide.webp)
 
 Os pontos de $\tan x=\dfrac{\operatorname{sen}x}{\cos x}$ nos ângulos notáveis: $\tan0=0$, $\tan\frac\pi6=\frac{\sqrt3}3$, $\tan\frac\pi4=1$, $\tan\frac\pi3=\sqrt3$, $\tan\frac{2\pi}3=-\sqrt3$, $\tan\frac{3\pi}4=-1$, $\tan\frac{5\pi}6=-\frac{\sqrt3}3$, $\tan\pi=0$. Em $\frac\pi2$ e $\frac{3\pi}2$: **não existe** (retas tracejadas).
 
@@ -258,7 +258,7 @@ Multiplicar por $2$ **estica** a curva na vertical, **sem** mexer na horizontal:
 - **Imagem:** como $-1\le\operatorname{sen}x\le1$, multiplicando por 2: $-2\le f(x)\le2$, ou seja, $Im=[-2,2]$.
 - **Gráfico:** a senoide, mas com o dobro da altura (essa altura se chama **amplitude**).
 
-![Comparação entre sen x e 2 sen x em um período completo](seno-amplitude.png)
+![Comparação entre sen x e 2 sen x em um período completo](seno-amplitude.webp)
 
 > [!TIP]
 > **Generalizando** (um bônus útil): para $f(x)=A\operatorname{sen}(Bx)$, a **amplitude** é $|A|$ e o **período** é $\dfrac{2\pi}{|B|}$. O $A$ mexe na altura da onda, o $B$ na frequência dela. É a base de som digital: uma nota musical é uma senoide, onde $B$ define o quão aguda ela é.

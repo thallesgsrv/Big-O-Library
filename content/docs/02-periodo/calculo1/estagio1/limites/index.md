@@ -36,7 +36,7 @@ Podemos nos aproximar de \(a\) de dois lados:
 
 Isso dá os **limites laterais**.
 
-![Gráfico de 1 sobre x menos 2 com assíntota vertical em x igual a 2: o lado esquerdo vai a menos infinito e o direito a mais infinito](limite-assintota.png)
+![Gráfico de 1 sobre x menos 2 com assíntota vertical em x igual a 2: o lado esquerdo vai a menos infinito e o direito a mais infinito](limite-assintota.webp)
 
 ## 2. Exemplo: assíntota e laterais diferentes
 

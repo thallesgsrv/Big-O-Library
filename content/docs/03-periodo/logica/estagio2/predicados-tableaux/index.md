@@ -75,7 +75,7 @@ Se $\forall x\,G(x)$ é verdadeira, $G$ vale para **todos**, então vale para qu
 
 Com $\text{casado}(x,y)$: $x$ é casado com $y$, vamos ver se $\exists x\,\exists y\,\text{casado}(x,y)$ tem modelo:
 
-![Tableau de ∃x∃y casado(x,y): cada ∃ usa uma constante nova, t1 e t2](tableau-existencial.png)
+![Tableau de ∃x∃y casado(x,y): cada ∃ usa uma constante nova, t1 e t2](tableau-existencial.webp)
 
 Cada $\exists$ gera uma constante **nova**. Primeiro $t_1$ para o $x$, depois $t_2$ para o $y$. O ramo ficou só com literais e sem contradição: **aberto**, logo a fórmula é **satisfazível**.
 
@@ -165,7 +165,7 @@ Faça o tableaux de $\neg\varphi$: se **todos os ramos fecham**, $\varphi$ é v�
 
 ### Exemplo: $\forall x\,(P(x)\land Q(x))\to\forall x\,P(x)$ é válida?
 
-![Tableau da negação: o ramo fecha com P(a) e ¬P(a)](tableau-valida.png)
+![Tableau da negação: o ramo fecha com P(a) e ¬P(a)](tableau-valida.webp)
 
 O tableau da negação fecha: **a fórmula original é válida**. Intuição: se todo mundo tem $P$ *e* $Q$, todo mundo tem $P$.
 
@@ -204,7 +204,7 @@ Todos os ramos fecham: **válida**.
 
 A volta do exemplo anterior. Vamos ver o que acontece:
 
-![Tableau da negação: o ramo com Q(a) e P(b) fica aberto e dá um contra-exemplo](tableau-contraexemplo.png)
+![Tableau da negação: o ramo com Q(a) e P(b) fica aberto e dá um contra-exemplo](tableau-contraexemplo.webp)
 
 Dois $\exists$ produzem **duas constantes diferentes** ($a$ e $b$). O $\forall$ precisa ser aplicado às duas. O resultado: um ramo aberto com $Q(a)$, $P(b)$, $\neg P(a)$, $\neg Q(b)$.
 
@@ -220,7 +220,7 @@ Conferindo: todo objeto tem $P$ ou $Q$ ($a$ tem $Q$, $b$ tem $P$), mas nem todos
 
 Na proposicional, o tableaux sempre termina: cada regra deixa as fórmulas menores. Em predicados, o $\exists$ pode criar constante nova, e o $\forall$ precisa ser aplicado a ela, o que pode criar outro $\exists$... Veja:
 
-![Tableau de ∀x∃yP(x,y): cada ∃ cria uma constante nova, o ∀ precisa ser aplicado a ela e o processo se repete](tableau-infinito.png)
+![Tableau de ∀x∃yP(x,y): cada ∃ cria uma constante nova, o ∀ precisa ser aplicado a ela e o processo se repete](tableau-infinito.webp)
 
 1. $\forall x\,\exists y\,P(x,y)$ precisa de uma constante: $a$.
 2. Obtemos $\exists y\,P(a,y)$, que cria $b$: $P(a,b)$.

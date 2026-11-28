@@ -43,7 +43,7 @@ $$
 2 \cdot (1, 2) + 1 \cdot (3, 1) = (2 + 3,\; 4 + 1) = (5, 5).
 $$
 
-![O vetor (5,5) obtido como 2 vezes (1,2) mais 1 vez (3,1)](combinacao-linear.png)
+![O vetor (5,5) obtido como 2 vezes (1,2) mais 1 vez (3,1)](combinacao-linear.webp)
 
 ## A pergunta de todo exercício
 
@@ -213,7 +213,7 @@ Em \(\mathbb{R}^3\):
 
 Por exemplo, o plano \(z = x + y\) em \(\mathbb{R}^3\) é gerado por \((1, 0, 1)\) e \((0, 1, 1)\).
 
-![Plano z igual a x mais y em R³, gerado pelos vetores (1,0,1) e (0,1,1)](span-r3.png)
+![Plano z igual a x mais y em R³, gerado pelos vetores (1,0,1) e (0,1,1)](span-r3.webp)
 
 > [!WARNING]
 > **Dois vetores nunca geram \(\mathbb{R}^3\).** No máximo geram um plano. Para gerar \(\mathbb{R}^3\) são necessários pelo menos 3 vetores. Isso responde rápido a perguntas do tipo "todo vetor de \(\mathbb{R}^3\) é combinação linear destes dois?" (a resposta é **não**).

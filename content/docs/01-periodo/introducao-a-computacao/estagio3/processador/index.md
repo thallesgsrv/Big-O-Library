@@ -28,7 +28,7 @@ Os computadores atuais seguem a **arquitetura de von Neumann**: instruções e d
 
 As quatro operações básicas (entrada, processamento, saída, armazenamento) já são conhecidas. O processador cuida do **processamento**.
 
-![Arquitetura de von Neumann: CPU com UC, ULA e registradores, ligada por barramentos à memória principal e à entrada e saída](von-neumann.png)
+![Arquitetura de von Neumann: CPU com UC, ULA e registradores, ligada por barramentos à memória principal e à entrada e saída](von-neumann.webp)
 
 ## 2. A CPU
 

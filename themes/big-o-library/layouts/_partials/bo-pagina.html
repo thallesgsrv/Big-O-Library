@@ -48,6 +48,7 @@
           {{- end -}}
           {{ if and site.Params.editURL.enable .File (not .Params.hideEdit) }}
             <a href="{{ partial "bo-edit-url.html" . }}" target="_blank" rel="noopener">$ editar esta página</a>
+            <a href="{{ partial "bo-report-url.html" . }}" target="_blank" rel="noopener">$ reportar erro</a>
           {{ end }}
         </div>
       </div>

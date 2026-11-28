@@ -65,7 +65,7 @@ $$
 
 Em algum ponto, a tangente é paralela à secante. Consequência: \(f'>0\) num intervalo faz \(f\) crescente; \(f'<0\), decrescente.
 
-![Curva com a secante entre a e b e uma tangente paralela a ela no ponto c](valor-medio.png)
+![Curva com a secante entre a e b e uma tangente paralela a ela no ponto c](valor-medio.webp)
 
 ## 4. Crescimento e concavidade
 
@@ -88,7 +88,7 @@ Em algum ponto, a tangente é paralela à secante. Consequência: \(f'>0\) num i
 2. \(f''<0\) para \(x<1\) (côncava para baixo) e \(f''>0\) para \(x>1\) (para cima).
 3. Inflexão em \(x=1\): \(f(1)=1-3+2=0\), ponto \((1,0)\).
 
-![Gráfico de x³-3x²+2 com máximo local em (0, 2), mínimo local em (2, -2) e inflexão em (1, 0)](concavidade-x3.png)
+![Gráfico de x³-3x²+2 com máximo local em (0, 2), mínimo local em (2, -2) e inflexão em (1, 0)](concavidade-x3.webp)
 
 Até aqui, tranquilo? A primeira derivada diz onde o gráfico sobe e desce; a segunda diz como ele curva. A receita a seguir junta as duas.
 
@@ -103,7 +103,7 @@ Até aqui, tranquilo? A primeira derivada diz onde o gráfico sobe e desce; a se
 
 **Exemplo 4 (completo).** Esboçar \(f(x)=x^4-4x^3+10\).
 
-![Gráfico de x⁴-4x³+10 com mínimo em (3, -17) e inflexões em (0, 10) e (2, -6)](esboco-x4.png)
+![Gráfico de x⁴-4x³+10 com mínimo em (3, -17) e inflexões em (0, 10) e (2, -6)](esboco-x4.webp)
 
 **Intercepto:** \(f(0)=10\).
 

@@ -32,7 +32,7 @@ Pense em dois conjuntos: as **frutas** $F=\{\text{morango, banana, laranja, uva}
 - **P: cor predominante da fruta.** Cada fruta liga a uma cor só.
 - **T: todas as cores que a fruta pode ter.** Uva pode ser roxa ou verde, banana pode ser amarela ou (passada) marrom.
 
-![Dois diagramas de setas: à esquerda cada fruta tem uma seta, à direita uva e banana têm duas setas](diagrama-funcoes.png)
+![Dois diagramas de setas: à esquerda cada fruta tem uma seta, à direita uva e banana têm duas setas](diagrama-funcoes.webp)
 
 Repare no que muda: em P, **cada fruta sai com exatamente uma seta**. Em T, algumas frutas saem com duas. Essa diferença é a definição de função.
 
@@ -123,7 +123,7 @@ Quando entradas e saídas são números reais, dá para **desenhar** a função.
 
 Exemplo: $A=\{1,\dots,6\}$, $B=\{1,\dots,5\}$ e $f=\{(1,2),(2,1),(3,2),(4,4),(5,5),(6,2)\}$. Já $g=\{(1,3),(2,1),(2,4),(3,2),(4,4),(5,5)\}$:
 
-![Dois gráficos de pontos: f tem um ponto por coluna, g tem dois pontos na coluna x igual a 2](grafico-pontos.png)
+![Dois gráficos de pontos: f tem um ponto por coluna, g tem dois pontos na coluna x igual a 2](grafico-pontos.webp)
 
 Em $g$, a coluna $x=2$ tem **dois** pontos: não é função. Em $f$, imagem $=\{1,2,4,5\}$.
 
@@ -131,7 +131,7 @@ Em $g$, a coluna $x=2$ tem **dois** pontos: não é função. Em $f$, imagem $=\
 
 Um jeito rápido de olhar um gráfico e decidir: imagine uma **reta vertical** passando em qualquer $x$ do domínio. Se ela **sempre** corta o gráfico em **um só ponto**, é função. Se em algum lugar corta em 2 ou mais, não é.
 
-![Parábola y igual a x ao quadrado cortada uma vez por uma reta vertical; hipérbole cortada duas vezes](teste-vertical.png)
+![Parábola y igual a x ao quadrado cortada uma vez por uma reta vertical; hipérbole cortada duas vezes](teste-vertical.webp)
 
 - A parábola $y=x^2$ passa no teste: é função.
 - A hipérbole $x^2-y^2=1$ não passa: em $x=2$, tanto $y=\sqrt3$ quanto $y=-\sqrt3$ servem. Não é função de $x$.

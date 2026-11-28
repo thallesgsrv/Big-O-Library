@@ -510,6 +510,141 @@
     yield snap(5, `Não sobrou nenhum candidato: ${alvo} não está no vetor.`, { done: true });
   }
 
+  /* ───── estruturas de dados: pilha, fila circular, tabela hash e AVL ───── */
+  function* pilha() {
+    const cap = 5, el = Array(cap).fill(null); let topo = -1;
+    const snap = (line, msg, x = {}) => ({ line, msg, cells: [...el], ptr: { topo }, dim: new Set(),
+      p1: [`topo = ${topo}`, `tamanho = ${topo + 1}`], p2: [`capacidade = ${cap}`], ...x });
+    const push = function* (v) {
+      yield snap(0, `push("${v}"): a pilha está cheia? tamanho ${topo + 1} < capacidade ${cap}, então há espaço.`);
+      topo++; yield snap(1, `O topo avança para ${topo} (antes de usar o índice: ++topo).`, { ptr: { topo }, hi: new Set([topo]) });
+      el[topo] = v; yield snap(2, `"${v}" é guardado na posição ${topo}. É o novo topo.`, { hi: new Set([topo]) });
+    };
+    const pop = function* () {
+      if (topo < 0) { yield snap(3, 'pop(): a pilha está vazia, então não há o que remover. O método lança uma exceção.', { err: true }); return; }
+      const v = el[topo];
+      yield snap(4, `pop(): guarda o elemento do topo ("${v}") para devolver no final.`, { cur: new Set([topo]) });
+      el[topo] = null; yield snap(5, `A posição ${topo} é limpa (null).`, { cur: new Set([topo]) });
+      topo--; yield snap(6, `O topo volta para ${topo}. O pop devolveu "${v}".`, { ptr: { topo } });
+    };
+    yield snap(0, 'Pilha de capacidade 5 em um array. O topo começa em -1: a pilha está vazia. Último a entrar, primeiro a sair.');
+    for (const v of ['a', 'b', 'c']) yield* push(v);
+    yield snap(7, `peek(): devolve "${el[topo]}" (posição ${topo}) sem remover. Nada muda.`, { cur: new Set([topo]) });
+    yield* pop();
+    yield* push('d');
+    yield* pop(); yield* pop(); yield* pop();
+    yield snap(3, 'Tentamos mais um pop() com a pilha vazia: topo = -1. Sem a verificação, leríamos elementos[-1] e o programa quebraria.', { err: true, done: true });
+  }
+
+  function* filaCircular() {
+    const cap = 3, f = Array(cap).fill(null); let head = -1, tail = -1, size = 0;
+    const live = () => { const s = new Set(); for (let k = 0, i = head; k < size; k++, i = (i + 1) % cap) s.add(i); return s; };
+    const snap = (line, msg, x = {}) => { const lv = live(); return { line, msg, cells: [...f], ptr: { head, tail },
+      dim: new Set(f.map((_, k) => k).filter(k => f[k] != null && !lv.has(k))), p1: [`head = ${head}`, `tail = ${tail}`], p2: [`size = ${size}`, `capacidade = ${cap}`], ...x }; };
+    const add = function* (v) {
+      const cheia = size >= cap;
+      yield snap(0, `addLast("${v}"): ${cheia ? 'a fila está cheia (size = capacidade): o mais antigo vai ser sobrescrito.' : `há espaço (size ${size} < ${cap}).`}`);
+      if (!cheia) { size++; yield snap(1, `size passa a ${size}.`); }
+      else { head = (head + 1) % cap; yield snap(2, `Cheia: head anda para (head + 1) % ${cap} = ${head}, liberando a vaga do mais antigo.`, { cmp: new Set([head]) }); }
+      if (head === -1) { head = 0; yield snap(3, 'Primeira adição: head sai do -1 e vai para 0.', { cmp: new Set([0]) }); }
+      const ant = tail; tail = (tail + 1) % cap;
+      yield snap(4, `tail anda: (${ant} + 1) % ${cap} = ${tail}${ant + 1 >= cap && ant >= 0 ? ' (passou do fim e voltou para o começo!)' : ''}.`, { cmp: new Set([tail]) });
+      f[tail] = v; yield snap(5, `"${v}" é guardado na posição ${tail}.`, { hi: new Set([tail]) });
+    };
+    const rem = function* () {
+      if (size === 0) { yield snap(6, 'removeFirst(): fila vazia, lança exceção.', { err: true }); return; }
+      const v = f[head];
+      yield snap(7, `removeFirst(): guarda o elemento do início ("${v}", posição ${head}).`, { cur: new Set([head]) });
+      if (head === tail) { head = -1; tail = -1; size--; yield snap(8, `Era o único elemento: head e tail voltam a -1 e a fila fica vazia. Devolve "${v}".`); }
+      else { const ant = head; head = (head + 1) % cap; size--; yield snap(9, `head anda: (${ant} + 1) % ${cap} = ${head}. size = ${size}. Devolve "${v}". Nenhum elemento foi deslocado: custo O(1).`, { cmp: new Set([head]) }); }
+    };
+    yield snap(0, 'Fila circular de capacidade 3. head e tail começam em -1: a fila está vazia. Primeiro a entrar, primeiro a sair, usando o resto da divisão para dar a volta no array.');
+    for (const v of ['a', 'b', 'c']) yield* add(v);
+    yield* rem(); yield* add('d'); yield* rem(); yield* add('e'); yield* add('f');
+    yield* rem(); yield* rem(); yield* rem();
+    yield snap(8, 'Fila vazia de novo. Todas as operações custaram O(1): nenhum shift, só contas com %.', { done: true });
+  }
+
+  function* hash() {
+    const m = 10, T = Array.from({ length: m }, () => []);
+    let cmps = 0, ult = '–';
+    const snap = (line, msg, x = {}) => ({ line, msg, T: T.map(l => [...l]), p1: [`último hash: ${ult}`, `baldes: ${m}`], p2: [`comparações: ${cmps}`, `chaves: ${T.reduce((s, l) => s + l.length, 0)}`], ...x });
+    const hh = k => k % m;
+    const put = function* (k) {
+      const b = hh(k); ult = `${k} % ${m} = ${b}`;
+      yield snap(0, `put(${k}): hash = ${k} % ${m} = ${b}. Vamos ao balde ${b}.`, { b });
+      for (const x of T[b]) { cmps++; yield snap(2, `Compara ${x} com ${k}: chaves diferentes (mesmo balde, chaves distintas: é uma colisão).`, { b, hot: x }); }
+      T[b].push(k);
+      yield snap(4, `Chave nova: ${k} entra no fim da lista do balde ${b}.${T[b].length > 1 ? ` Agora o balde tem ${T[b].length} chaves.` : ''}`, { b, ok: k });
+    };
+    const get = function* (k) {
+      const b = hh(k); ult = `${k} % ${m} = ${b}`;
+      yield snap(5, `get(${k}): hash = ${k} % ${m} = ${b}. Procuramos só no balde ${b}.`, { b });
+      for (const x of T[b]) {
+        cmps++;
+        if (x === k) { yield snap(7, `${x} = ${k}: achamos! Só olhamos ${T[b].indexOf(x) + 1} chave(s), não a tabela inteira.`, { b, ok: x }); return; }
+        yield snap(7, `${x} ≠ ${k}: segue para o próximo da lista.`, { b, hot: x });
+      }
+      yield snap(8, `Fim da lista do balde ${b} sem achar ${k}: devolve null. ${T[b].length ? `Foram ${T[b].length} comparações.` : 'O balde estava vazio: 0 comparações.'}`, { b });
+    };
+    const rem = function* (k) {
+      const b = hh(k); ult = `${k} % ${m} = ${b}`;
+      yield snap(9, `remove(${k}): hash = ${k} % ${m} = ${b}.`, { b });
+      for (let i = 0; i < T[b].length; i++) {
+        const x = T[b][i]; cmps++;
+        if (x === k) { yield snap(10, `${x} = ${k}: achamos na posição ${i} da lista.`, { b, ok: x }); T[b].splice(i, 1); yield snap(10, `${k} é tirado da lista. Os vizinhos se religam.`, { b }); return; }
+        yield snap(10, `${x} ≠ ${k}: segue.`, { b, hot: x });
+      }
+    };
+    yield snap(0, 'Tabela hash com 10 baldes e encadeamento. A função de hash é chave % 10. Cada balde guarda uma lista, então chaves que colidem moram juntas.');
+    for (const k of [4821, 9301, 7305, 5415, 8541]) yield* put(k);
+    yield* get(9301); yield* get(2651); yield* rem(4821);
+    yield snap(0, 'Os baldes 0 a 9 são calculados direto pela chave: o acesso ao balde é O(1). O custo extra é percorrer a lista do balde, que é curta enquanto as chaves se espalham bem.', { done: true });
+  }
+
+  function* avl() {
+    const SEQ = [30, 20, 10, 40, 50, 25, 5, 35, 8];
+    let root = null, rot = 0, chave = '–';
+    const h = n => (n ? n.h : 0), fbOf = n => h(n.l) - h(n.r), upd = n => { n.h = 1 + Math.max(h(n.l), h(n.r)); };
+    const cl = n => (n ? { k: n.k, h: n.h, l: cl(n.l), r: cl(n.r) } : null);
+    const snap = (line, msg, x = {}) => ({ line, msg, tree: cl(root), p1: [`inserindo: ${chave}`], p2: [`altura da árvore: ${h(root)}`, `rotações: ${rot}`], ...x });
+    const rotR = y => { const x = y.l; y.l = x.r; x.r = y; upd(y); upd(x); return x; };
+    const rotL = x => { const y = x.r; x.r = y.l; y.l = x; upd(x); upd(y); return y; };
+    const relink = (path, i, sub) => { if (i === 0) root = sub; else if (path[i - 1].l === path[i]) path[i - 1].l = sub; else path[i - 1].r = sub; };
+    function* ins(k) {
+      chave = k; const path = []; let cur = root;
+      yield snap(0, `Inserir ${k}. Primeiro, como numa árvore binária de busca: descemos comparando.`);
+      while (cur) {
+        path.push(cur);
+        const esq = k < cur.k;
+        yield snap(esq ? 2 : 3, `${k} ${esq ? '<' : '>'} ${cur.k}: vai para a ${esq ? 'esquerda' : 'direita'}.`, { cur: new Set([cur.k]) });
+        if (esq) { if (!cur.l) break; cur = cur.l; } else { if (!cur.r) break; cur = cur.r; }
+      }
+      const n = { k, h: 1, l: null, r: null };
+      if (!path.length) root = n; else if (k < path[path.length - 1].k) path[path.length - 1].l = n; else path[path.length - 1].r = n;
+      path.push(n);
+      yield snap(1, `Posição livre: ${k} vira uma folha (altura 1).`, { ok: new Set([k]) });
+      for (let i = path.length - 2; i >= 0; i--) {
+        const no = path[i]; upd(no); const fb = fbOf(no);
+        if (Math.abs(fb) <= 1) continue;
+        const pesadoEsq = fb > 1, f = pesadoEsq ? no.l : no.r, ff = fbOf(f);
+        const caso = pesadoEsq ? (ff >= 0 ? 'esquerda-esquerda' : 'esquerda-direita') : (ff <= 0 ? 'direita-direita' : 'direita-esquerda');
+        const lado = x => (x > 0 ? 'esquerda' : x < 0 ? 'direita' : (pesadoEsq ? 'esquerda' : 'direita'));
+        yield snap(5, `Subindo, o nó ${no.k} tem fb = ${fb > 0 ? '+' : ''}${fb}: desbalanceou! O lado ${pesadoEsq ? 'esquerdo' : 'direito'} está pesado e o filho ${f.k} pende para a ${lado(ff)}. Caso ${caso}.`, { hot: new Set([no.k]), bad: new Set([no.k]) });
+        if (caso === 'esquerda-direita') { no.l = rotL(f); rot++; yield snap(6, `Rotação dupla, parte 1: rotação à esquerda em ${f.k}, que transforma o caso em esquerda-esquerda.`, { hot: new Set([f.k]) }); }
+        if (caso === 'direita-esquerda') { no.r = rotR(f); rot++; yield snap(6, `Rotação dupla, parte 1: rotação à direita em ${f.k}, que transforma o caso em direita-direita.`, { hot: new Set([f.k]) }); }
+        const sub = pesadoEsq ? rotR(no) : rotL(no); rot++; relink(path, i, sub);
+        yield snap(6, `Rotação à ${pesadoEsq ? 'direita' : 'esquerda'} em ${no.k}: ${sub.k} sobe e vira a raiz desta subárvore. As alturas voltam a ficar equilibradas.`, { ok: new Set([sub.k]) });
+        for (let j = i - 1; j >= 0; j--) upd(path[j]);
+        break;
+      }
+      yield snap(7, `${k} inserido. Todos os nós têm |fb| ≤ 1 e a altura é ${h(root)}.`, { ok: new Set([k]) });
+    }
+    yield snap(0, 'Árvore AVL: uma árvore de busca em que, para todo nó, as alturas das subárvores diferem em no máximo 1 (fb = altura(esq) − altura(dir)). Vamos inserir ' + SEQ.slice(0, -1).join(', ') + ' e ' + SEQ.at(-1) + '.');
+    for (const k of SEQ) yield* ins(k);
+    yield snap(7, `Pronto: ${SEQ.length} chaves, altura ${h(root)} e ${rot} rotações. Uma BST comum com essas inserções em ordem crescente viraria uma lista; a AVL manteve a altura em O(log n).`, { done: true });
+  }
+
   const ALGOS = {
     dijkstra: {
       t1: 'Fila de prioridade', t2: 'Distâncias', graph: GRAFO, run: () => dijkstra(GRAFO, 'A'),
@@ -600,6 +735,35 @@
       code: [[0,'para cada dígito, do menos significativo ao mais:'],[1,'conta quantos elementos têm cada dígito d: cont[d]++'],
         [1,'cont[i] += cont[i-1] (somas acumuladas)'],[1,'para i de n-1 até 0 (de trás para frente):'],
         [2,'cont[d]--; saida[cont[d]] ← v[i]   (d = dígito de v[i])'],[1,'v ← saida']]
+    },
+    pilha: {
+      kind: 'cells', h: 170, t1: 'Estado', t2: 'Capacidade', run: pilha,
+      code: [[0,'push(x): se a pilha está cheia: lança exceção'],[1,'topo ← topo + 1'],[1,'elementos[topo] ← x'],
+        [0,'pop(): se a pilha está vazia: lança exceção'],[1,'elemento ← elementos[topo]'],[1,'elementos[topo] ← null'],
+        [1,'topo ← topo − 1; devolve elemento'],[0,'peek(): devolve elementos[topo] (sem remover)']]
+    },
+    fila: {
+      kind: 'cells', h: 170, t1: 'Índices', t2: 'Tamanho', run: filaCircular,
+      code: [[0,'addLast(x): se a fila não está cheia:'],[1,'size ← size + 1'],
+        [0,'senão: head ← (head + 1) % capacidade   (sobrescreve o mais antigo)'],[0,'se head = −1: head ← 0'],
+        [0,'tail ← (tail + 1) % capacidade'],[0,'fila[tail] ← x'],
+        [0,'removeFirst(): se size = 0: lança exceção'],[1,'valor ← fila[head]'],
+        [1,'se head = tail: head ← −1; tail ← −1   (ficou vazia)'],[1,'senão: head ← (head + 1) % capacidade; size ← size − 1']]
+    },
+    hash: {
+      kind: 'hash', h: 292, t1: 'Última conta', t2: 'Custo até agora', run: hash,
+      code: [[0,'put(k): b ← k % capacidade   (função de hash)'],[1,'lista ← tabela[b]'],
+        [1,'para cada x na lista: se x = k, atualiza e para'],[1,'(nenhuma chave igual a k na lista)'],[1,'lista.adiciona(k)'],
+        [0,'get(k): b ← k % capacidade; lista ← tabela[b]'],[1,'para cada x na lista:'],[2,'se x = k: devolve x'],[1,'devolve null'],
+        [0,'remove(k): b ← k % capacidade; lista ← tabela[b]'],[1,'para cada x na lista: se x = k, tira da lista e devolve']]
+    },
+    avl: {
+      kind: 'avl', h: 330, t1: 'Operação', t2: 'Árvore', run: avl,
+      code: [[0,'insere(k): desce a partir da raiz'],[1,'ao achar posição livre: cria a folha k (altura 1)'],
+        [1,'se k < no.chave: vai para a esquerda'],[1,'senão: vai para a direita'],
+        [0,'subindo: altura(no) ← 1 + max(altura(esq), altura(dir))'],
+        [1,'fb ← altura(esq) − altura(dir); se |fb| > 1: desbalanceou'],[1,'corrige com rotação simples ou dupla'],
+        [0,'ao final, todo nó tem |fb| ≤ 1']]
     }
   };
 
@@ -609,12 +773,13 @@
     const steps = [...A.run()], g = A.graph;
     const isArr = A.kind === 'array';
     const vmax = isArr ? Math.max(...steps.flatMap(s => s.a).filter(x => x != null)) : 1;
-    const H = isArr ? 216 + Math.max(...steps.map(s => (s.rows || []).length)) * 62 : 300;
+    const H = isArr ? 216 + Math.max(...steps.map(s => (s.rows || []).length)) * 62 : (A.h || 300);
     let i = 0, timer = null;
     const NOMES = { dijkstra: 'Dijkstra', bfs: 'busca em largura', dfs: 'busca em profundidade', segtree: 'árvore de segmentos',
       lazy: 'propagação preguiçosa', lca: 'ancestral comum mais baixo', selection: 'selection sort', insertion: 'insertion sort',
       merge: 'merge sort', quick: 'quick sort', counting: 'counting sort', radix: 'radix sort', bubble: 'bubble sort',
-      heap: 'heap sort', binary: 'busca binária' };
+      heap: 'heap sort', binary: 'busca binária', pilha: 'pilha em array', fila: 'fila circular',
+      hash: 'tabela hash com encadeamento', avl: 'árvore AVL' };
     const nome = NOMES[el.dataset.algo] || el.dataset.algo;
     el.setAttribute('role', 'group');
     el.setAttribute('aria-label', 'Visualização interativa: ' + nome);
@@ -631,7 +796,57 @@
     const $ = s => el.querySelector(s), lis = el.querySelectorAll('.code li');
     const pos = g ? Object.fromEntries(g.nodes.map(n => [n.id, n])) : {};
 
-    function draw() { const s = steps[i]; A.kind === 'segtree' ? drawSeg(s) : isArr ? drawArr(s) : drawGraph(s); common(s); }
+    function draw() {
+      const s = steps[i], D = { segtree: drawSeg, cells: drawCells, hash: drawHash, avl: drawAvl };
+      (D[A.kind] || (isArr ? drawArr : drawGraph))(s); common(s);
+    }
+    const chips2 = l => (l && l.length ? l.map(p => `<span class="chip">${p}</span>`).join('') : '<i>–</i>');
+    const side = s => { $('.t1').textContent = A.t1; $('.t2').textContent = A.t2; $('.pq').innerHTML = chips2(s.p1); $('.dd').innerHTML = chips2(s.p2); };
+    /* vetor com células (pilha e fila circular): cells, ptr, hi/cur/cmp (destaques), dim (fora da fila), err */
+    function drawCells(s) {
+      const n = s.cells.length, slot = Math.min(86, 520 / n), y = 58, ch = 54; let h = '';
+      if (s.err) h += `<text class="bp" style="fill:var(--hot)" x="280" y="30">exceção lançada</text>`;
+      const pm = {};
+      Object.entries(s.ptr || {}).forEach(([nm, k]) => { if (k != null && k >= 0 && k < n) (pm[k] = pm[k] || []).push(nm); });
+      s.cells.forEach((v, k) => {
+        const dim = s.dim && s.dim.has(k);
+        const cls = ['cell', (s.hi && s.hi.has(k)) || (s.cmp && s.cmp.has(k)) ? 'hi' : '', s.cur && s.cur.has(k) ? 'cur' : '', dim ? 'dim' : ''].join(' ');
+        h += `<rect class="${cls}" x="${20 + slot * k + 3}" y="${y}" width="${slot - 6}" height="${ch}" rx="6"/>`;
+        if (v != null) h += `<text class="cl bv ${dim ? 'fade' : ''}" x="${20 + slot * (k + .5)}" y="${y + ch / 2 + 5}">${v}</text>`;
+        h += `<text class="bi" x="${20 + slot * (k + .5)}" y="${y + ch + 16}">${k}</text>`;
+        if (pm[k]) h += `<text class="bp" x="${20 + slot * (k + .5)}" y="${y + ch + 34}">${pm[k].join(',')}</text>`;
+      });
+      $('svg').innerHTML = h; side(s);
+    }
+    /* tabela hash com encadeamento: T (lista de listas), b (balde em foco), hot (chave comparada), ok (chave achada/inserida) */
+    function drawHash(s) {
+      let h = ''; const rh = 26;
+      s.T.forEach((lista, b) => {
+        const y = 12 + b * rh;
+        h += `<rect class="cell ${s.b === b ? 'cur' : ''}" x="20" y="${y}" width="36" height="${rh - 6}" rx="4"/><text class="cl" x="38" y="${y + 14}">${b}</text>`;
+        lista.forEach((k, j) => {
+          const x = 84 + j * 78;
+          h += `<line class="e" x1="${j ? x - 24 : 56}" y1="${y + 10}" x2="${x}" y2="${y + 10}"/>`;
+          h += `<rect class="cell ${s.hot === k ? 'hi' : ''} ${s.ok === k ? 'ok' : ''}" x="${x}" y="${y}" width="54" height="${rh - 6}" rx="4"/><text class="cl" x="${x + 27}" y="${y + 14}">${k}</text>`;
+        });
+      });
+      $('svg').innerHTML = h; side(s);
+    }
+    /* árvore AVL: tree ({k,h,l,r}), cur/hot/ok (conjuntos de chaves) */
+    function drawAvl(s) {
+      const ns = [], hh = n => (n ? n.h : 0);
+      (function walk(n, d) { if (!n) return; walk(n.l, d + 1); n.i = ns.length; n.d = d; ns.push(n); walk(n.r, d + 1); })(s.tree, 0);
+      const sp = Math.min(56, 500 / Math.max(1, ns.length - 1)), X = n => 30 + n.i * sp, Y = n => 34 + n.d * 62; let h = '';
+      if (!ns.length) h = `<text class="w" x="280" y="150">árvore vazia</text>`;
+      ns.forEach(n => [n.l, n.r].forEach(c => { if (c) h += `<line class="e" x1="${X(n)}" y1="${Y(n)}" x2="${X(c)}" y2="${Y(c)}"/>`; }));
+      ns.forEach(n => {
+        const fb = hh(n.l) - hh(n.r);
+        const c = ['n', s.ok && s.ok.has(n.k) ? 'vis' : '', s.cur && s.cur.has(n.k) ? 'cur' : '', s.hot && s.hot.has(n.k) ? 'tgt' : ''].join(' ');
+        h += `<g class="${c}"><circle cx="${X(n)}" cy="${Y(n)}" r="18"/><text class="l" x="${X(n)}" y="${Y(n) + 5}">${n.k}</text>
+          <text class="d ${Math.abs(fb) > 1 ? 'bad' : ''}" x="${X(n)}" y="${Y(n) + 33}">fb=${fb > 0 ? '+' : ''}${fb}</text></g>`;
+      });
+      $('svg').innerHTML = h; side(s);
+    }
     function drawArr(s) {
       const n = s.a.length, slot = Math.min(60, 520 / n), bw = slot * 0.7, base = 170, X = k => 20 + slot * (k + .5);
       const hh = v => 12 + (v / vmax) * 118, fade = s.fade || new Set(), rng = s.rng;

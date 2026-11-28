@@ -91,7 +91,7 @@ O determinante só vale para matriz **quadrada**. Se o número de vetores é dif
 - **Mais vetores do que a dimensão** (por exemplo, 3 vetores em \(\mathbb{R}^2\), ou 4 em \(P_2\)) → **sempre LD**.
 - **Vetores repetidos** → LD.
 
-![Dois vetores na mesma reta (LD) geram só uma reta; dois vetores em direções diferentes (LI) geram o plano todo](dependencia-geometria.png)
+![Dois vetores na mesma reta (LD) geram só uma reta; dois vetores em direções diferentes (LI) geram o plano todo](dependencia-geometria.webp)
 
 ## Polinômios e matrizes: traduza para lista
 

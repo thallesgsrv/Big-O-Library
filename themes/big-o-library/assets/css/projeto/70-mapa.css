@@ -32,7 +32,8 @@
   fill: none;
   stroke: var(--axis);
   stroke-width: 1.5;
-  opacity: 0.55;
+  opacity: 0;
+  pointer-events: none;
   transition:
     opacity 0.2s ease,
     stroke 0.2s ease;
@@ -97,9 +98,6 @@
 }
 .has-sel .bo-m-node:not(.is-sel):not(.is-anc):not(.is-desc) {
   opacity: 0.28;
-}
-.has-sel .bo-m-edge:not(.is-anc):not(.is-desc) {
-  opacity: 0.12;
 }
 .bo-m-panel {
   --c: var(--ac);

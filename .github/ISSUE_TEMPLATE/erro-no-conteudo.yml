@@ -1,0 +1,41 @@
+name: Erro no conteúdo
+description: Achou um erro, uma explicação confusa, um link quebrado ou um gabarito errado? Conte aqui.
+title: "[erro] "
+labels: ["conteúdo"]
+body:
+  - type: input
+    id: pagina
+    attributes:
+      label: Página
+      description: Endereço da página onde está o problema (o botão "reportar erro" do site já preenche isto).
+      placeholder: https://thallesgsrv.github.io/Big-O-Library/docs/...
+    validations:
+      required: true
+  - type: dropdown
+    id: tipo
+    attributes:
+      label: Tipo de problema
+      options:
+        - Erro de conteúdo (conta, definição ou código errado)
+        - Gabarito ou exercício errado
+        - Explicação confusa
+        - Link quebrado
+        - Erro de digitação ou formatação
+        - Animação ou quiz com defeito
+        - Outro
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que está errado?
+      description: Cite o trecho e, se souber, o que seria o certo. Se puder, indique a fonte.
+    validations:
+      required: true
+  - type: textarea
+    id: ambiente
+    attributes:
+      label: Navegador e dispositivo
+      description: "Só preencha se o problema for visual ou de uma animação (ex.: Chrome no Android)."
+    validations:
+      required: false

@@ -117,7 +117,7 @@ $$
 
 Essa soma tem nome: **soma de Riemann** de \(f\) na partição escolhida.
 
-![Partição de [0,1] em 3 partes com os pontos escolhidos e os retângulos de altura f(xᵢ*)](particao-s3.png)
+![Partição de [0,1] em 3 partes com os pontos escolhidos e os retângulos de altura f(xᵢ*)](particao-s3.webp)
 
 ### Um exemplo com números
 
@@ -131,7 +131,7 @@ Para \(f(x)=x^2+1\) em \([0,1]\) com \(n = 3\) partes, \(\Delta x = \tfrac13\) e
 
 Como \(f\) é crescente, o extremo esquerdo **subestima** (retângulos ficam abaixo do gráfico) e o direito **superestima** (retângulos passam do gráfico). O ponto médio compensa um pouco de cada lado, e por isso chega mais perto. Os três valores são aproximações da mesma área, e a área verdadeira (que vamos calcular) é \(\tfrac43\approx1{,}333\).
 
-![Três somas de Riemann com n igual a 3: extremo esquerdo subestima, ponto médio chega mais perto e extremo direito superestima](riemann-tres-escolhas.png)
+![Três somas de Riemann com n igual a 3: extremo esquerdo subestima, ponto médio chega mais perto e extremo direito superestima](riemann-tres-escolhas.webp)
 
 ### Passagem ao limite
 
