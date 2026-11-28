@@ -1,7 +1,8 @@
 (function () {
   var CTA = /^contribui/;
   var roots = document.querySelectorAll('[data-bo-fold]');
-  if (!roots.length) return;
+  var SEM_ROLAGEM = function () { document.documentElement.setAttribute('data-bo-rolagem', 'ok'); };
+  if (!roots.length) { SEM_ROLAGEM(); return; }
   var all = [];
 
   roots.forEach(function (root) {
@@ -40,7 +41,7 @@
       }
     });
   });
-  if (!all.length) return;
+  if (!all.length) { SEM_ROLAGEM(); return; }
 
   function reveal() {
     if (!location.hash) return;
@@ -61,10 +62,25 @@
     all.forEach(function (d, i) { d.open = was[i]; });
   });
 
-  /* Marca como rolável (tabindex + aria) só o que de fato transborda. Medir tudo ao abrir a seção
-     forçava um layout gigante e travava o celular; agora cada item é medido uma vez, quando chega perto da tela. */
-  function marcar(el) {
-    if (el.scrollWidth <= el.clientWidth + 1) return;
+  /* Marca como rolável (tabindex + aria) só o que de fato transborda.
+     O CSS usa content-visibility:auto: o que está fora da tela tem tamanho de reserva, não o real, então
+     só dá para medir o que já foi renderizado. O resto espera num IntersectionObserver e é medido quando
+     chega perto da tela. As leituras de cada lote vêm antes das escritas (um layout só) e os lotes rodam
+     em tempo ocioso, para não travar o celular. */
+  var TEM_CV = typeof Element.prototype.checkVisibility === 'function';
+  function renderizado(el) {
+    if (el.offsetParent === null && getComputedStyle(el).position !== 'fixed') return false; /* seção fechada */
+    return TEM_CV ? el.checkVisibility({ contentVisibilityAuto: true }) : false;
+  }
+  function transborda(el) { return el.scrollWidth > el.clientWidth + 1; }
+  function remover(el) {
+    el.removeAttribute('data-bo-rola');
+    el.removeAttribute('tabindex');
+    el.removeAttribute('role');
+    el.removeAttribute('aria-label');
+  }
+  function aplicar(el) {
+    el.setAttribute('data-bo-rola', '');
     el.tabIndex = 0;
     if (el.tagName === 'TABLE') {
       el.setAttribute('aria-label', el.getAttribute('aria-label') || 'Tabela, role na horizontal para ver tudo');
@@ -74,26 +90,54 @@
     }
   }
   var visto = typeof WeakSet === 'function' ? new WeakSet() : null;
-  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+  var fila = [], agendado = false, LOTE = 40;
+  var ocioso = window.requestIdleCallback || function (f) { return setTimeout(f, 50); };
+  var espera = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
     es.forEach(function (e) {
       if (!e.isIntersecting) return;
-      io.unobserve(e.target);
-      marcar(e.target);
+      espera.unobserve(e.target);
+      if (visto) visto.delete(e.target);
+      requestAnimationFrame(function () { enfileirar([e.target]); });
     });
-  }, { rootMargin: '300px 0px' }) : null;
-  function marcarRolagem(root) {
-    var itens = root.querySelectorAll('table, .katex-display');
+  }, { rootMargin: '0px' }) : null;
+  function pronto() { document.documentElement.setAttribute('data-bo-rolagem', 'ok'); }
+  function processar() {
+    agendado = false;
+    var lote = fila.splice(0, LOTE);
+    var medidas = lote.map(function (el) {
+      if (!renderizado(el)) return null;
+      return transborda(el);
+    });
+    lote.forEach(function (el, i) {
+      if (medidas[i] === true) aplicar(el);
+      else if (medidas[i] === false && el.hasAttribute('data-bo-rola')) remover(el);
+      else if (medidas[i] === null) { if (visto) visto.delete(el); if (espera) espera.observe(el); }
+    });
+    if (fila.length) { agendado = true; ocioso(processar); } else pronto();
+  }
+  function enfileirar(itens) {
     for (var i = 0; i < itens.length; i++) {
       var el = itens[i];
       if (visto) { if (visto.has(el)) continue; visto.add(el); }
-      if (io) io.observe(el); else marcar(el);
+      fila.push(el);
     }
+    if (fila.length) document.documentElement.removeAttribute('data-bo-rolagem');
+    if (fila.length && !agendado) { agendado = true; ocioso(processar); }
+  }
+  function marcarRolagem(root) { enfileirar(root.querySelectorAll('table, .katex-display')); }
+  function remedir() {
+    if (visto) visto = new WeakSet();
+    marcarRolagem(document.querySelector('.content') || document.body);
+    if (!fila.length) pronto();
   }
   all.forEach(function (d) {
     d.addEventListener('toggle', function () { if (d.open) marcarRolagem(d); });
   });
-  var ocioso = window.requestIdleCallback || function (f) { return setTimeout(f, 200); };
   window.addEventListener('load', function () {
-    ocioso(function () { all.forEach(function (d) { if (d.open) marcarRolagem(d); }); });
+    remedir();
+    /* As fontes do KaTeX chegam depois do load e alargam tabelas e equações: medir de novo. */
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(remedir);
   });
+  var tRedim;
+  window.addEventListener('resize', function () { clearTimeout(tRedim); tRedim = setTimeout(remedir, 200); });
 })();

@@ -78,6 +78,12 @@ html {
   display: block;
   max-width: 100%;
   overflow-x: auto;
+  overflow-y: hidden;
+}
+.bo-page .content table:focus-visible {
+  outline: 2px solid var(--ac);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 .bo-page .content pre {
   overflow-x: auto;

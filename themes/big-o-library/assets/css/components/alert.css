@@ -1,5 +1,5 @@
 .hextra-alert {
-  @apply hx:overflow-x-auto hx:mt-6 hx:flex hx:flex-col hx:rounded-lg hx:border hx:py-4 hx:px-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current;
+  @apply hx:mt-6 hx:flex hx:flex-col hx:rounded-lg hx:border hx:py-4 hx:px-4 hx:contrast-more:border-current hx:contrast-more:dark:border-current;
   @apply hx:border-green-200 hx:bg-green-100 hx:text-green-900 hx:dark:border-green-200/30 hx:dark:bg-green-900/30 hx:dark:text-green-200;
 }
 

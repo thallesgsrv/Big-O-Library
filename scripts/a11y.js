@@ -62,11 +62,17 @@ async function main({ executablePath, args = ['--no-sandbox', '--disable-setuid-
       for (const u of urls) {
         const page = await browser.newPage();
         await page.setViewport({ width: 1280, height: 900 });
+        await page.emulateMediaFeatures([{ name: 'prefers-reduced-motion', value: 'reduce' }]);
         await page.evaluateOnNewDocument(t => { try { localStorage.setItem('color-theme', t); } catch (e) { /* sem storage */ } }, tema === 'escuro' ? 'dark' : 'light');
         const resp = await page.goto(base + u, { waitUntil: 'load' });
         if (!resp || resp.status() !== 200) throw new Error(`${u} respondeu ${resp ? resp.status() : 'sem resposta'}; confira SITE_DIR e se o site foi compilado com --baseURL /`);
         await page.evaluate(t => document.documentElement.classList.toggle('dark', t === 'escuro'), tema);
         await page.evaluate(() => document.querySelectorAll('details').forEach(d => { d.open = true; }));
+        await page.addStyleTag({ content: '.bo-sec-body > *, .bo-doc .content details > div > *, .bo-qz-q { content-visibility: visible !important; }' });
+        await page.evaluate(() => window.dispatchEvent(new Event('resize')));
+        await new Promise(r => setTimeout(r, 400));
+        await page.waitForFunction(() => !document.querySelector('[data-bo-fold]') || document.documentElement.getAttribute('data-bo-rolagem') === 'ok', { timeout: 15000 })
+          .catch(() => { log(`! ${u} [${tema}]: a medição de rolagem não terminou em 15 s`); });
         await page.evaluate(axeSrc);
         const r = await page.evaluate(async () => {
           const res = await axe.run(document, { runOnly: { type: 'tag', values: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice'] } });
