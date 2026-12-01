@@ -51,7 +51,7 @@ A ideia surgiu da forma como o professor [João Arthur](https://github.com/joaoa
   <img src=".github/img/animacao.png" alt="Animação do heapsort com pseudocódigo sincronizado, contadores de comparações e trocas e controles de passo" width="560">
 </p>
 
-**Laboratório.** O jogo "Qual a complexidade?", para treinar a identificação da classe Big-O de trechos de código, e um mapa de pré-requisitos que mostra o curso como um grafo.
+**Laboratório.** Um mapa de pré-requisitos que mostra o curso como um grafo e um graficador de funções.
 
 **Conselho dos Sábios.** Professores que contribuíram com material, com uma frase marcante de cada um.
 
@@ -98,9 +98,9 @@ Material de terceiros entra como link para a fonte original, não como cópia. A
 
 ```text
 content/docs/                 materiais: NN-periodo/disciplina/ e optativas/
-content/lab/                  laboratório: jogo de complexidade e mapa de pré-requisitos
+content/lab/                  laboratório: mapa de pré-requisitos e graficador
 content/contribuir.md         guia de escrita publicado no site
-data/                         disciplinas e pré-requisitos, Conselho dos Sábios, trechos do jogo
+data/                         disciplinas e pré-requisitos, Conselho dos Sábios
 themes/big-o-library/         tema: layouts, CSS, motor das animações, busca e fórmulas
 scripts/                      validação, acessibilidade, deploy e testes das animações
 .github/                      guias de contribuição e desenvolvimento, workflows do CI

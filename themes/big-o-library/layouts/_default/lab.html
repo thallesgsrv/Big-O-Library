@@ -6,10 +6,9 @@
       "title" .Title
       "lead" (.Params.summary | default .Params.description)) }}
 
-  <div class="bo-lsh" aria-hidden="true">$ ls -l lab/ <span>&nbsp;&nbsp; # também funciona no Ctrl+K: lab, jogo, mapa</span></div>
+  <div class="bo-lsh" aria-hidden="true">$ ls -l lab/ <span>&nbsp;&nbsp; # também funciona no Ctrl+K: lab, mapa, grafico</span></div>
   <div class="bo-pgrid">
     {{- $cards := slice
-      (dict "slug" "complexidade" "o" "O(?)" "c" "var(--p5)" "n" "Qual a complexidade?" "d" "10 trechos de código. Descubra em qual classe Big-O você mais acerta.")
       (dict "slug" "mapa" "o" "DAG" "c" "var(--p2)" "n" "Mapa de pré-requisitos" "d" "O curso como grafo: clique numa disciplina e veja o caminho até ela.")
       (dict "slug" "graficador" "o" "f(x)" "c" "var(--p8)" "n" "Graficador" "d" "Funções, limites, derivadas, integrais, volumes e superfícies de revolução em 3D.") -}}
     {{- range $cards }}

@@ -76,11 +76,10 @@ hugo new --kind disciplina docs/01-periodo/nome-da-disciplina/index.md
 ```text
 content/docs/                      materiais: NN-periodo/disciplina/ e optativas/
 content/contribuir.md              guia de escrita (publicado no site)
-content/lab/                       laboratório: jogo de complexidade e mapa de pré-requisitos
+content/lab/                       laboratório: mapa de pré-requisitos e graficador
 data/disciplinas.yaml              disciplinas e pré-requisitos do mapa (com ou sem pasta)
 data/extras.yaml                   seções fora dos períodos (optativas e guias) e seus selos
 data/conselho.yaml                 Conselho dos Sábios
-data/jogo.yaml                     trechos do jogo "Qual a complexidade?"
 data/graficador.yaml               exemplos do graficador de funções
 docs/                              guias para quem desenvolve: este arquivo, animações, quiz e pedagógico
 themes/big-o-library/              tema do site (veja o README dentro da pasta)

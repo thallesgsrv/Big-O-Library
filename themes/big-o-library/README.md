@@ -14,7 +14,7 @@ Convenção: o que é do projeto tem prefixo **`bo-`** (parciais, classes CSS, s
 | `_default/single.html` | página de material (usa o parcial `bo-pagina`) |
 | `docs/list.html` | página de uma disciplina ou seção de `content/docs/` |
 | `_default/materiais.html` | índice `/docs` (períodos e extras) |
-| `_default/lab.html`, `jogo.html`, `mapa.html`, `graficador.html` | páginas do laboratório (`content/lab/`) |
+| `_default/lab.html`, `mapa.html`, `graficador.html` | páginas do laboratório (`content/lab/`) |
 | `_default/conselho.html`, `colaboradores.html` | Conselho dos Sábios e colaboradores |
 | `_shortcodes/` | `viz` (animações), `quiz` e `questao`, `fila`, `details` |
 | `_markup/` | como o Markdown vira HTML (código, imagens, links, tabelas, alertas, fórmulas) |
@@ -40,7 +40,7 @@ Os demais (`head`, `navbar`, `sidebar`, `toc`, `footer`, `search`, `scripts/`, `
 ## Dados
 
 - `data/icons.yaml` (neste tema): ícones SVG usados pelo parcial `utils/icon.html`.
-- Dados do conteúdo ficam em `data/` na **raiz do repositório** (`disciplinas`, `extras`, `conselho`, `jogo`, `graficador`).
+- Dados do conteúdo ficam em `data/` na **raiz do repositório** (`disciplinas`, `extras`, `conselho`, `graficador`).
 
 ## Assets (`assets/`)
 

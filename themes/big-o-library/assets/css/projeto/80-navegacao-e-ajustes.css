@@ -42,15 +42,12 @@
   font-size: 9px;
 }
 @media (prefers-reduced-motion: reduce) {
-  .bo-g-opt,
-  .bo-g-bar i,
   .bo-rs-sage,
   .bo-m-node,
   .bo-m-edge,
   .bo-m-chip {
     transition: none !important;
   }
-  .bo-g-opt:hover,
   .bo-rs-sage:hover {
     transform: none;
   }

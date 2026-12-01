@@ -1,4 +1,4 @@
-var SEM_ARG = ['help', 'ls', 'tree', 'pwd', 'whoami', 'fortune', 'sabios', 'jogo', 'mapa', 'grafico', 'lab', 'theme', 'tema', 'clear', 'exit', 'vim'];
+var SEM_ARG = ['help', 'ls', 'tree', 'pwd', 'whoami', 'fortune', 'sabios', 'mapa', 'grafico', 'lab', 'theme', 'tema', 'clear', 'exit', 'vim'];
 var COM_ARG = ['cd', 'cat', 'man', 'sudo', 'rm'];
 var meta = document.querySelector('meta[name="bo-tree"]');
 var TREE = null, loading = null;
@@ -87,7 +87,7 @@ var HELP = [
   ['tree [pasta]', 'mostra a árvore do acervo'],
   ['fortune', 'sorteia uma frase do Conselho dos Sábios'],
   ['sabios', 'lista o Conselho'],
-  ['lab', 'jogo, mapa de pré-requisitos e graficador'],
+  ['lab', 'mapa de pré-requisitos e graficador'],
   ['man <assunto>', 'resumo de uma página'],
   ['theme', 'alterna claro/escuro'],
   ['pwd · whoami · clear · exit', 'o de sempre']
@@ -103,7 +103,7 @@ function runCmd(d, p) {
     case 'pwd':
       return [line('~/big-o-library/docs' + (cur ? '/' + cur : ''))];
     case 'whoami':
-      return [line('estudante · classe de complexidade: ainda calculando…'), link('descobrir a minha classe', 'jogo "Qual a complexidade?"', d.lab + 'complexidade/')];
+      return [line('estudante · classe de complexidade: ainda calculando…')];
     case 'ls': {
       var target = p.arg ? resolve(d, p.arg, cur) : [cur ? find(d, cur) || root(d) : root(d)];
       if (!target.length) return [line('ls: ' + p.arg + ': arquivo ou diretório inexistente', 'is-err')];
@@ -149,11 +149,9 @@ function runCmd(d, p) {
       return d.sabios.map(function (s) { return link(s.n, s.c + (s.t ? ' · ' + s.t : ''), sabioUrl(d, s)); });
     case 'lab':
       return [
-        link('complexidade', 'jogo: qual a complexidade deste código?', d.lab + 'complexidade/'),
         link('mapa', 'grafo de pré-requisitos das disciplinas', d.lab + 'mapa/'),
         link('graficador', 'funções, limites, derivadas, integrais, volumes e superfícies de revolução em 3D', d.lab + 'graficador/')
       ];
-    case 'jogo': return [link('complexidade', 'jogo: qual a complexidade deste código?', d.lab + 'complexidade/')];
     case 'mapa': return [link('mapa', 'grafo de pré-requisitos das disciplinas', d.lab + 'mapa/')];
     case 'grafico': return [link('graficador', 'funções, limites, derivadas, integrais, volumes e superfícies de revolução em 3D', d.lab + 'graficador/')];
     case 'theme': case 'tema':

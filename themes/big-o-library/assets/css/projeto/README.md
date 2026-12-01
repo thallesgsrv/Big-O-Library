@@ -27,7 +27,7 @@ arquivo minificado; no `hugo server` cada arquivo é carregado separado.
 | `40-acessibilidade` | foco visível |
 | `41` a `47` | menu mobile, créditos, leitura no celular, sumário mobile, seções recolhíveis, cookies, impressão, 404 |
 | `50-conselho-mesa`, `51-conselho-cards` | Conselho dos Sábios |
-| `60-jogo`, `70-mapa` | páginas do lab |
+| `70-mapa` | páginas do lab |
 | `80-navegacao-e-ajustes` | progresso de leitura, voltar ao topo, paginação e outros ajustes tardios |
 | `81-polimento` | polimento visual geral |
 | `90-terminal` | janela de terminal e sintaxe de código |
