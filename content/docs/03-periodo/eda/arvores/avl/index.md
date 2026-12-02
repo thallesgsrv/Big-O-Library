@@ -126,8 +126,6 @@ private int balance(No no) {
 
 Nó pendendo ainda respeita a regra \(|balance| \le 1\), só está na iminência de quebrá-la. Desbalanceado quer dizer que o nó **não é raiz de uma AVL** e precisa de rotação.
 
-> **Desafio.** Escreva `boolean estaPendendoEsquerda(No no)`, `boolean estaPendendoDireita(No no)` e `boolean estaBalanceado(No no)` usando o `balance`.
-
 ### Rotações
 
 Uma **rotação** reorganiza alguns nós, mexendo em poucas referências, para mudar a altura **sem quebrar a regra da BST**. Por isso custa \(O(1)\).
