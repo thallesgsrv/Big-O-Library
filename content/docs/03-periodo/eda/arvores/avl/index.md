@@ -25,7 +25,7 @@ Ao final você deve conseguir:
 > [!NOTE]
 > **Antes de começar, ajuda ter à mão:**
 >
-> - a página de [Árvore binária de busca](../arvore-binaria-de-busca/), principalmente a inserção recursiva (Passo 4) e a altura (Passo 6).
+> - a página de [Árvore binária de busca](../arvore-binaria-de-busca/), principalmente a inserção (Passo 3) e a altura (Passo 6).
 
 ## O problema
 
@@ -67,9 +67,9 @@ $$
 
 ## Como manter a árvore balanceada?
 
-### Altura e balance de um nó
+### O nó, agora com pai
 
-Para saber se um nó está balanceado, precisamos da altura das subárvores dele. Nesta página **o nó não guarda altura nenhuma**: ele continua igualzinho ao da BST, só com `valor`, `esq` e `dir`. Quando a gente precisar da altura, calculamos, do mesmo jeito do Passo 6 da BST:
+O nó da AVL é o da BST com **uma referência a mais: o pai**. Ela ajuda em duas coisas: depois de inserir, a gente consegue **subir** da folha até a raiz conferindo o balanceamento, e na rotação fica fácil religar o nó no pai dele. Note que o nó **não guarda altura**: quando precisarmos dela, calculamos.
 
 ```java
 public class ArvoreAVL {
@@ -78,6 +78,7 @@ public class ArvoreAVL {
         int valor;
         No esq;
         No dir;
+        No pai;
 
         No(int valor) {
             this.valor = valor;
@@ -86,34 +87,35 @@ public class ArvoreAVL {
 
     private No raiz;
     private int tamanho;
-
-    private int altura(No no) {
-        if (no == null) {
-            return -1;
-        }
-        return 1 + Math.max(altura(no.esq), altura(no.dir));
-    }
 }
 ```
 
-Sabendo calcular a altura de cada lado, o **balance** de um nó é a diferença entre elas:
+### Altura e balance de um nó
+
+A altura é a mesma do Passo 6 da BST: 1 mais a maior altura entre os filhos, com a árvore vazia valendo \(-1\).
 
 ```java
-private int balance(No no) {
+private int altura(No no) {
     if (no == null) {
-        return 0;
+        return -1;
     }
-    return altura(no.esq) - altura(no.dir);
+    return 1 + Math.max(altura(no.esq), altura(no.dir));
 }
 ```
+
+O **balance** de um nó é a diferença entre a altura do lado esquerdo e a do lado direito:
 
 $$
 balance(no) = altura(esquerda) - altura(direita)
 $$
 
-(Nas figuras, o balance aparece escrito como `fb`.) Essa informação é importante por dois motivos: ela diz se o nó respeita a regra da AVL e ela diz **para que lado** o nó está "pendendo".
+```java
+private int balance(No no) {
+    return altura(no.esq) - altura(no.dir);
+}
+```
 
-Note que **pendendo** não é o mesmo que **desbalanceado**:
+(Nas figuras, o balance aparece escrito como `fb`.) Ele diz se o nó respeita a regra e **para que lado** ele está "pendendo". Note que **pendendo** não é o mesmo que **desbalanceado**:
 
 | `balance` | Situação | Precisa de rotação? |
 |---|---|---|
@@ -122,113 +124,178 @@ Note que **pendendo** não é o mesmo que **desbalanceado**:
 | `-1` | pendendo para a direita | não |
 | `+2` ou `-2` | **desbalanceado** | **sim** |
 
-Nó pendendo ainda respeita a regra \(|balance| \le 1\), só está na iminência de quebrá-la. Desbalanceado quer dizer que o nó **não é raiz de uma AVL** e precisa das rotações.
+Nó pendendo ainda respeita a regra \(|balance| \le 1\), só está na iminência de quebrá-la. Desbalanceado quer dizer que o nó **não é raiz de uma AVL** e precisa de rotação.
+
+> **Desafio.** Escreva `boolean estaPendendoEsquerda(No no)`, `boolean estaPendendoDireita(No no)` e `boolean estaBalanceado(No no)` usando o `balance`.
 
 ### Rotações
 
-Uma **rotação** reorganiza alguns nós, mexendo em poucas referências, para mudar a altura **sem quebrar a regra da BST**. Por isso custa \(O(1)\). Ela é aplicada depois de uma operação que quebrou o balanceamento.
+Uma **rotação** reorganiza alguns nós, mexendo em poucas referências, para mudar a altura **sem quebrar a regra da BST**. Por isso custa \(O(1)\).
 
 **Rotação à direita** em `x` (quando o lado esquerdo está pesado): o filho esquerdo `y` sobe, `x` desce para a direita de `y`, e a subárvore `B`, que estava no meio dos dois, vira filho **esquerdo** de `x`.
 
 ![Rotação à direita e rotação à esquerda, com as subárvores A, B e C](avl-rotacoes.webp)
 
-A ordem dos valores é preservada (\(A < y < B < x < C\)), então continua sendo uma BST. A **rotação à esquerda** é o espelho, na parte de baixo da figura. Como o nó não guarda altura, não há nada para atualizar depois de rodar: só religar as referências e devolver **a nova raiz da subárvore**, para quem chamou religar no pai.
+A ordem dos valores é preservada (\(A < y < B < x < C\)), então continua sendo uma BST. A **rotação à esquerda** é o espelho, na parte de baixo da figura.
+
+Toda rotação precisa de um passo que se repete: o `y` assume o lugar do `x` **perante o pai do `x`**. Se `x` era a raiz, `y` vira a raiz; se era filho esquerdo, `y` vira filho esquerdo; senão, filho direito. Vamos isolar isso num método:
 
 ```java
-private No rotacaoDireita(No x) {
-    No y = x.esq;
-    x.esq = y.dir;      // B passa a ser filho esquerdo de x
-    y.dir = x;          // x desce para a direita de y
-    return y;           // y é a nova raiz desta subárvore
+// y assume o lugar de x perante o pai de x
+private void substituir(No x, No y) {
+    y.pai = x.pai;
+    if (x.pai == null) {
+        raiz = y;
+    } else if (x == x.pai.esq) {
+        x.pai.esq = y;
+    } else {
+        x.pai.dir = y;
+    }
 }
+```
 
-private No rotacaoEsquerda(No x) {
+Agora a rotação à direita, passo a passo:
+
+```java
+private void rotacaoDireita(No x) {
+    No y = x.esq;
+    substituir(x, y);          // 1. y toma o lugar de x
+    x.esq = y.dir;             // 2. B (filho direito de y) vira filho esquerdo de x
+    if (y.dir != null) {
+        y.dir.pai = x;         //    e B passa a ter x como pai
+    }
+    y.dir = x;                 // 3. x desce para a direita de y
+    x.pai = y;                 //    e y passa a ser o pai de x
+}
+```
+
+A rotação à esquerda é o espelho: troque `esq` por `dir` e `dir` por `esq`.
+
+```java
+private void rotacaoEsquerda(No x) {
     No y = x.dir;
-    x.dir = y.esq;      // B passa a ser filho direito de x
-    y.esq = x;          // x desce para a esquerda de y
-    return y;
+    substituir(x, y);
+    x.dir = y.esq;
+    if (y.esq != null) {
+        y.esq.pai = x;
+    }
+    y.esq = x;
+    x.pai = y;
 }
 ```
 
 ## Inserção em árvores AVL
 
-A inserção em AVL **reaproveita a inserção da BST**: a gente desce até achar o lugar e pendura o nó novo como folha. A diferença é o que acontece depois. Ao voltar da recursão, cada nó do caminho confere o próprio *balance* e, se estiver desbalanceado, aplica a rotação certa.
+A inserção em AVL **reaproveita a inserção da BST**: desce até achar o lugar e pendura o nó novo como folha. A diferença é o que vem depois: **subimos pelos pais** conferindo o balance de cada nó e, se algum estiver desbalanceado, aplicamos a rotação certa.
 
 Vamos adotar a seguinte nomenclatura:
 
-- **z**: o nó que acabou de ser inserido;
-- **y**: o filho do lado pesado, no caminho até `z`;
-- **x**: o nó desbalanceado (\(balance = +2\) ou \(-2\)), o avô de `z` no caso mais comum.
+- **z**: o nó que acabou de ser inserido (ou, ao subir, o neto no caminho);
+- **y**: o pai de `z`;
+- **x**: o pai de `y` (o avô de `z`). É o nó que pode estar desbalanceado, com \(balance = +2\) ou \(-2\).
 
-Quando um nó chega a \(+2\) ou \(-2\), olhamos **por onde o excesso de altura entrou**. São quatro casos, e em cada desenho abaixo o nó desbalanceado é o do topo.
+São quatro casos, e em cada desenho abaixo o nó desbalanceado é o do topo.
 
 ![Os quatro casos de desbalanceamento da AVL e a árvore resultante de cada correção](avl-quatro-casos.webp)
 
-**Caso 1: esquerda-esquerda (rotação à direita).** O nó foi inserido à esquerda do filho, e o filho é filho esquerdo de um nó pendendo para a esquerda. Exemplo: inserir `30, 20, 10`. Basta uma **rotação à direita** em `x`.
+**Caso 1: esquerda-esquerda (rotação à direita).** `y` é filho esquerdo de `x`, e `z` é filho esquerdo de `y`. Exemplo: inserir `30, 20, 10`. Basta uma **rotação à direita** em `x`.
 
-**Caso 2: direita-direita (rotação à esquerda).** O espelho: inserir `10, 20, 30`. Basta uma **rotação à esquerda** em `x`.
+**Caso 2: direita-direita (rotação à esquerda).** `y` é filho direito de `x`, e `z` é filho direito de `y`. Exemplo: inserir `10, 20, 30`. Basta uma **rotação à esquerda** em `x`.
 
-**Caso 3: esquerda-direita (rotação à esquerda e depois à direita).** O nó foi inserido à **direita** do filho, e o filho é filho esquerdo de `x`. Exemplo: inserir `30, 10, 20`. Aqui a rotação simples não resolve: só **muda o problema de lugar**, como empurrar um tapete amassado e a dobra aparecer do outro lado. Então primeiro endireitamos `y` com uma rotação à esquerda (o que transforma o caso em esquerda-esquerda) e só depois rodamos `x` à direita. É uma **rotação dupla**.
+**Caso 3: esquerda-direita (rotação à esquerda e depois à direita).** `y` é filho esquerdo de `x`, mas `z` é filho **direito** de `y` (formato de "<"). Exemplo: inserir `30, 10, 20`. Aqui a rotação simples não resolve: só **muda o problema de lugar**, como empurrar um tapete amassado e a dobra aparecer do outro lado. Então primeiro endireitamos com uma rotação à esquerda em `y` (o que transforma o caso em esquerda-esquerda) e só depois rodamos `x` à direita. É uma **rotação dupla**.
 
-**Caso 4: direita-esquerda (rotação à direita e depois à esquerda).** O espelho do anterior: inserir `10, 30, 20`. Rotação à direita em `y` e depois rotação à esquerda em `x`.
+**Caso 4: direita-esquerda (rotação à direita e depois à esquerda).** `y` é filho direito de `x`, mas `z` é filho **esquerdo** de `y`. Exemplo: inserir `10, 30, 20`. Rotação à direita em `y` e depois rotação à esquerda em `x`.
 
-### Como saber qual caso é, sem guardar nada?
+Para reconhecer o caso, basta olhar **o formato do caminho** `x → y → z`:
 
-Como a inserção só acrescenta **um** nó, o valor que acabou de entrar (`valor`) já diz por qual lado o excesso chegou. Em `x`, o `balance` diz o lado pesado, e comparar `valor` com o valor de `y` diz se ele entrou pelo lado de **fora** (casos 1 e 2) ou pelo lado de **dentro** (casos 3 e 4):
-
-| `balance` de `x` | `valor` comparado a `y` | Caso | Correção |
+| `y` é filho de `x` à... | `z` é filho de `y` à... | Caso | Correção |
 |---|---|---|---|
-| \(+2\) | `valor < y.valor` | esquerda-esquerda | rotação à direita em `x` |
-| \(-2\) | `valor > y.valor` | direita-direita | rotação à esquerda em `x` |
-| \(+2\) | `valor > y.valor` | esquerda-direita | rotação à esquerda em `y`, **depois** à direita em `x` |
-| \(-2\) | `valor < y.valor` | direita-esquerda | rotação à direita em `y`, **depois** à esquerda em `x` |
+| esquerda | esquerda | esquerda-esquerda | rotação à direita em `x` |
+| direita | direita | direita-direita | rotação à esquerda em `x` |
+| esquerda | direita | esquerda-direita | rotação à esquerda em `y`, **depois** à direita em `x` |
+| direita | esquerda | direita-esquerda | rotação à direita em `y`, **depois** à esquerda em `x` |
 
-Tudo cabe num método só, o `balancear`. Cada `if` abaixo é uma linha da tabela, e ele devolve a nova raiz da subárvore (que é o próprio `x`, se já estava ok).
+Cada linha da tabela é um `if`:
 
 ```java
-private No balancear(No x, int valor) {
-    int balance = balance(x);
+private void corrigir(No x, No y, No z) {
+    if (y == x.esq) {
+        if (z == y.esq) {
+            rotacaoDireita(x);              // caso 1: esquerda-esquerda
+        } else {
+            rotacaoEsquerda(y);             // caso 3: esquerda-direita
+            rotacaoDireita(x);
+        }
+    } else {
+        if (z == y.dir) {
+            rotacaoEsquerda(x);             // caso 2: direita-direita
+        } else {
+            rotacaoDireita(y);              // caso 4: direita-esquerda
+            rotacaoEsquerda(x);
+        }
+    }
+}
+```
 
-    if (balance > 1) {                           // lado esquerdo pesado
-        if (valor < x.esq.valor) {               // caso 1: esquerda-esquerda
-            return rotacaoDireita(x);
-        }
-        x.esq = rotacaoEsquerda(x.esq);          // caso 3: esquerda-direita
-        return rotacaoDireita(x);
+Falta quem **sobe a árvore** procurando o nó desbalanceado. Começa com `z` o nó novo, `y` o pai e `x` o avô. Se `x` está ok, todo mundo dá um passo para cima (`z` vira o antigo `y`, `y` vira o antigo `x`, e `x` vira o pai dele). Quando achar um `x` desbalanceado, corrige e **pode parar**: em inserção, uma rotação (simples ou dupla) basta para devolver a subárvore à altura que tinha antes.
+
+```java
+private void rebalancear(No novo) {
+    No z = novo;
+    No y = z.pai;
+    if (y == null) {
+        return;                              // só tem a raiz
     }
-    if (balance < -1) {                          // lado direito pesado
-        if (valor > x.dir.valor) {               // caso 2: direita-direita
-            return rotacaoEsquerda(x);
+    No x = y.pai;
+
+    while (x != null) {
+        if (Math.abs(balance(x)) > 1) {      // desbalanceado: balance é +2 ou -2
+            corrigir(x, y, z);
+            return;
         }
-        x.dir = rotacaoDireita(x.dir);           // caso 4: direita-esquerda
-        return rotacaoEsquerda(x);
+        z = y;
+        y = x;
+        x = x.pai;
     }
-    return x;                                    // nivelado ou pendendo: nada a fazer
 }
 ```
 
 ### Juntando tudo: o `add`
 
-É a inserção recursiva da BST (Passo 4) com **uma linha a mais**: na volta de cada chamada, o nó se rebalanceia. Assim a conferência acontece de baixo para cima, do ponto mais fundo até a raiz.
+É o `add` iterativo da BST (Passo 3), só que agora **o nó novo guarda o pai**, e no final chamamos `rebalancear`:
 
 ```java
 public void add(int valor) {
-    raiz = add(raiz, valor);
-}
-
-private No add(No no, int valor) {
-    if (no == null) {
+    if (raiz == null) {
+        raiz = new No(valor);
         tamanho++;
-        return new No(valor);               // achou o lugar: o nó nasce aqui
+        return;
     }
-    if (valor < no.valor) {
-        no.esq = add(no.esq, valor);        // religa o que voltou
-    } else if (valor > no.valor) {
-        no.dir = add(no.dir, valor);
-    } else {
-        return no;                          // duplicado: nada muda
+    No atual = raiz;
+    while (true) {
+        if (valor == atual.valor) {
+            return;                          // repetido: não faz nada
+        }
+        if (valor < atual.valor) {
+            if (atual.esq == null) {         // lugar livre à esquerda
+                atual.esq = new No(valor);
+                atual.esq.pai = atual;
+                tamanho++;
+                rebalancear(atual.esq);      // a única linha nova em relação à BST
+                return;
+            }
+            atual = atual.esq;
+        } else {
+            if (atual.dir == null) {         // lugar livre à direita
+                atual.dir = new No(valor);
+                atual.dir.pai = atual;
+                tamanho++;
+                rebalancear(atual.dir);
+                return;
+            }
+            atual = atual.dir;
+        }
     }
-    return balancear(no, valor);            // a única linha nova em relação à BST
 }
 ```
 
@@ -273,7 +340,7 @@ A animação insere `30, 20, 10, 40, 50, 25, 5, 35, 8`. Passe pelos quatro casos
 
 A altura é sempre \(O(\log n)\), então a inserção desce \(O(\log n)\) níveis, e cada rotação custa \(O(1)\). Isso é o que importa para o formato da árvore.
 
-Existe um preço escondido nesta versão: como o nó **não guarda a altura**, cada chamada de `balance` precisa percorrer as subárvores para calcular. Na raiz, isso é \(O(n)\). Somando os nós do caminho, um `add` desta página custa \(O(n)\) na prática, mesmo a árvore tendo altura \(O(\log n)\). Para chegar em \(O(\log n)\) de verdade, o nó passa a guardar um campo `altura`, atualizado a cada rotação e a cada volta da recursão. É a troca clássica: um `int` a mais por nó para trocar uma recomputação por uma leitura. Nesta página a gente abriu mão disso para o código ficar o mais enxuto possível e a ideia das rotações aparecer sem ruído.
+Existe um preço escondido nesta versão: como o nó **não guarda a altura**, cada chamada de `balance` precisa percorrer as subárvores para calcular. Na raiz, isso é \(O(n)\). Somando os nós do caminho, um `add` desta página custa \(O(n)\) na prática, mesmo a árvore tendo altura \(O(\log n)\). Para chegar em \(O(\log n)\) de verdade, o nó passa a guardar um campo `altura`, atualizado depois de cada rotação e a cada passo da subida pelo pai. É a troca clássica: um `int` a mais por nó para trocar uma recomputação por uma leitura. Nesta página a gente abriu mão disso para o código ficar o mais enxuto possível e a ideia das rotações aparecer sem ruído.
 
 Nos testes, inserir `1..100000` em ordem crescente produziu uma AVL de altura 16 (o \(\log_2\) de 100000 é cerca de 16,6). A BST comum, com míseros 5000 elementos na mesma ordem, já tinha altura 4999.
 
@@ -288,9 +355,9 @@ Hora de colocar a mão na massa. Tente cada exercício sozinho, mesmo que não c
 5. Na versão desta página, por que o `add` ainda não custa \(O(\log n)\), mesmo com a árvore balanceada?
 
 {{< details title="Gabarito" >}}
-1. As inserções `5, 2, 8, 1, 3` não desbalanceiam. Ao inserir o `4` (filho direito do `3`), a raiz `5` fica com a esquerda de altura 2 e a direita de altura 0: \(balance = +2\). O `valor` 4 é maior que o do filho `2`, então é o caso **esquerda-direita**: rotação à esquerda em `2` (o `3` sobe) e depois rotação à direita em `5`. Pré-ordem final: `[3, 2, 1, 5, 4, 8]`.
+1. As inserções `5, 2, 8, 1, 3` não desbalanceiam. Ao inserir o `4` (filho direito do `3`), subimos: o `2` está com balance \(-1\), mas a raiz `5` fica com a esquerda de altura 2 e a direita de altura 0: \(balance = +2\). Aqui `x = 5`, `y = 2` (filho esquerdo de `x`) e `z = 3` (filho direito de `y`): caso **esquerda-direita**: rotação à esquerda em `2` (o `3` sobe) e depois rotação à direita em `5`. Pré-ordem final: `[3, 2, 1, 5, 4, 8]`.
 2. Altura 3. Com \(n = 2^k - 1\) inserções em ordem, a AVL termina perfeita, com altura \(k - 1\); para 15 nós, 3. A raiz é o 8.
-3. Ao inserir o `20` (à esquerda do `30`), a raiz `10` fica com \(balance = -2\), e `20 < 30`: caso **direita-esquerda**. Rotação à direita em `30` (o `20` sobe) e depois rotação à esquerda em `10`. Resultado: `20` na raiz, com `10` e `30` como filhos.
+3. Ao inserir o `20` (à esquerda do `30`), a raiz `10` fica com \(balance = -2\). Aqui `x = 10`, `y = 30` (filho direito de `x`) e `z = 20` (filho esquerdo de `y`): caso **direita-esquerda**. Rotação à direita em `30` (o `20` sobe) e depois rotação à esquerda em `10`. Resultado: `20` na raiz, com `10` e `30` como filhos.
 4. Mínimo \(N(3) = 7\) nós (pela recorrência \(N(h) = 1 + N(h-1) + N(h-2)\)). Máximo: \(2^{4} - 1 = 15\) nós (árvore perfeita).
 5. Porque o nó não guarda a altura: cada `balance` calcula a altura percorrendo a subárvore inteira, e no nó raiz isso visita todos os \(n\) nós. Guardando um campo `altura` no nó, a leitura passa a ser \(O(1)\) e o `add` cai para \(O(\log n)\).
 {{< /details >}}
@@ -298,7 +365,7 @@ Hora de colocar a mão na massa. Tente cada exercício sozinho, mesmo que não c
 {{< quiz titulo="AVL" >}}
 
 {{< questao >}}
-Um nó tem \(balance = +2\) e o valor inserido é **maior** que o valor do filho esquerdo dele. Qual a correção?
+Um nó `x` está com \(balance = +2\). O filho `y` é filho esquerdo de `x`, e o neto `z` é filho **direito** de `y`. Qual a correção?
 
 - [ ] Rotação simples à direita no nó.
 - [ ] Rotação simples à esquerda no nó.
@@ -337,7 +404,7 @@ Depois da inserção, o primeiro nó desbalanceado no caminho de volta é corrig
 - Uma árvore é AVL quando, em **todo nó**, \(|altura(esq) - altura(dir)| \le 1\). Isso força a altura a ser \(O(\log n)\) (no máximo cerca de \(1{,}44 \log_2 n\)).
 - O **balance** de um nó é \(altura(esq) - altura(dir)\): \(0\) nivelado, \(\pm 1\) pendendo, \(\pm 2\) desbalanceado.
 - **Rotações** (\(O(1)\)) reorganizam os nós sem quebrar a ordem da BST. Quatro casos: esquerda-esquerda e direita-direita (simples), esquerda-direita e direita-esquerda (dupla).
-- A AVL é uma BST: busca, mínimo, máximo e percursos são iguais. Só a **inserção** muda, com um `balancear` na volta da recursão.
+- A AVL é uma BST: busca, mínimo, máximo e percursos são iguais. Só a **inserção** muda: o nó guarda o **pai**, e depois de inserir subimos conferindo `x`, `y` e `z` até achar um nó desbalanceado.
 - Nesta versão o nó não guarda altura, então ela é recalculada. Guardar a altura no nó leva a inserção a \(O(\log n)\).
 
 ## Notas
