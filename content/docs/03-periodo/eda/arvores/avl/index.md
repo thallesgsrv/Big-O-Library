@@ -1,7 +1,7 @@
 ---
 title: Árvore AVL
 weight: 3
-description: Árvore de busca balanceada: balance de um nó, rotações e inserção com altura O(log n).
+description: Arvore de busca balanceada: balance de um nó, rotações e inserção com altura O(log n).
 aliases:
   - /docs/03-periodo/eda/avl/
 autores:
@@ -123,8 +123,6 @@ Note que **pendendo** não é o mesmo que **desbalanceado**:
 | `+2` ou `-2` | **desbalanceado** | **sim** |
 
 Nó pendendo ainda respeita a regra \(|balance| \le 1\), só está na iminência de quebrá-la. Desbalanceado quer dizer que o nó **não é raiz de uma AVL** e precisa das rotações.
-
-> **Desafio.** Escreva os métodos `boolean estaPendendoEsquerda(No no)`, `boolean estaPendendoDireita(No no)` e `boolean estaBalanceado(No no)` usando o `balance`.
 
 ### Rotações
 
