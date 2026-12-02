@@ -30,6 +30,9 @@ arquivo minificado; no `hugo server` cada arquivo é carregado separado.
 | `70-mapa` | páginas do lab |
 | `80-navegacao-e-ajustes` | progresso de leitura, voltar ao topo, paginação e outros ajustes tardios |
 | `81-polimento` | polimento visual geral |
+| `82-ux` | escala tipográfica 12/14/16, entrelinha e alvos de toque de 44px (celular e telas de toque) |
+| `84-hero-terminal` | terminal do hero que digita o comando e título do hero sem itálico colorido |
+| `85-alinhamento-e-cards` | cabeçalho alinhado ao conteúdo, sumário lateral em cinza com a seção ativa na cor do período, cards sem seta e grade que ocupa a largura |
 | `90-terminal` | janela de terminal e sintaxe de código |
 | `91` a `95` | transições, histórico da home, fila, árvores, leitura prolongada e celular |
 | `96-callouts` | cores dos avisos (`note`, `tip`, `warning`...) na paleta do projeto |

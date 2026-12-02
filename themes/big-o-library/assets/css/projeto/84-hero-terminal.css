@@ -1,0 +1,53 @@
+/* Identidade do hero da home: terminal que digita o comando e título sem itálico colorido.
+   Ordem importa: os arquivos de css/projeto/ são juntados pelo nome. Veja README.md desta pasta.
+   Usa só as variáveis do tema, então claro e escuro saem do mesmo código. */
+
+/* ───── Hero: o terminal digita o comando e imprime a saída ───── */
+@media (prefers-reduced-motion: no-preference) {
+  /* "history 3" tem 9 caracteres: 9 passos, um por letra. A borda direita faz de cursor e some ao fim. */
+  .bo-type {
+    display: inline-block;
+    box-sizing: content-box; /* o reset do Tailwind usa border-box e a borda-cursor comeria a última letra */
+    vertical-align: top;
+    overflow: hidden;
+    white-space: nowrap;
+    width: 9ch;
+    border-right: 0.6em solid var(--tw-ac);
+    animation:
+      bo-typing 0.8s steps(9, end) 0.4s both,
+      bo-cursor-off 0.01s linear 1.25s forwards;
+  }
+  .bo-hist li {
+    animation: bo-print 0.01s linear both;
+    animation-delay: calc(1.35s + var(--i, 0) * 0.15s);
+  }
+  .bo-hero-term .bo-cm {
+    animation: bo-print 0.01s linear 1.9s both;
+  }
+  .bo-hero-term .bo-term-free > p:last-child {
+    animation: bo-print 0.01s linear 2.05s both;
+  }
+}
+@keyframes bo-typing {
+  from {
+    width: 0;
+  }
+}
+@keyframes bo-cursor-off {
+  to {
+    border-right-color: transparent;
+  }
+}
+@keyframes bo-print {
+  from {
+    opacity: 0;
+  }
+}
+
+/* Título do hero: sem itálico nem cor no meio da frase. O acento já está no logo e no terminal;
+   a frase fica inteira, no mesmo peso e na cor do texto. */
+.bo-hero .bo-h1 em {
+  font-style: normal;
+  font-weight: inherit;
+  color: inherit;
+}
