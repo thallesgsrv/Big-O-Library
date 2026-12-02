@@ -1,7 +1,7 @@
 ---
 title: Árvore AVL
 weight: 3
-description: Arvore de busca balanceada: balance de um nó, rotações e inserção com altura O(log n).
+description: "Árvore de busca balanceada: balance de um nó, rotações e inserção com altura O(log n)."
 aliases:
   - /docs/03-periodo/eda/avl/
 autores:
