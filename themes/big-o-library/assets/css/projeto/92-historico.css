@@ -52,3 +52,19 @@
     display: none;
   }
 }
+
+@media (max-width: 767.98px), (pointer: coarse) {
+  .bo-hist {
+    gap: 0;
+    margin: 4px 0 8px;
+  }
+  .bo-hist a {
+    min-height: 32px;
+  }
+}
+@media (max-width: 767.98px) {
+  .bo-hero-term .bo-term-free {
+    padding: 12px 14px 14px;
+    line-height: 1.55;
+  }
+}
