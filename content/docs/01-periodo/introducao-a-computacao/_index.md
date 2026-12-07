@@ -33,7 +33,7 @@ O cronograma, as atividades e os materiais específicos de cada estágio estão 
 
 **Exercícios**
 
-- [IC_Exercícios (PDF)](https://1drv.ms/b/c/975ec841994373bd/IQBMjcEEWN5bTYkVbXtGYtuPAaggmRgigCe7V1mlEMgbfh0?e=gHHDAu)
+- [IC_Exercícios](https://1drv.ms/f/c/975ec841994373bd/IgB9mF5sYIa7SZtwqhIV_AjxAeskycjflswKAz6Z3NQvVEw?e=D6unH4)
 
 **Simuladores**
 

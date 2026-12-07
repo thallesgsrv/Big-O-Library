@@ -97,12 +97,6 @@ Para criar uma animação de algoritmo, veja o [guia de animações](GUIA-ANIMAC
 Para colocar um quiz interativo em qualquer página, veja o [guia de quiz](GUIA-QUIZ.md).
 Para escrever ou reescrever um material, veja o [guia pedagógico](GUIA-PEDAGOGICO.md).
 
-### Conferindo uma reescrita de texto
-
-Ao reescrever materiais em massa, `python3 scripts/conferir_reescrita.py` compara os `.md` alterados com o
-`HEAD` (ou com outro commit, passado como argumento) e falha se algo além da prosa mudou: fórmulas, código,
-shortcodes, destinos de links e o front matter (exceto `description`). Elementos novos são permitidos e listados.
-
 ## Checagens de qualidade
 
 O CI roda tudo isto a cada Pull Request. Dá para rodar localmente antes de enviar (`npm run check` faz as quatro primeiras de uma vez):
