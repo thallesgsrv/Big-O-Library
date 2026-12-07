@@ -1,0 +1,11 @@
+# tipo: resumo curto (ex: fix: corrige complexidade do merge sort)
+
+# Descreva o que mudou e por quê.
+
+Closes #
+
+# Para creditar quem abriu a Issue, gere a linha com:
+#   ./scripts/coauthor.sh NUMERO_DA_ISSUE
+# e cole abaixo (deixe uma linha em branco antes):
+
+Co-authored-by: NOME <ID+USUARIO@users.noreply.github.com>

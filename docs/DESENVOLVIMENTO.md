@@ -121,6 +121,30 @@ Uma vez por semana, o workflow "Links externos" confere se os links para fora do
 
 **Atualizações do Dependabot.** Todo PR que sobe o Tailwind muda o CSS compilado e falha em "CSS compilado está em dia" até alguém rodar `npm run build:css` na branch e commitar o `main.css`. Os demais PRs (actions e ferramentas) costumam passar direto.
 
+## Creditando quem abriu a Issue
+
+Quando um commit resolver uma Issue, credite quem a abriu com o trailer `Co-authored-by`. O GitHub mostra a pessoa como co-autora do commit e a inclui na lista de contribuidores do repositório (o commit precisa estar na branch padrão).
+
+Configure o template de commit uma vez, dentro do clone:
+
+```bash
+git config commit.template .gitmessage
+```
+
+Para gerar a linha do co-autor (usa o e-mail `noreply` do GitHub, precisa de `curl` e `jq`):
+
+```bash
+./scripts/coauthor.sh 12
+```
+
+Ou já commitando:
+
+```bash
+git commit -m "fix: descrição" -m "Closes #12" -m "$(./scripts/coauthor.sh 12)"
+```
+
+Se o merge for feito por squash, copie a linha `Co-authored-by` para a mensagem final do squash.
+
 ## Publicação
 
 O site publicado vem da branch `gh-pages`. O workflow `.github/workflows/build.yml` valida, testa e compila o site em cada push e Pull Request; ele não publica. Quem tem permissão de escrita no repositório gera e envia o site com o script `scripts/deploy.sh`:
