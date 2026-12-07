@@ -38,3 +38,15 @@
 .content .hextra-alert .hextra-alert-content p {
   color: var(--body);
 }
+
+.content .hextra-alert a,
+.bo-doc .content .bo-sec .hextra-alert a {
+  color: inherit;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.content .hextra-alert a:hover,
+.bo-doc .content .bo-sec .hextra-alert a:hover {
+  text-decoration-thickness: 2px;
+}

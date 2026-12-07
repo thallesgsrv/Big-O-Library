@@ -1,4 +1,4 @@
-/* Aviso de cookies (.bo-consent), parte 1. A parte 2 está em 80-navegacao-e-ajustes.css.
+/* Aviso de cookies (.bo-consent): caixa, texto e botões.
    Ordem importa: os arquivos de css/projeto/ são juntados pelo nome. Veja README.md desta pasta. */
 .bo-consent {
   position: fixed;
@@ -54,4 +54,51 @@
 .bo-consent-btn:focus-visible {
   outline: 2px solid var(--ac);
   outline-offset: 2px;
+}
+
+.bo-consent {
+  padding: 10px 12px;
+  gap: 8px 12px;
+  font-size: 12px;
+  line-height: 1.45;
+  max-width: 640px;
+}
+
+.bo-consent-txt {
+  flex: 1 1 240px;
+}
+
+.bo-consent-btns {
+  width: 100%;
+  margin-left: 0;
+  justify-content: flex-end;
+}
+
+.bo-consent-btn {
+  min-height: 36px;
+  padding: 0 14px;
+}
+
+@media (min-width: 640px) {
+  .bo-consent-btns {
+      width: auto;
+      margin-left: auto;
+    }
+}
+
+@media (max-width: 639px) {
+  .bo-consent-btns {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+
+  .bo-consent-btn {
+      min-height: 42px;
+    }
+}
+
+@media (pointer: coarse) {
+  .bo-consent-btn {
+      min-height: 44px;
+    }
 }

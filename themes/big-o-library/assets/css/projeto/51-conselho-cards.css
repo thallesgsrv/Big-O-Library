@@ -11,8 +11,8 @@
   align-items: stretch;
 }
 .bo-sage {
-  margin: 0 !important;
-  padding: 0 !important;
+  margin: 0;
+  padding: 0;
   display: flex;
   scroll-margin-top: 96px;
 }
@@ -301,4 +301,22 @@
   .bo-sage:target .bo-sage-card {
     animation: none !important;
   }
+}
+
+@media (max-width: 639px) {
+  .bo-sage-body {
+      padding: 18px 18px 0;
+    }
+
+  .bo-sage-foot {
+      padding: 16px 18px 18px;
+    }
+
+  .bo-sage-name {
+      font-size: 19px;
+    }
+
+  .bo-sage-quote p {
+      font-size: 16px;
+    }
 }

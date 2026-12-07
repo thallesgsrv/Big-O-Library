@@ -1,0 +1,33 @@
+/* Superfícies: sombras e elevação de seções, pessoas, créditos, mapa e palco.
+   Ordem importa: os arquivos de css/projeto/ são juntados pelo nome. Veja README.md desta pasta. */
+.bo-sec,
+.bo-person,
+.bo-credits,
+.bo-m-scroll {
+  border-radius: 14px;
+}
+
+.bo-sec,
+.bo-person {
+  box-shadow: var(--shadow-1);
+}
+
+.bo-stage {
+  border-radius: 20px;
+}
+
+.bo-sec {
+  padding: 30px;
+}
+
+.bo-sec::before {
+  height: 4px;
+  border-radius: 0 0 4px 4px;
+}
+
+@media (max-width: 640px) {
+  .bo-sec,
+    .bo-person {
+      box-shadow: none;
+    }
+}

@@ -90,3 +90,21 @@ a.bo-card:is(:hover, :active, :focus-visible) .bo-go {
       0 2px 8px rgba(0, 0, 0, 0.06);
   }
 }
+
+@media (prefers-reduced-motion: reduce) {
+  .bo-go {
+      transition: none !important;
+      transform: none !important;
+    }
+}
+
+/* ───── Cards ─────
+   Sem a seta em círculo: o card já é um link inteiro e responde com a barra que cresce, o levantar e a borda
+   na cor do período. No hover o título ganha a cor do card. */
+.bo-card .bo-go {
+  display: none;
+}
+
+a.bo-card:is(:hover, :focus-visible) :is(.bo-per-n, .bo-t) {
+  color: var(--c);
+}

@@ -155,7 +155,7 @@ html {
 
 .bo-nav-logo .lg .w span,
 .bo-nav-logo .lg .cur {
-  animation: none !important;
+  animation: none;
 }
 .bo-hero-logo .lg .w span {
   animation-iteration-count: 2;

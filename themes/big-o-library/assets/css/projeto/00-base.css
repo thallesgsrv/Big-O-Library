@@ -16,7 +16,7 @@ html.dark {
 html,
 body,
 html.dark body {
-  background: var(--bg) !important;
+  background: var(--bg);
   color: var(--txt);
   font-family: "IBM Plex Mono", ui-monospace, monospace;
 }
@@ -27,7 +27,7 @@ a:hover {
   color: var(--ac-h);
 }
 .hextra-nav-container-blur {
-  box-shadow: 0 1px 0 var(--line) !important;
+  box-shadow: 0 1px 0 var(--line);
 }
 .hextra-nav-container nav a,
 .hextra-nav-container nav button {
@@ -66,18 +66,23 @@ a:hover {
 }
 .content code,
 .content pre {
-  background: var(--card) !important;
+  background: var(--card);
   border: 1px solid var(--line);
   color: var(--txt);
 }
 .content pre code {
-  border: 0 !important;
-  background: transparent !important;
-  padding: 0 !important;
+  border: 0;
+  background: transparent;
+  padding: 0;
   border-radius: 0;
 }
 .bo-wrap {
   max-width: 1280px;
   margin: 0 auto;
   padding: 0 clamp(20px, 5vw, 64px);
+}
+
+/* ───── Polimento visual geral ───── */
+::selection {
+  background: color-mix(in srgb, var(--ac) 28%, transparent);
 }

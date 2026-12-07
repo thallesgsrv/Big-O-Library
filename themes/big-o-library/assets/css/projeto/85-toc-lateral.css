@@ -1,0 +1,59 @@
+/* Sumário lateral (.hextra-toc): links, destaque do item ativo e cor por período.
+   Usa só as variáveis do tema, então claro e escuro saem do mesmo código.
+   Ordem importa: os arquivos de css/projeto/ são juntados pelo nome. Veja README.md desta pasta. */
+/* ───── Sumário lateral (desktop) ─────
+   Todos os links estavam na cor de acento, sem hierarquia, e brigavam com a cor do período da página.
+   Agora: cinza no repouso, texto forte no hover e a cor do período só na seção que está sendo lida. */
+.hextra-toc a {
+  color: var(--mute);
+}
+
+.hextra-toc a:hover,
+.hextra-toc a:focus-visible {
+  color: var(--txt);
+}
+
+.hextra-toc {
+  --toc-c: var(--ac);
+}
+
+body:has(.bo-page-p1) .hextra-toc {
+  --toc-c: var(--p1);
+}
+
+body:has(.bo-page-p2) .hextra-toc {
+  --toc-c: var(--p2);
+}
+
+body:has(.bo-page-p3) .hextra-toc {
+  --toc-c: var(--p3);
+}
+
+body:has(.bo-page-p4) .hextra-toc {
+  --toc-c: var(--p4);
+}
+
+body:has(.bo-page-p5) .hextra-toc {
+  --toc-c: var(--p5);
+}
+
+body:has(.bo-page-p6) .hextra-toc {
+  --toc-c: var(--p6);
+}
+
+body:has(.bo-page-p7) .hextra-toc {
+  --toc-c: var(--p7);
+}
+
+body:has(.bo-page-p8) .hextra-toc {
+  --toc-c: var(--p8);
+}
+
+body:has(.bo-page-p9) .hextra-toc {
+  --toc-c: var(--p9);
+}
+
+.hextra-toc a.hextra-toc-active {
+  color: var(--toc-c) !important;
+  font-weight: 600;
+}

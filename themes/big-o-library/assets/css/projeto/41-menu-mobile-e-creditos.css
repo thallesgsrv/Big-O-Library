@@ -75,15 +75,15 @@
 }
 .bo-credits-list {
   list-style: none;
-  margin: 0 !important;
-  padding: 0 !important;
+  margin: 0;
+  padding: 0;
   display: flex;
   flex-wrap: wrap;
   gap: 8px;
 }
 .bo-credits-list li {
-  margin: 0 !important;
-  padding: 0 !important;
+  margin: 0;
+  padding: 0;
 }
 .bo-credits-list li::marker {
   content: none;
@@ -144,4 +144,18 @@ a.bo-credits-person:focus-visible {
     display: inline-block;
     margin-right: 12px;
   }
+}
+
+.bo-credits-person.is-sabio {
+  padding: 3px 12px 3px 3px;
+  border-color: color-mix(in srgb, var(--c) 55%, var(--line));
+}
+
+.bo-credits-person.is-sabio .bo-av {
+  --s: 24px;
+  border-width: 1px;
+}
+
+.bo-credits-person.is-sabio .bo-av::before {
+  font-size: 9px;
 }

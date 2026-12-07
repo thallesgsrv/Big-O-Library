@@ -103,13 +103,13 @@ html.dark .bo-term {
 
 /* botão de copiar: dentro da barra, sempre visível (no celular não existe hover) */
 .bo-term .hextra-code-copy-btn-container {
-  top: 0 !important;
-  margin: 5px 9px !important;
-  opacity: 1 !important;
+  top: 0;
+  margin: 5px 9px;
+  opacity: 1;
 }
 .bo-term .hextra-code-copy-btn {
-  background: transparent !important;
-  border: 1px solid transparent !important;
+  background: transparent;
+  border: 1px solid transparent;
   color: var(--tw-dim) !important;
   opacity: 1;
   backdrop-filter: none;
@@ -131,11 +131,11 @@ html .bo-term .bo-term-body {
 html .bo-term .bo-term-body .highlight,
 html .bo-term .bo-term-body pre,
 html .bo-term .bo-term-body code {
-  margin: 0 !important;
+  margin: 0;
   background: transparent !important;
-  border: 0 !important;
-  border-radius: 0 !important;
-  box-shadow: none !important;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
   color: var(--tw-fg) !important;
 }
 html .bo-term .bo-term-body pre {
@@ -143,13 +143,13 @@ html .bo-term .bo-term-body pre {
   font:
     400 14.5px/1.7 "IBM Plex Mono",
     ui-monospace,
-    monospace !important;
+    monospace;
   counter-reset: ln;
   tab-size: 4;
 }
 html .bo-term .bo-term-body code {
-  padding: 0 !important;
-  font: inherit !important;
+  padding: 0;
+  font: inherit;
 }
 
 /* números de linha (só decoração: não entram no texto copiado) */
@@ -176,7 +176,7 @@ html .bo-term .bo-term-body code {
 }
 .bo-term--out .bo-term-body pre,
 .bo-term:not(.bo-term--sh) .bo-term-body pre:not(:has(.line)) {
-  padding-left: 18px !important;
+  padding-left: 18px;
 }
 
 /* barra de status do vim */
@@ -327,4 +327,39 @@ html .bo-term .highlight pre.chroma .nt {
 }
 .bo-hero-logo {
   padding-bottom: 0.14em;
+}
+
+.bo-term-line {
+  margin: 0;
+  padding: 0.5rem 0.85rem;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--body);
+  white-space: pre-wrap;
+  list-style: none;
+}
+
+.bo-term-line.is-err {
+  color: var(--p8);
+}
+
+.bo-term-line.is-quote {
+  font-size: 15px;
+  color: var(--txt);
+  font-style: italic;
+}
+
+.bo-term-line.is-man {
+  font-size: 12.5px;
+  color: var(--txt);
+}
+
+.bo-term-opt .bo-term-t {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.bo-term-opt .hextra-search-excerpt {
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
 }

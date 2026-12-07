@@ -78,3 +78,24 @@
   font-size: 15px;
   padding: 14px 24px;
 }
+
+.bo-b1,
+.bo-b2 {
+  border-radius: var(--r-md);
+  transition:
+    filter 0.2s ease,
+    border-color 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.bo-b2 {
+  background: var(--card);
+}
+
+@media (hover: hover) {
+  .bo-b1:hover,
+    .bo-b2:hover {
+      transform: translateY(-2px);
+    }
+}

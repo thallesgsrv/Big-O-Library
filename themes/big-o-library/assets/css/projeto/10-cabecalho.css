@@ -71,7 +71,7 @@
   }
 
   .hextra-sidebar-container {
-    background: var(--bg) !important;
+    background: var(--bg);
     border-top: 1px solid var(--line);
   }
   .hextra-sidebar-container a {
@@ -119,4 +119,26 @@
   .hextra-search-trigger-kbd {
     display: none;
   }
+}
+
+.hextra-nav-container-blur {
+  background: color-mix(in srgb, var(--bg) 84%, transparent) !important;
+  -webkit-backdrop-filter: saturate(1.4) blur(12px);
+  backdrop-filter: saturate(1.4) blur(12px);
+}
+
+@media (max-width: 767.98px), (min-width: 900px) {
+  .hextra-nav-container nav {
+      padding-inline: clamp(20px, 5vw, 64px);
+    }
+}
+
+@media (max-width: 640px) {
+  /* O desfoque do cabeçalho fixo é redesenhado a cada quadro da rolagem; no celular pesa muito */
+
+  .hextra-nav-container-blur {
+      -webkit-backdrop-filter: none;
+      backdrop-filter: none;
+      background: color-mix(in srgb, var(--bg) 97%, transparent) !important;
+    }
 }

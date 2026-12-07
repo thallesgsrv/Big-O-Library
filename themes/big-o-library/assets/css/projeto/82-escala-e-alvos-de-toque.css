@@ -1,0 +1,83 @@
+/* Escala tipográfica (12 / 14 / 16), entrelinha e alvos de toque de 44px.
+   Fica depois de 81 e antes de 90 de propósito: sobrescreve as camadas anteriores sem mexer nelas.
+   Ordem importa: os arquivos de css/projeto/ são juntados pelo nome. Veja README.md desta pasta. */
+/* Tipografia: três tamanhos (meta 12, secundário 14, corpo 16) */
+.hextra-search-trigger-kbd {
+  font-size: 12px;
+}
+
+.bo-prompt,
+.bo-cmd,
+.bo-footer {
+  font-size: 14px;
+}
+
+.bo-hist-d {
+  font-size: 12px;
+}
+
+.bo-b1,
+.bo-b2 {
+  font-size: 16px;
+}
+
+/* Entrelinha: títulos 1.2, corpo 1.6 (em mono, 1.75 deixa o parágrafo solto) */
+.bo-text h2 {
+  line-height: 1.2;
+}
+
+.bo-text p {
+  font-size: 16px;
+  line-height: 1.6;
+}
+
+.bo-lead {
+  line-height: 1.6;
+}
+
+@media (max-width: 767.98px), (pointer: coarse) {
+  .hextra-hamburger-menu,
+    .hextra-search-trigger,
+    .hextra-nav-container nav button,
+    .hextra-nav-container nav a:has(svg) {
+      min-width: 44px;
+      min-height: 44px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+  .bo-nav-logo {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+  .bo-hist a {
+      min-height: 44px;
+      align-items: center;
+    }
+
+  .bo-footer-links a,
+    .bo-crumbs-list a,
+    .bo-toc-m a,
+    .bo-page-foot a {
+      display: inline-flex;
+      align-items: center;
+      min-height: 44px;
+    }
+
+  .bo-toc-m a {
+      display: flex;
+    }
+
+  .bo-crumbs-list {
+      margin-block: 0 !important;
+      padding-block: 0 !important;
+    }
+
+  .bo-consent-btn,
+    .bo-credits-person {
+      min-height: 44px;
+    }
+}

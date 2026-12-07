@@ -86,8 +86,8 @@
   align-items: baseline;
   gap: 0.4rem;
   list-style: none;
-  margin: -12px 0 !important;
-  padding: 12px 0 !important;
+  margin: -12px 0;
+  padding: 12px 0;
   overflow-x: auto;
   overflow-y: hidden;
   white-space: nowrap;
@@ -120,8 +120,8 @@
   display: inline-flex;
   align-items: baseline;
   gap: 0.4rem;
-  margin: 0 !important;
-  padding: 0 !important;
+  margin: 0;
+  padding: 0;
 }
 .bo-crumbs-list > li::marker {
   content: none;
@@ -142,4 +142,35 @@
   border-radius: var(--r-pill);
   background: color-mix(in srgb, var(--pc) 10%, transparent);
   color: color-mix(in srgb, var(--pc) 70%, var(--txt));
+}
+
+.bo-page-hero {
+  gap: 18px;
+  padding: 36px 0 32px;
+}
+
+.content h2 {
+  letter-spacing: -0.3px;
+}
+
+/* ---------- Leitura prolongada ----------
+   Tamanhos e medidas justificados em docs/GUIA-PEDAGOGICO.md (seção "Tipografia e leitura").
+   Texto corrido: Rello, Pielot e Marcos (2016) observaram melhor leitura e compreensão com fontes
+   maiores (até 18 pt) e pior compreensão com 10 e 12 pt. Usamos 17 px no celular e 18 px em telas
+   largas; a medida da linha (~70 caracteres) já fica na faixa estudada. */
+.bo-doc .content p,
+.bo-doc .content li {
+  font-size: 1.0625rem;
+}
+
+@media (min-width: 1024px) {
+  .bo-doc .content p,
+    .bo-doc .content li {
+      font-size: 1.125rem;
+    }
+}
+
+/* Tabelas: 14 px era menor que o texto; sobem um degrau (extrapolação, ver guia). Código: ver .bo-term. */
+.bo-page .content table {
+  font-size: 0.9375rem;
 }

@@ -1,4 +1,4 @@
-/* Estilos de impressão (parte 1). A parte 2 está em 80-navegacao-e-ajustes.css.
+/* Estilos de impressão: base da página, seções, cards e esconde elementos de interface (progresso, topo, paginação, cookies).
    Ordem importa: os arquivos de css/projeto/ são juntados pelo nome. Veja README.md desta pasta. */
 @media print {
   html,
@@ -35,13 +35,13 @@
   .bo-btns,
   .bo-page-foot,
   .bo-go {
-    display: none !important;
+    display: none;
   }
   .bo-sec,
   .bo-card,
   .bo-credits {
     box-shadow: none !important;
-    transform: none !important;
+    transform: none;
   }
   details.bo-sec > summary::after {
     display: none;
@@ -62,4 +62,12 @@
     color: #444;
     overflow-wrap: anywhere;
   }
+}
+
+@media print {
+  .bo-sec-body > *,
+    .bo-doc .content details > div > *,
+    .bo-sec-body .bo-qz-q {
+      content-visibility: visible;
+    }
 }
