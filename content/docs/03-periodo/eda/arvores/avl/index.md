@@ -39,7 +39,7 @@ Só que a BST pode nos dar \(\Theta(\log n)\) se a altura for controlada. Então
 
 ## A solução: árvores balanceadas
 
-Dizemos que uma árvore é balanceada se a sua altura é \(O(\log n)\). Existem várias formas de conseguir isso. As árvores rubro-negras, por exemplo, pintam os nós de cores e impõem regras sobre elas. O denominador comum entre as estratégias são as **rotações** nos nós desbalanceados. Aqui vamos de **árvore AVL**, de **A**delson-**V**elskii e **L**andis, os dois autores de 1962. Foi a primeira árvore de busca balanceada já inventada.
+Dizemos que uma árvore é balanceada se a sua altura é \(O(\log n)\). Existem várias formas de conseguir isso. As [árvores rubro-negras](../rubro-negra/), por exemplo, pintam os nós de cores e impõem regras sobre elas. O denominador comum entre as estratégias são as **rotações** nos nós desbalanceados. Aqui vamos de **árvore AVL**, de **A**delson-**V**elskii e **L**andis, os dois autores de 1962. Foi a primeira árvore de busca balanceada já inventada.
 
 Uma árvore \(\langle E, raiz, D \rangle\) é AVL se:
 

@@ -125,3 +125,22 @@ test('AVL: os quatro casos aparecem e a árvore final é balanceada e ordenada',
   const comArvore = st.filter(s => s.tree);
   assert.equal(new Set(comArvore.map(s => s.tree)).size, comArvore.length, 'AVL: árvores compartilhadas entre passos');
 });
+
+test('rubro-negra: os três casos aparecem e as regras valem após cada inserção', () => {
+  const st = passos('rubronegra');
+  for (const caso of ['Caso 1', 'Caso 2', 'Caso 3']) {
+    assert.ok(st.some(s => s.msg.startsWith(caso)), 'faltou o ' + caso);
+  }
+  const emOrdem = n => (n ? [...emOrdem(n.l), n.k, ...emOrdem(n.r)] : []);
+  const semVermelhoSeguido = n => { if (!n) return; if (n.c === 'V') { assert.ok(!n.l || n.l.c === 'P', `vermelho ${n.k} com filho esquerdo vermelho`); assert.ok(!n.r || n.r.c === 'P', `vermelho ${n.k} com filho direito vermelho`); } semVermelhoSeguido(n.l); semVermelhoSeguido(n.r); };
+  const altPreta = n => { if (!n) return 0; const e = altPreta(n.l), d = altPreta(n.r); assert.equal(e, d, `nó ${n.k}: alturas pretas diferentes`); return e + (n.c === 'P' ? 1 : 0); };
+  const conferir = s => { assert.equal(s.tree.c, 'P', 'a raiz deveria ser preta'); semVermelhoSeguido(s.tree); altPreta(s.tree); };
+  const inseridos = st.filter(s => /inserido\. Raiz preta/.test(s.msg));
+  assert.equal(inseridos.length, 9, 'esperava 9 inserções concluídas');
+  inseridos.forEach(conferir);
+  const ult = st.at(-1);
+  conferir(ult);
+  assert.equal(emOrdem(ult.tree).join(','), '5,8,10,20,25,30,35,40,50');
+  const comArvore = st.filter(s => s.tree);
+  assert.equal(new Set(comArvore.map(s => s.tree)).size, comArvore.length, 'rubro-negra: árvores compartilhadas entre passos');
+});

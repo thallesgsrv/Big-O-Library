@@ -16,6 +16,14 @@
 .viz .n circle{fill:var(--bg);stroke:currentColor;stroke-width:2}
 .viz .n.vis circle{fill:var(--ok);stroke:var(--ok)}
 .viz .n.vis text.l{fill:#fff}
+.viz .n.rbv circle{fill:#dc2626;stroke:#991b1b;stroke-width:2}
+.viz .n.rbp circle{fill:#0f172a;stroke:#94a3b8;stroke-width:2}
+.viz .n.rbv text.l,.viz .n.rbp text.l{fill:#fff}
+.viz .n.rbv text.d,.viz .n.rbp text.d{fill:currentColor;fill-opacity:.8;font-weight:700}
+.viz .n circle.ring{fill:none;stroke-width:4}
+.viz .n circle.ring.cur{stroke:#3b82f6}
+.viz .n circle.ring.tgt{stroke:var(--hot)}
+.viz .n circle.ring.ok{stroke:var(--ok)}
 .viz .n.cur circle{stroke:var(--cur);stroke-width:5}
 .viz .n.tgt circle{stroke:var(--hot);stroke-width:5}
 .viz .n text{text-anchor:middle;fill:currentColor}

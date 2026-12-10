@@ -645,6 +645,70 @@
     yield snap(7, `Pronto: ${SEQ.length} chaves, altura ${h(root)} e ${rot} rotações. Uma BST comum com essas inserções em ordem crescente viraria uma lista; a AVL manteve a altura em O(log n).`, { done: true });
   }
 
+  function* rubronegra() {
+    const SEQ = [30, 20, 10, 40, 50, 25, 5, 35, 8];
+    let root = null, rot = 0, rec = 0, chave = '–';
+    const alt = n => (n ? 1 + Math.max(alt(n.l), alt(n.r)) : -1);
+    const ap = n => { let c = 0; for (; n; n = n.l) if (n.c === 'P') c++; return c; };
+    const cl = n => (n ? { k: n.k, c: n.c, l: cl(n.l), r: cl(n.r) } : null);
+    const nome = c => (c === 'V' ? 'vermelho' : 'preto');
+    const snap = (line, msg, x = {}) => ({ line, msg, tree: cl(root), p1: [`inserindo: ${chave}`],
+      p2: [`altura da árvore: ${root ? alt(root) : '–'}`, `altura preta: ${ap(root)}`, `rotações: ${rot}`, `nós recoloridos: ${rec}`], ...x });
+    const substituir = (x, y) => { y.p = x.p; if (!x.p) root = y; else if (x === x.p.l) x.p.l = y; else x.p.r = y; };
+    const rotR = x => { const y = x.l; substituir(x, y); x.l = y.r; if (y.r) y.r.p = x; y.r = x; x.p = y; rot++; };
+    const rotL = x => { const y = x.r; substituir(x, y); x.r = y.l; if (y.l) y.l.p = x; y.l = x; x.p = y; rot++; };
+    function* ins(k) {
+      chave = k; let cur = root, pai = null;
+      yield snap(0, `Inserir ${k}. Primeiro, como numa árvore binária de busca: descemos comparando.`);
+      while (cur) {
+        pai = cur; const esq = k < cur.k;
+        yield snap(0, `${k} ${esq ? '<' : '>'} ${cur.k}: vai para a ${esq ? 'esquerda' : 'direita'}.`, { cur: new Set([cur.k]) });
+        cur = esq ? cur.l : cur.r;
+      }
+      let z = { k, c: 'V', l: null, r: null, p: pai };
+      if (!pai) root = z; else if (k < pai.k) pai.l = z; else pai.r = z;
+      if (!pai) {
+        yield snap(1, `Árvore vazia: ${k} vira a raiz. Todo nó novo nasce vermelho.`, { ok: new Set([k]) });
+      } else {
+        yield snap(1, `Posição livre: ${k} vira uma folha vermelha. Nó novo é sempre vermelho: assim a altura preta não muda.`, { ok: new Set([k]) });
+      }
+      while (z !== root && z.p.c === 'V') {
+        let y = z.p; const x = y.p, t = x.l === y ? x.r : x.l;
+        yield snap(2, `${z.k} e o pai ${y.k} são vermelhos: dois vermelhos seguidos, violação! O avô é ${x.k} (preto) e o tio é ${t ? `${t.k} (${nome(t.c)})` : 'null (conta como preto)'}.`,
+          { hot: new Set([z.k, y.k]), cur: new Set(t ? [x.k, t.k] : [x.k]) });
+        if (t && t.c === 'V') {
+          y.c = 'P'; t.c = 'P'; x.c = 'V'; rec += 3;
+          yield snap(3, `Caso 1: tio ${t.k} vermelho. Pai ${y.k} e tio ${t.k} ficam pretos e o avô ${x.k} fica vermelho. Só recolorimos, sem rotação. O avô pode ter ficado ao lado de outro vermelho, então repetimos a partir dele.`,
+            { ok: new Set([y.k, t.k]), cur: new Set([x.k]) });
+          z = x;
+        } else {
+          const esqPai = y === x.l;
+          if (esqPai ? z === y.r : z === y.l) {
+            const zk = z.k, yk = y.k;
+            if (esqPai) rotL(y); else rotR(y);
+            z = y; y = z.p;
+            yield snap(4, `Caso 2: tio preto e ${zk} em triângulo em relação ao avô ${x.k}. Rotação à ${esqPai ? 'esquerda' : 'direita'} em ${yk}: o ${zk} sobe e o caso vira uma linha (caso 3). Cores intactas.`,
+              { hot: new Set([y.k, z.k]) });
+          }
+          const yk = y.k, xk = x.k;
+          if (esqPai) rotR(x); else rotL(x);
+          y.c = 'P'; x.c = 'V'; rec += 2;
+          yield snap(5, `Caso 3: tio preto e os três em linha. Rotação à ${esqPai ? 'direita' : 'esquerda'} em ${xk}: ${yk} sobe, fica preto e ${xk} desce e fica vermelho. Não há mais vermelhos seguidos, então paramos.`,
+            { ok: new Set([y.k]) });
+          break;
+        }
+      }
+      if (root.c === 'V') {
+        root.c = 'P'; rec++;
+        yield snap(6, `A raiz ${root.k} ficou vermelha. Pintamos de preto: todos os caminhos ganham um nó preto, então continuam com a mesma altura preta.`, { ok: new Set([root.k]) });
+      }
+      yield snap(6, `${k} inserido. Raiz preta, nenhum vermelho com filho vermelho e todo caminho com a mesma altura preta (${ap(root)}).`, { ok: new Set([k]) });
+    }
+    yield snap(0, 'Árvore rubro-negra (PV): uma árvore de busca em que cada nó é vermelho (V) ou preto (P). A raiz é preta, vermelho não tem filho vermelho e todo caminho até um null tem o mesmo número de pretos. Vamos inserir ' + SEQ.slice(0, -1).join(', ') + ' e ' + SEQ.at(-1) + ', a mesma entrada da AVL.');
+    for (const k of SEQ) yield* ins(k);
+    yield snap(6, `Pronto: ${SEQ.length} chaves, altura ${alt(root)}, ${rot} rotações e ${rec} nós recoloridos. A altura fica em O(log n): o caminho mais longo nunca passa do dobro do mais curto.`, { done: true });
+  }
+
   const ALGOS = {
     dijkstra: {
       t1: 'Fila de prioridade', t2: 'Distâncias', graph: GRAFO, run: () => dijkstra(GRAFO, 'A'),
@@ -764,6 +828,15 @@
         [0,'subindo: altura(no) ← 1 + max(altura(esq), altura(dir))'],
         [1,'fb ← altura(esq) − altura(dir); se |fb| > 1: desbalanceou'],[1,'corrige com rotação simples ou dupla'],
         [0,'ao final, todo nó tem |fb| ≤ 1']]
+    },
+    rubronegra: {
+      kind: 'rb', h: 330, t1: 'Operação', t2: 'Árvore', run: rubronegra,
+      code: [[0,'insere(k): desce a partir da raiz, como na BST'],[1,'ao achar posição livre: cria a folha z, pintada de vermelho'],
+        [0,'enquanto o pai de z é vermelho (dois vermelhos seguidos):'],
+        [1,'caso 1, tio vermelho: pai e tio ficam pretos, avô fica vermelho; z ← avô'],
+        [1,'caso 2, tio preto e z em triângulo: rotação em y (vira o caso 3)'],
+        [1,'caso 3, tio preto e z em linha: rotação em x; y fica preto, x fica vermelho'],
+        [0,'a raiz é sempre pintada de preto']]
     }
   };
 
@@ -779,7 +852,7 @@
       lazy: 'propagação preguiçosa', lca: 'ancestral comum mais baixo', selection: 'selection sort', insertion: 'insertion sort',
       merge: 'merge sort', quick: 'quick sort', counting: 'counting sort', radix: 'radix sort', bubble: 'bubble sort',
       heap: 'heap sort', binary: 'busca binária', pilha: 'pilha em array', fila: 'fila circular',
-      hash: 'tabela hash com encadeamento', avl: 'árvore AVL' };
+      hash: 'tabela hash com encadeamento', avl: 'árvore AVL', rubronegra: 'árvore rubro-negra' };
     const nome = NOMES[el.dataset.algo] || el.dataset.algo;
     el.setAttribute('role', 'group');
     el.setAttribute('aria-label', 'Visualização interativa: ' + nome);
@@ -797,7 +870,7 @@
     const pos = g ? Object.fromEntries(g.nodes.map(n => [n.id, n])) : {};
 
     function draw() {
-      const s = steps[i], D = { segtree: drawSeg, cells: drawCells, hash: drawHash, avl: drawAvl };
+      const s = steps[i], D = { segtree: drawSeg, cells: drawCells, hash: drawHash, avl: drawAvl, rb: drawRb };
       (D[A.kind] || (isArr ? drawArr : drawGraph))(s); common(s);
     }
     const chips2 = l => (l && l.length ? l.map(p => `<span class="chip">${p}</span>`).join('') : '<i>–</i>');
@@ -844,6 +917,20 @@
         const c = ['n', s.ok && s.ok.has(n.k) ? 'vis' : '', s.cur && s.cur.has(n.k) ? 'cur' : '', s.hot && s.hot.has(n.k) ? 'tgt' : ''].join(' ');
         h += `<g class="${c}"><circle cx="${X(n)}" cy="${Y(n)}" r="18"/><text class="l" x="${X(n)}" y="${Y(n) + 5}">${n.k}</text>
           <text class="d ${Math.abs(fb) > 1 ? 'bad' : ''}" x="${X(n)}" y="${Y(n) + 33}">fb=${fb > 0 ? '+' : ''}${fb}</text></g>`;
+      });
+      $('svg').innerHTML = h; side(s);
+    }
+    /* árvore rubro-negra: tree ({k,c,l,r}, c = 'V' ou 'P'), hot/cur/ok (conjuntos de chaves, desenhados como anéis) */
+    function drawRb(s) {
+      const ns = [];
+      (function walk(n, d) { if (!n) return; walk(n.l, d + 1); n.i = ns.length; n.d = d; ns.push(n); walk(n.r, d + 1); })(s.tree, 0);
+      const sp = Math.min(56, 500 / Math.max(1, ns.length - 1)), X = n => 30 + n.i * sp, Y = n => 34 + n.d * 62; let h = '';
+      if (!ns.length) h = `<text class="w" x="280" y="150">árvore vazia</text>`;
+      ns.forEach(n => [n.l, n.r].forEach(c => { if (c) h += `<line class="e" x1="${X(n)}" y1="${Y(n)}" x2="${X(c)}" y2="${Y(c)}"/>`; }));
+      ns.forEach(n => {
+        const ring = s.hot && s.hot.has(n.k) ? 'tgt' : s.cur && s.cur.has(n.k) ? 'cur' : s.ok && s.ok.has(n.k) ? 'ok' : '';
+        h += `<g class="n ${n.c === 'V' ? 'rbv' : 'rbp'}">${ring ? `<circle class="ring ${ring}" cx="${X(n)}" cy="${Y(n)}" r="24"/>` : ''}<circle cx="${X(n)}" cy="${Y(n)}" r="18"/>
+          <text class="l" x="${X(n)}" y="${Y(n) + 5}">${n.k}</text><text class="d" x="${X(n)}" y="${Y(n) + 36}">${n.c}</text></g>`;
       });
       $('svg').innerHTML = h; side(s);
     }

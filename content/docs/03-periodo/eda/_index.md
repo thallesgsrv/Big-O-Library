@@ -52,6 +52,7 @@ O material segue a mesma divisão do curso do João Arthur: primeiro a régua (a
 - [Árvore binária de busca](arvores/arvore-binaria-de-busca/)
 - [Heap e fila de prioridade](arvores/heap/)
 - [Árvore AVL](arvores/avl/)
+- [Árvore rubro-negra (PV)](arvores/rubro-negra/)
 
 ## Comparando os algoritmos
 
@@ -82,6 +83,7 @@ Para escolher uma estrutura, o que importa é quais operações o seu problema m
 | Tabela hash | \(O(1)\) médio | \(O(1)\) médio | \(O(1)\) médio | não |
 | Árvore binária de busca | \(O(h)\) | \(O(h)\) | \(O(h)\) | sim (percurso em ordem) |
 | Árvore AVL | \(O(\log n)\) | \(O(\log n)\) | \(O(\log n)\) | sim (percurso em ordem) |
+| Árvore rubro-negra | \(O(\log n)\) | \(O(\log n)\) | \(O(\log n)\) | sim (percurso em ordem) |
 | Heap | \(O(n)\) | \(O(\log n)\) | \(O(\log n)\) o maior | só o maior (raiz) |
 
 Na BST comum, \(h\) vai de \(\log n\) (balanceada) a \(n - 1\) (degenerada). Pilha e fila são ArrayList ou lista encadeada com um contrato restrito (LIFO e FIFO), com operações \(O(1)\).
@@ -91,7 +93,7 @@ Na BST comum, \(h\) vai de \(\log n\) (balanceada) a \(n - 1\) (degenerada). Pil
 1. **Análise**: introdução, assintótica e recursivos. É a régua para todo o resto.
 2. **Ordenação**: quadráticas, depois merge, quick (e Hoare) e as lineares. O heap sort fica mais claro depois do heap, então pode ficar para a volta das árvores.
 3. **Estruturas lineares**: ArrayList, pilha, fila, cache, lista encadeada e tabela hash (e a aula de perguntas sobre endereçamento aberto).
-4. **Árvores**: BST, heap e AVL, nessa ordem. A AVL só faz sentido depois de ver o problema da BST.
+4. **Árvores**: BST, heap, AVL e rubro-negra, nessa ordem. A AVL só faz sentido depois de ver o problema da BST, e a rubro-negra depois das rotações da AVL.
 
 ## Notas
 
