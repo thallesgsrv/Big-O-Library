@@ -11,4 +11,6 @@ include_fragments = "anchor-only"   # confere também as âncoras (#secao), não
 exclude = [
   '/conselho/?#sabio-',
   '/docs/03-periodo/eda/?#comparando-os-algoritmos',
+  # idem: link da rubro-negra para a seção de rotações da AVL
+  '/docs/03-periodo/eda/arvores/avl/?#rota',
 ]
