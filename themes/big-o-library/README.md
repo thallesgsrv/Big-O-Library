@@ -50,6 +50,7 @@ Os demais (`head`, `navbar`, `sidebar`, `toc`, `footer`, `search`, `scripts/`, `
 | `css/` | `variables.css`, `styles.css` + `typography.css` (Tailwind, compilados em `compiled/main.css`) e `projeto/` (CSS próprio, **leia o README da pasta**) |
 | `js/core/` | scripts de todas as páginas (tema, menu, sumário, copiar código, leitura...), incluídos automaticamente |
 | `js/head/`, `js/vendor/` | script que roda no `<head>` e o FlexSearch |
+| `js/search/` | índice e janela da busca |
 | `viz/` | motor das animações de algoritmos (`docs/GUIA-ANIMACOES.md`) |
 | `quiz/` | motor dos quizzes (`docs/GUIA-QUIZ.md`) |
 | `graficador/` | graficador de funções (`expr.js` é testado; `graficador.js` é um arquivo único, sem testes) |

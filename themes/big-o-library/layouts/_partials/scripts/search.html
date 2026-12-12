@@ -1,8 +1,8 @@
 {{- if site.Params.search.enable -}}
   {{- $lib := resources.Get site.Params.search.flexsearch.js | fingerprint -}}
 
-  {{- $index := resources.Get "js/flexsearch.js" | resources.ExecuteAsTemplate (printf "%s.search.js" .Language.Lang) . -}}
-  {{- $dialog := resources.Get "js/search-dialog.js" | resources.ExecuteAsTemplate (printf "%s.search-dialog.js" .Language.Lang) . -}}
+  {{- $index := resources.Get "js/search/flexsearch.js" | resources.ExecuteAsTemplate (printf "%s.search.js" .Language.Lang) . -}}
+  {{- $dialog := resources.Get "js/search/search-dialog.js" | resources.ExecuteAsTemplate (printf "%s.search-dialog.js" .Language.Lang) . -}}
   {{- if hugo.IsProduction -}}
     {{- $index = $index | minify | fingerprint -}}
     {{- $dialog = $dialog | minify | fingerprint -}}

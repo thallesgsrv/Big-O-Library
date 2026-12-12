@@ -30,8 +30,8 @@
   {{- partial "twitter_cards.html" . -}}
 
   {{- $mainCss := resources.Get "css/compiled/main.css" -}}
-  {{- /* Estilo do projeto: css/projeto/*.css, na ordem do nome (a ordem é a da cascata). */ -}}
-  {{- $projetoCss := sort (resources.Match "css/projeto/*.css") "Name" -}}
+  {{- /* Estilo do projeto: css/projeto/**.css, na ordem do caminho (a ordem é a da cascata). */ -}}
+  {{- $projetoCss := sort (resources.Match "css/projeto/**.css") "Name" -}}
   {{- $variablesCss := resources.Get "css/variables.css" -}}
 
   {{- if hugo.IsProduction }}
