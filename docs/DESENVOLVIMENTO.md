@@ -87,7 +87,7 @@ themes/big-o-library/layouts/      templates do site (páginas, cards, parciais 
 themes/big-o-library/assets/css/   estilo: variables.css, Tailwind compilado e projeto/ (CSS próprio, veja o README da pasta)
 themes/big-o-library/assets/viz/   motor das animações de algoritmos (viz.js / viz.css)
 themes/big-o-library/archetypes/   modelo para novas disciplinas
-scripts/                           validar.py, a11y.js, deploy.sh, importar_ppc.py, baixar_fontes.py, baixar_vendor.py, conferir_reescrita.py e tests/ (testes das animações)
+scripts/                           validar.py, a11y.js, deploy.sh, importar_ppc.py, baixar_fontes.py, baixar_vendor.py, coauthor.sh e tests/ (testes das animações)
 package.json                       ferramentas de manutenção (CSS, testes, lint, a11y); contribuir não precisa de Node
 hugo.yaml                          configuração do Hugo
 .github/                           CONTRIBUTING, código de conduta, configuração dos links (lychee/), regras do markdownlint e workflows do CI

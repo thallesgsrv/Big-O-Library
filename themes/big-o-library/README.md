@@ -29,6 +29,7 @@ Os `bo-*` são do projeto:
 |---|---|
 | `bo-pagina`, `bo-periodo`, `bo-hero`, `bo-mhead` | corpo da página de material, selo/classe por período e cabeçalhos |
 | `bo-crumbs`, `bo-voltar`, `bo-toc-mobile`, `bo-edit-url` | breadcrumbs, link de voltar, sumário no celular e link "editar no GitHub" |
+| `bo-report-url` | link que abre uma issue de erro já preenchida com a página |
 | `bo-fold`, `bo-recolher` | seções recolhíveis (`<details>`) geradas no build; `bo-recolher` carrega o JS de apoio |
 | `bo-credits`, `bo-av`, `bo-sabios`, `bo-materiais-de` | autores, avatar, dados de `data/conselho.yaml` e materiais de cada pessoa |
 | `bo-cx` | lista de complexidades usada em `/docs` e no selo dos períodos |

@@ -48,7 +48,7 @@ Use como ponto de partida e adapte. Nem todo material precisa de todas as etapas
   (Experimental: Alpizar et al., 2020, d = 0,38.) Use poucos tipos de destaque e sempre com o mesmo significado.
 - **Cortar o que não ajuda a entender** (princípio da coerência). Piadas, imagens e histórias sem relação com o
   conceito atrapalham mais do que ajudam, principalmente para iniciantes. (Experimental: Sundararajan e Adesope, 2020.)
-- **Meta de tamanho:** o `scripts/validar.py` avisa quando uma seção `##` passa de ~800 palavras. É um lembrete, não
+- **Meta de tamanho:** se uma seção `##` passar de ~800 palavras, considere dividir com subtítulos. É um lembrete, não
   uma regra: listas de exercícios podem ser longas.
 
 ## Exemplos resolvidos
@@ -73,7 +73,7 @@ Use como ponto de partida e adapte. Nem todo material precisa de todas as etapas
 - **Prática intercalada** (misturar tipos de problema) ajuda mais quando os tipos são parecidos entre si, como métodos
   de ordenação. (Experimental: Brunmair e Richter, 2019, g = 0,42, com resultados fracos em matemática e textos.) Use
   em listas de revisão, não no primeiro contato com o assunto. (Hipótese de aplicação.)
-- **Feedback corretivo:** todo exercício precisa de gabarito ou explicação. (Teórica; o `validar.py` avisa se faltar.)
+- **Feedback corretivo:** todo exercício precisa de gabarito ou explicação. (Teórica.)
 
 ## Pausas e duração
 

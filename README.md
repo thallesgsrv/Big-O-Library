@@ -101,9 +101,10 @@ content/docs/                 materiais: NN-periodo/disciplina/ e optativas/
 content/lab/                  laboratório: mapa de pré-requisitos e graficador
 content/contribuir.md         guia de escrita publicado no site
 data/                         disciplinas e pré-requisitos, Conselho dos Sábios
+docs/                         guias de desenvolvimento, animações, quiz e pedagógico
 themes/big-o-library/         tema: layouts, CSS, motor das animações, busca e fórmulas
 scripts/                      validação, acessibilidade, deploy e testes das animações
-.github/                      guias de contribuição e desenvolvimento, workflows do CI
+.github/                      guia de contribuição, modelos de issue e PR, workflows do CI
 hugo.yaml                     configuração do Hugo
 ```
 
