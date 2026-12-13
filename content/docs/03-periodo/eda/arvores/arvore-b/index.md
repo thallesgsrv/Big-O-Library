@@ -1,7 +1,7 @@
 ---
 title: Árvore B
 weight: 5
-description: "Árvore de busca balanceada com várias chaves por nó: busca, split e inserção, pensada para disco."
+description: "Árvore de busca balanceada com várias chaves por nó: busca, inserção e remoção, pensada para disco."
 autores:
   - thallesgsrv
 date: 2026-12-12
@@ -19,6 +19,7 @@ Ao final você deve conseguir:
 - enumerar as regras de uma árvore B de grau mínimo \(t\);
 - buscar uma chave;
 - inserir chaves, fazendo o **split** (divisão) dos nós cheios;
+- remover chaves, emprestando de um irmão ou **fundindo** nós;
 - justificar por que a altura é \(O(\log_t n)\).
 
 > [!NOTE]
@@ -256,6 +257,206 @@ add 100           raiz cheia: split, o 40 sobe
                   [10]     [30]  [50]  [70]  [90 100]
 ```
 
+## Remoção
+
+Na inserção, o risco era um nó encher demais. Aqui é o contrário: um nó ficar com **menos** de \(t - 1\) chaves.
+
+A estratégia é a mesma da inserção, ao avesso: **arrumar na descida**. Antes de entrar em um filho que está no mínimo, garantimos que ele passe a ter pelo menos \(t\) chaves. Assim, dá para tirar uma chave dele sem quebrar as regras, e não precisamos voltar corrigindo.
+
+### Os casos
+
+Estamos em um nó \(x\), procurando a chave \(k\):
+
+| Situação | O que fazer |
+|---|---|
+| \(k\) está em \(x\), e \(x\) é folha | apagar direto |
+| \(k\) está em \(x\) (interno), e o filho à **esquerda** dela tem \(\ge t\) chaves | trocar \(k\) pelo **antecessor** (maior chave desse filho) e remover o antecessor lá embaixo |
+| senão, o filho à **direita** tem \(\ge t\) chaves | o mesmo, com o **sucessor** (menor chave desse filho) |
+| senão, os dois vizinhos têm \(t - 1\) | **fundir** os dois com \(k\) no meio e remover \(k\) do nó fundido |
+| \(k\) não está em \(x\), e o próximo filho tem \(t - 1\) chaves | **reforçar** o filho antes de descer |
+
+Reforçar um filho pode ser feito de duas formas:
+
+1. **Emprestar:** se um irmão vizinho tem \(\ge t\) chaves, a chave do pai desce para o filho e uma chave do irmão sobe para o lugar dela.
+2. **Fundir:** se os vizinhos estão no mínimo, o filho, a chave do pai e um irmão viram um nó só, com \(2t - 1\) chaves.
+
+A chave sempre passa pelo pai. Mover direto de um irmão para o outro quebraria a ordem.
+
+### O código
+
+Primeiro, os dois auxiliares que acham o antecessor e o sucessor:
+
+```java
+private int maximo(No no) {
+    while (!no.folha) {
+        no = no.filhos[no.n];
+    }
+    return no.chaves[no.n - 1];
+}
+
+private int minimo(No no) {
+    while (!no.folha) {
+        no = no.filhos[0];
+    }
+    return no.chaves[0];
+}
+```
+
+A fusão é o split ao contrário: a chave do pai desce e o nó da direita é absorvido.
+
+```java
+// Junta o filho i, a chave i do pai e o filho i + 1. Os dois filhos têm t - 1 chaves.
+private void fundir(No pai, int i) {
+    No esq = pai.filhos[i];
+    No dir = pai.filhos[i + 1];
+
+    esq.chaves[esq.n] = pai.chaves[i];
+    System.arraycopy(dir.chaves, 0, esq.chaves, esq.n + 1, dir.n);
+    if (!esq.folha) {
+        System.arraycopy(dir.filhos, 0, esq.filhos, esq.n + 1, dir.n + 1);
+    }
+    esq.n += 1 + dir.n;
+
+    // fecha o buraco no pai
+    System.arraycopy(pai.chaves, i + 1, pai.chaves, i, pai.n - i - 1);
+    System.arraycopy(pai.filhos, i + 2, pai.filhos, i + 1, pai.n - i - 1);
+    pai.n--;
+}
+```
+
+Nos empréstimos, o filho que recebe a chave do pai também recebe um filho do irmão (se não for folha).
+
+```java
+private void emprestarDaEsquerda(No pai, int i) {
+    No filho = pai.filhos[i];
+    No irmao = pai.filhos[i - 1];
+
+    System.arraycopy(filho.chaves, 0, filho.chaves, 1, filho.n);
+    filho.chaves[0] = pai.chaves[i - 1];         // desce do pai
+    if (!filho.folha) {
+        System.arraycopy(filho.filhos, 0, filho.filhos, 1, filho.n + 1);
+        filho.filhos[0] = irmao.filhos[irmao.n];
+    }
+    pai.chaves[i - 1] = irmao.chaves[irmao.n - 1]; // sobe do irmão
+    filho.n++;
+    irmao.n--;
+}
+
+private void emprestarDaDireita(No pai, int i) {
+    No filho = pai.filhos[i];
+    No irmao = pai.filhos[i + 1];
+
+    filho.chaves[filho.n] = pai.chaves[i];       // desce do pai
+    if (!filho.folha) {
+        filho.filhos[filho.n + 1] = irmao.filhos[0];
+        System.arraycopy(irmao.filhos, 1, irmao.filhos, 0, irmao.n);
+    }
+    pai.chaves[i] = irmao.chaves[0];             // sobe do irmão
+    System.arraycopy(irmao.chaves, 1, irmao.chaves, 0, irmao.n - 1);
+    filho.n++;
+    irmao.n--;
+}
+```
+
+O `reforcar` escolhe qual deles usar. Ele devolve a posição do filho por onde a descida continua, porque fundir com o irmão da esquerda muda essa posição.
+
+```java
+private int reforcar(No pai, int i) {
+    if (i > 0 && pai.filhos[i - 1].n >= t) {
+        emprestarDaEsquerda(pai, i);
+    } else if (i < pai.n && pai.filhos[i + 1].n >= t) {
+        emprestarDaDireita(pai, i);
+    } else {
+        if (i == pai.n) {
+            i--;                                 // último filho: funde com o da esquerda
+        }
+        fundir(pai, i);
+    }
+    return i;
+}
+```
+
+Com as peças prontas, o `remove`:
+
+```java
+public void remove(int valor) {
+    if (!contains(valor)) {
+        return;                                  // não existe: não faz nada
+    }
+    remove(raiz, valor);
+    if (raiz.n == 0 && !raiz.folha) {            // raiz vazia: a árvore encolhe
+        raiz = raiz.filhos[0];
+    }
+}
+
+private void remove(No no, int valor) {
+    int i = 0;
+    while (i < no.n && valor > no.chaves[i]) {
+        i++;
+    }
+    boolean achou = i < no.n && no.chaves[i] == valor;
+
+    if (no.folha) {                              // o contains garante que achou
+        System.arraycopy(no.chaves, i + 1, no.chaves, i, no.n - i - 1);
+        no.n--;
+    } else if (!achou) {
+        if (no.filhos[i].n == t - 1) {
+            i = reforcar(no, i);
+        }
+        remove(no.filhos[i], valor);
+    } else if (no.filhos[i].n >= t) {
+        no.chaves[i] = maximo(no.filhos[i]);     // antecessor
+        remove(no.filhos[i], no.chaves[i]);
+    } else if (no.filhos[i + 1].n >= t) {
+        no.chaves[i] = minimo(no.filhos[i + 1]); // sucessor
+        remove(no.filhos[i + 1], no.chaves[i]);
+    } else {
+        fundir(no, i);
+        remove(no.filhos[i], valor);
+    }
+}
+```
+
+**A raiz que fica vazia é o único momento em que a árvore perde altura.** Como o nível some por cima, as folhas continuam todas na mesma profundidade.
+
+### Removendo passo a passo
+
+Partimos da árvore com `10, 20, ..., 100` montada acima (\(t = 2\)):
+
+```text
+início                        [40]
+                           /        \
+                       [20]          [60 | 80]
+                      /    \        /    |    \
+                  [10]     [30]  [50]  [70]  [90 100]
+
+remove 100        folha com sobra: apaga direto
+                              [40]
+                           /        \
+                       [20]          [60 | 80]
+                      /    \        /    |    \
+                  [10]     [30]  [50]  [70]  [90]
+
+remove 90         [90] está no mínimo, e o irmão [70] também: funde com o 80
+                              [40]
+                           /        \
+                       [20]          [60]
+                      /    \        /    \
+                  [10]     [30]  [50]    [70 80]
+
+remove 50         [60] e [20] estão no mínimo: funde com o 40, a árvore encolhe
+                  depois [50] empresta da direita: o 60 desce, o 70 sobe
+                        [20 | 40 | 70]
+                       /    |    |    \
+                   [10]   [30]  [60]  [80]
+
+remove 40         chave interna, vizinhos no mínimo: funde [30] 40 [60]
+                  e apaga o 40 do nó fundido
+                           [20 | 70]
+                          /    |    \
+                      [10]  [30 60]  [80]
+```
+
 ## Percurso em ordem
 
 Intercalamos filhos e chaves: filho 0, chave 0, filho 1, chave 1, e assim por diante, terminando no último filho. O resultado sai ordenado.
@@ -278,18 +479,15 @@ private void emOrdem(No no) {
 }
 ```
 
-## E a remoção?
-
-Na remoção o risco é o contrário: um nó ficar com menos de \(t - 1\) chaves. A correção é **pegar uma chave emprestada** de um irmão (passando pelo pai) ou, se os irmãos estiverem no mínimo, **fundir** dois nós com a chave do pai que os separa. Quando a raiz fica sem chaves, a árvore perde um nível. A implementação fica fora desta página.
-
 ## Quanto custa?
 
 | Operação | Nós visitados | Tempo de CPU (com busca linear no nó) |
 |---|---|---|
 | `contains` | \(O(\log_t n)\) | \(O(t \log_t n)\) |
 | `add` | \(O(\log_t n)\) | \(O(t \log_t n)\) |
+| `remove` | \(O(\log_t n)\) | \(O(t \log_t n)\) |
 
-No disco, o que pesa é a primeira coluna: cada nó visitado é uma leitura, e cada split escreve poucos blocos. Trocando a busca linear por busca binária, a busca faz \(O(\log n)\) comparações no total. A inserção ainda desloca até \(O(t)\) posições por split.
+No disco, o que pesa é a primeira coluna: cada nó visitado é uma leitura, e cada split escreve poucos blocos. Trocando a busca linear por busca binária, a busca faz \(O(\log n)\) comparações no total. Inserção e remoção ainda deslocam até \(O(t)\) posições por nó ajustado. Ao trocar uma chave interna pelo antecessor ou sucessor, o `remove` percorre parte do caminho duas vezes, o que não muda a ordem do custo.
 
 ## Árvore B+
 
@@ -310,12 +508,14 @@ Tente cada um antes de abrir o gabarito.
 2. Insira `1, 2, 3, 4, 5, 6, 7` em uma árvore B com \(t = 2\). Como ela fica?
 3. Qual o maior número de chaves de uma árvore B com \(t = 2\) e altura 2?
 4. Por que o split da raiz mantém todas as folhas no mesmo nível?
+5. Na árvore do exercício 2, remova o `3`. Como ela fica?
 
 {{< details title="Gabarito" >}}
 1. Mínimo \(t - 1 = 2\), máximo \(2t - 1 = 5\).
 2. A raiz é `[2 4]`, com as folhas `[1]`, `[3]` e `[5 6 7]`.
 3. \(4^3 - 1 = 63\): são \(1 + 4 + 16 = 21\) nós, cada um com 3 chaves.
 4. Porque o nível novo é criado **acima** de todos os outros. A distância até a raiz aumenta em 1 para todas as folhas ao mesmo tempo.
+5. A folha `[3]` está no mínimo e o irmão da direita tem sobra: o `4` desce e o `5` sobe. A raiz fica `[2 5]`, com as folhas `[1]`, `[4]` e `[6 7]`.
 {{< /details >}}
 
 {{< quiz titulo="Árvore B" >}}
@@ -353,6 +553,17 @@ Por que a árvore B é adequada para disco?
 Muitos filhos por nó fazem a base do logaritmo crescer.
 {{< /questao >}}
 
+{{< questao >}}
+Na remoção, o que fazer antes de descer para um filho com \(t - 1\) chaves quando os irmãos vizinhos também estão no mínimo?
+
+- [ ] Fazer um split no filho.
+- [x] Fundir o filho com um irmão e com a chave do pai que os separa.
+- [ ] Mover uma chave direto de um irmão para o outro.
+- [ ] Remover o filho inteiro.
+---
+O nó fundido fica com \(2t - 1\) chaves e pode perder uma sem quebrar as regras.
+{{< /questao >}}
+
 {{< /quiz >}}
 
 ## Resumo
@@ -362,6 +573,8 @@ Muitos filhos por nó fazem a base do logaritmo crescer.
 - A altura é \(O(\log_t n)\), o que significa poucas leituras de disco.
 - A inserção acontece na folha, e nós cheios são divididos na descida: a mediana sobe.
 - A árvore só cresce em altura quando a raiz é dividida.
+- Na remoção, um filho no mínimo é reforçado antes da descida: **empresta** de um irmão ou **funde** com ele.
+- A árvore só perde altura quando a raiz fica sem chaves.
 
 ## Notas
 
