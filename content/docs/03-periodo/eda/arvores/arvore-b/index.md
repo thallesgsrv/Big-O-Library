@@ -16,11 +16,11 @@ A **árvore B**, criada por Rudolf Bayer e Edward McCreight no começo dos anos 
 Ao final você deve conseguir:
 
 - explicar por que uma árvore baixa importa quando os dados estão no disco;
-- enumerar as regras de uma árvore B de grau mínimo \(t\);
+- enumerar as regras de uma árvore B de ordem \(m\);
 - buscar uma chave;
 - inserir chaves, fazendo o **split** (divisão) dos nós cheios;
-- remover chaves, emprestando de um irmão ou **fundindo** nós;
-- justificar por que a altura é \(O(\log_t n)\).
+- remover chaves, tratando o *underflow* com **redistribuição** ou **concatenação**;
+- justificar por que a altura é \(O(\log_m n)\).
 
 > [!NOTE]
 > **Antes de começar, ajuda ter à mão:**
@@ -53,30 +53,36 @@ Um nó com chaves \(k_1 < k_2 < \dots < k_m\), se não for folha, tem \(m + 1\) 
 
 ### As regras
 
-Uma árvore B é definida por um **grau mínimo** \(t \ge 2\):
+Uma árvore B é definida pela sua **ordem** \(m\): o número máximo de filhos de um nó.
 
 1. As chaves de um nó ficam em ordem crescente.
-2. Um nó interno com \(m\) chaves tem exatamente \(m + 1\) filhos, e as chaves de cada filho respeitam as divisórias.
-3. Todo nó tem **no máximo** \(2t - 1\) chaves (e \(2t\) filhos).
-4. Todo nó, **menos a raiz**, tem **no mínimo** \(t - 1\) chaves. A raiz de uma árvore não vazia tem pelo menos 1.
+2. Um nó interno com \(k\) chaves tem exatamente \(k + 1\) filhos, e as chaves de cada filho respeitam as divisórias.
+3. Todo nó tem **no máximo** \(m\) filhos e \(m - 1\) chaves.
+4. Todo nó, **menos a raiz**, tem **no mínimo** \(\lfloor (m - 1)/2 \rfloor\) chaves. A raiz de uma árvore não vazia tem pelo menos 1.
 5. **Todas as folhas estão na mesma profundidade.**
 
-Com \(t = 2\), cada nó tem de 1 a 3 chaves e um nó interno tem de 2 a 4 filhos. É a chamada **árvore 2-3-4**.
+| Ordem \(m\) | Máximo de chaves | Mínimo de chaves (fora a raiz) |
+|---|---|---|
+| 4 | 3 | 1 |
+| 5 | 4 | 2 |
+| 6 | 5 | 2 |
+
+Com \(m = 4\), usada nos exemplos de inserção, cada nó tem de 1 a 3 chaves e um nó interno tem de 2 a 4 filhos. É a chamada **árvore 2-3-4**.
 
 > [!NOTE]
-> Alguns livros definem a árvore B pela **ordem** (o número máximo de filhos de um nó), e não pelo grau mínimo. Uma árvore de grau mínimo \(t\) corresponde à ordem \(2t\). Antes de resolver um exercício, confira qual definição ele usa. Aqui seguimos o Cormen.
+> Alguns livros, como o do Cormen, definem a árvore B pelo **grau mínimo** \(t\): cada nó (menos a raiz) tem de \(t - 1\) a \(2t - 1\) chaves. Isso corresponde à ordem \(m = 2t\). Antes de resolver um exercício, confira qual definição ele usa.
 
 ### Por que a altura é pequena
 
-Vamos contar o **menor** número de chaves de uma árvore de altura \(h\) (uma folha sozinha tem altura 0). A raiz tem 1 chave e 2 filhos, e cada um dos outros nós tem \(t - 1\) chaves e \(t\) filhos. No nível \(d \ge 1\) há \(2t^{d-1}\) nós:
+Vamos contar o **menor** número de chaves de uma árvore de altura \(h\) (uma folha sozinha tem altura 0). Chame de \(c = \lceil m/2 \rceil\) o menor número de filhos de um nó interno que não é a raiz. A raiz tem pelo menos 1 chave e 2 filhos, e cada um dos outros nós tem pelo menos \(c - 1\) chaves. No nível \(d \ge 1\) há no mínimo \(2c^{d-1}\) nós:
 
 $$
-n \ge 1 + (t-1) \sum_{d=1}^{h} 2t^{d-1} = 2t^h - 1
+n \ge 1 + (c-1) \sum_{d=1}^{h} 2c^{d-1} = 2c^h - 1
 \quad\Longrightarrow\quad
-h \le \log_t \frac{n+1}{2}
+h \le \log_c \frac{n+1}{2}
 $$
 
-A base do logaritmo agora é \(t\). Com \(t = 500\), uma árvore de altura 2 comporta até \(1000^3 - 1\) chaves, quase 1 bilhão: **três níveis**, contra os 30 da árvore binária.
+A base do logaritmo agora cresce com a ordem. Com \(m = 1000\), uma árvore de altura 2 comporta até \(1000^3 - 1\) chaves, quase 1 bilhão: **três níveis**, contra os 30 da árvore binária.
 
 ## O nó
 
@@ -91,22 +97,29 @@ public class ArvoreB {
         No[] filhos;
         boolean folha;
 
-        No(int t, boolean folha) {
-            this.chaves = new int[2 * t - 1];
-            this.filhos = new No[2 * t];
+        No(int m, boolean folha) {
+            this.chaves = new int[m - 1];
+            this.filhos = new No[m];
             this.folha = folha;
         }
     }
 
-    private final int t;       // grau mínimo (t >= 2)
+    private final int m;       // ordem: máximo de filhos
+    private final int min;     // mínimo de chaves fora da raiz
     private No raiz;
 
-    public ArvoreB(int t) {
-        this.t = t;
-        this.raiz = new No(t, true);
+    public ArvoreB(int m) {
+        if (m < 4 || m % 2 != 0) {
+            throw new IllegalArgumentException("use uma ordem par, a partir de 4");
+        }
+        this.m = m;
+        this.min = (m - 1) / 2;
+        this.raiz = new No(m, true);
     }
 }
 ```
+
+O código exige \(m\) par por causa da forma de inserir, explicada em [Dividir na descida](#dividir-na-descida).
 
 ## Busca
 
@@ -133,18 +146,18 @@ public boolean contains(int valor) {
 
 ## Inserção
 
-Uma chave nova **sempre entra em uma folha**. O problema é a folha cheia, com \(2t - 1\) chaves. A solução é o **split**.
+Uma chave nova **sempre entra em uma folha**. O problema é a folha cheia, com \(m - 1\) chaves. A solução é o **split**.
 
 ### Split
 
-Dividir um nó cheio significa:
+Dividir um nó cheio de ordem par significa:
 
 1. a chave do **meio** (mediana) sobe para o pai;
-2. as \(t - 1\) chaves menores ficam no nó original;
-3. as \(t - 1\) chaves maiores vão para um nó novo, à direita;
-4. se o nó não for folha, os \(t\) últimos filhos vão junto.
+2. as chaves menores ficam no nó original;
+3. as chaves maiores vão para um nó novo, à direita;
+4. se o nó não for folha, os filhos da metade direita vão junto.
 
-Com \(t = 2\), dividindo o filho cheio `[50 60 70]`:
+Com \(m = 4\), dividindo o filho cheio `[50 60 70]`:
 
 ```text
 Antes                          Depois
@@ -158,20 +171,20 @@ Antes                          Depois
 // Divide o filho i de pai. O filho está cheio e o pai não.
 private void dividir(No pai, int i) {
     No esq = pai.filhos[i];
-    No dir = new No(t, esq.folha);
-    dir.n = t - 1;
+    No dir = new No(m, esq.folha);
+    dir.n = min;               // com m par, sobram min chaves de cada lado
 
-    System.arraycopy(esq.chaves, t, dir.chaves, 0, t - 1);
+    System.arraycopy(esq.chaves, min + 1, dir.chaves, 0, min);
     if (!esq.folha) {
-        System.arraycopy(esq.filhos, t, dir.filhos, 0, t);
+        System.arraycopy(esq.filhos, min + 1, dir.filhos, 0, min + 1);
     }
-    esq.n = t - 1;             // o que passar de n é ignorado
+    esq.n = min;               // o que passar de n é ignorado
 
     // abre espaço no pai
     System.arraycopy(pai.chaves, i, pai.chaves, i + 1, pai.n - i);
     System.arraycopy(pai.filhos, i + 1, pai.filhos, i + 2, pai.n - i);
 
-    pai.chaves[i] = esq.chaves[t - 1];   // a mediana sobe
+    pai.chaves[i] = esq.chaves[min];     // a mediana sobe
     pai.filhos[i + 1] = dir;
     pai.n++;
 }
@@ -179,17 +192,20 @@ private void dividir(No pai, int i) {
 
 ### Dividir na descida
 
-Para a mediana subir, o pai precisa ter espaço. Em vez de voltar corrigindo, **dividimos todo nó cheio que aparecer no caminho, antes de entrar nele**. Assim, quando chegamos à folha, ela certamente tem lugar, e a inserção é feita em uma única descida.
+Para a mediana subir, o pai precisa ter espaço. Em vez de voltar corrigindo, **dividimos todo nó com \(m - 1\) chaves que aparecer no caminho, antes de entrar nele**. Isso garante espaço para a chave nova na folha e para uma chave promovida ao nó de cima, e a inserção é feita em uma única descida.
 
 Se a própria **raiz** está cheia, criamos uma raiz nova acima dela e dividimos a antiga. **É o único momento em que a árvore cresce em altura**, e ela cresce por cima. Por isso as folhas continuam todas no mesmo nível, sem rotação nenhuma.
+
+> [!NOTE]
+> Dividir na descida só funciona direto com ordem par. Com \(m\) ímpar, um nó cheio não tem chaves suficientes para as duas metades respeitarem o mínimo. Nesse caso, insira na folha e, se ela passar a ter \(m\) chaves, faça o split e suba, repetindo no pai se preciso.
 
 ```java
 public void add(int valor) {
     if (contains(valor)) {
         return;                          // repetido: não faz nada
     }
-    if (raiz.n == 2 * t - 1) {           // raiz cheia: a árvore cresce
-        No nova = new No(t, false);
+    if (raiz.n == m - 1) {               // raiz cheia: a árvore cresce
+        No nova = new No(m, false);
         nova.filhos[0] = raiz;
         raiz = nova;
         dividir(nova, 0);
@@ -200,7 +216,7 @@ public void add(int valor) {
         while (i < no.n && valor > no.chaves[i]) {
             i++;
         }
-        if (no.filhos[i].n == 2 * t - 1) {
+        if (no.filhos[i].n == m - 1) {
             dividir(no, i);
             if (valor > no.chaves[i]) {  // de que lado da mediana?
                 i++;
@@ -222,7 +238,7 @@ O `contains` no começo evita dividir nós por causa de um valor repetido, ao cu
 
 ### Passo a passo
 
-Inserindo `10, 20, ..., 100` com \(t = 2\):
+Inserindo `10, 20, ..., 100` com \(m = 4\):
 
 ```text
 add 10, 20, 30    [10 20 30]                       (raiz cheia)
@@ -259,41 +275,30 @@ add 100           raiz cheia: split, o 40 sobe
 
 ## Remoção
 
-Na inserção, o risco era um nó encher demais. Aqui é o contrário: um nó ficar com **menos** de \(t - 1\) chaves.
+Na inserção, o risco era um nó encher demais. Aqui é o contrário: um nó ficar com **menos** chaves que o mínimo, o chamado ***underflow***.
 
-A estratégia é a mesma da inserção, ao avesso: **arrumar na descida**. Antes de entrar em um filho que está no mínimo, garantimos que ele passe a ter pelo menos \(t\) chaves. Assim, dá para tirar uma chave dele sem quebrar as regras, e não precisamos voltar corrigindo.
+A remoção **sempre acontece em uma folha**:
 
-### Os casos
+1. Se a chave está em um nó interno, troque-a pelo **antecessor** (maior chave da subárvore à esquerda) ou pelo **sucessor** (menor chave da subárvore à direita), que sempre está em uma folha.
+2. Apague a chave na folha.
+3. Se a folha entrou em *underflow*, corrija com redistribuição ou concatenação.
 
-Estamos em um nó \(x\), procurando a chave \(k\):
+### Redistribuição e concatenação
 
-| Situação | O que fazer |
+| Situação do irmão vizinho | O que fazer |
 |---|---|
-| \(k\) está em \(x\), e \(x\) é folha | apagar direto |
-| \(k\) está em \(x\) (interno), e o filho à **esquerda** dela tem \(\ge t\) chaves | trocar \(k\) pelo **antecessor** (maior chave desse filho) e remover o antecessor lá embaixo |
-| senão, o filho à **direita** tem \(\ge t\) chaves | o mesmo, com o **sucessor** (menor chave desse filho) |
-| senão, os dois vizinhos têm \(t - 1\) | **fundir** os dois com \(k\) no meio e remover \(k\) do nó fundido |
-| \(k\) não está em \(x\), e o próximo filho tem \(t - 1\) chaves | **reforçar** o filho antes de descer |
+| tem **mais** que o mínimo | **redistribuição**: a chave do pai desce para o nó em *underflow* e uma chave do irmão sobe para o lugar dela |
+| está **no** mínimo | **concatenação**: o nó, a chave do pai que os separa e o irmão viram um nó só |
 
-Reforçar um filho pode ser feito de duas formas:
+A redistribuição lembra uma rotação: a chave sempre passa pelo pai. Mover direto de um irmão para o outro quebraria a ordem.
 
-1. **Emprestar:** se um irmão vizinho tem \(\ge t\) chaves, a chave do pai desce para o filho e uma chave do irmão sobe para o lugar dela.
-2. **Fundir:** se os vizinhos estão no mínimo, o filho, a chave do pai e um irmão viram um nó só, com \(2t - 1\) chaves.
-
-A chave sempre passa pelo pai. Mover direto de um irmão para o outro quebraria a ordem.
+A concatenação tira uma chave do pai. Se isso deixar o pai em *underflow*, repetimos o mesmo tratamento um nível acima. Se a raiz ficar sem chaves, o nó concatenado vira a nova raiz.
 
 ### O código
 
-Primeiro, os dois auxiliares que acham o antecessor e o sucessor:
+A recursão desce até a folha e, **na volta**, cada pai verifica se o filho ficou em *underflow*. Aqui a chave interna é trocada pelo sucessor:
 
 ```java
-private int maximo(No no) {
-    while (!no.folha) {
-        no = no.filhos[no.n];
-    }
-    return no.chaves[no.n - 1];
-}
-
 private int minimo(No no) {
     while (!no.folha) {
         no = no.filhos[0];
@@ -302,11 +307,11 @@ private int minimo(No no) {
 }
 ```
 
-A fusão é o split ao contrário: a chave do pai desce e o nó da direita é absorvido.
+A concatenação é o split ao contrário: a chave do pai desce e o nó da direita é absorvido.
 
 ```java
-// Junta o filho i, a chave i do pai e o filho i + 1. Os dois filhos têm t - 1 chaves.
-private void fundir(No pai, int i) {
+// Junta o filho i, a chave i do pai e o filho i + 1.
+private void concatenar(No pai, int i) {
     No esq = pai.filhos[i];
     No dir = pai.filhos[i + 1];
 
@@ -324,10 +329,10 @@ private void fundir(No pai, int i) {
 }
 ```
 
-Nos empréstimos, o filho que recebe a chave do pai também recebe um filho do irmão (se não for folha).
+Na redistribuição, o nó que recebe a chave do pai também recebe um filho do irmão (se não for folha).
 
 ```java
-private void emprestarDaEsquerda(No pai, int i) {
+private void redistribuirDaEsquerda(No pai, int i) {
     No filho = pai.filhos[i];
     No irmao = pai.filhos[i - 1];
 
@@ -342,7 +347,7 @@ private void emprestarDaEsquerda(No pai, int i) {
     irmao.n--;
 }
 
-private void emprestarDaDireita(No pai, int i) {
+private void redistribuirDaDireita(No pai, int i) {
     No filho = pai.filhos[i];
     No irmao = pai.filhos[i + 1];
 
@@ -358,21 +363,19 @@ private void emprestarDaDireita(No pai, int i) {
 }
 ```
 
-O `reforcar` escolhe qual deles usar. Ele devolve a posição do filho por onde a descida continua, porque fundir com o irmão da esquerda muda essa posição.
+O `corrigir` escolhe o que fazer com o filho em *underflow*:
 
 ```java
-private int reforcar(No pai, int i) {
-    if (i > 0 && pai.filhos[i - 1].n >= t) {
-        emprestarDaEsquerda(pai, i);
-    } else if (i < pai.n && pai.filhos[i + 1].n >= t) {
-        emprestarDaDireita(pai, i);
+private void corrigir(No pai, int i) {
+    if (i > 0 && pai.filhos[i - 1].n > min) {
+        redistribuirDaEsquerda(pai, i);
+    } else if (i < pai.n && pai.filhos[i + 1].n > min) {
+        redistribuirDaDireita(pai, i);
+    } else if (i > 0) {
+        concatenar(pai, i - 1);                  // com o irmão da esquerda
     } else {
-        if (i == pai.n) {
-            i--;                                 // último filho: funde com o da esquerda
-        }
-        fundir(pai, i);
+        concatenar(pai, i);                      // primeiro filho: com o da direita
     }
-    return i;
 }
 ```
 
@@ -394,25 +397,19 @@ private void remove(No no, int valor) {
     while (i < no.n && valor > no.chaves[i]) {
         i++;
     }
-    boolean achou = i < no.n && no.chaves[i] == valor;
-
-    if (no.folha) {                              // o contains garante que achou
+    if (no.folha) {                              // o contains garante que está aqui
         System.arraycopy(no.chaves, i + 1, no.chaves, i, no.n - i - 1);
         no.n--;
-    } else if (!achou) {
-        if (no.filhos[i].n == t - 1) {
-            i = reforcar(no, i);
-        }
-        remove(no.filhos[i], valor);
-    } else if (no.filhos[i].n >= t) {
-        no.chaves[i] = maximo(no.filhos[i]);     // antecessor
-        remove(no.filhos[i], no.chaves[i]);
-    } else if (no.filhos[i + 1].n >= t) {
-        no.chaves[i] = minimo(no.filhos[i + 1]); // sucessor
-        remove(no.filhos[i + 1], no.chaves[i]);
-    } else {
-        fundir(no, i);
-        remove(no.filhos[i], valor);
+        return;
+    }
+    if (i < no.n && no.chaves[i] == valor) {     // chave interna
+        valor = minimo(no.filhos[i + 1]);        // troca pelo sucessor
+        no.chaves[i] = valor;                    // e passa a removê-lo da folha
+        i++;                                     // o sucessor está à direita
+    }
+    remove(no.filhos[i], valor);
+    if (no.filhos[i].n < min) {
+        corrigir(no, i);
     }
 }
 ```
@@ -421,7 +418,7 @@ private void remove(No no, int valor) {
 
 ### Removendo passo a passo
 
-Partimos da árvore com `10, 20, ..., 100` montada acima (\(t = 2\)):
+Partimos da árvore com `10, 20, ..., 100` montada acima (\(m = 4\), mínimo de 1 chave):
 
 ```text
 início                        [40]
@@ -437,24 +434,28 @@ remove 100        folha com sobra: apaga direto
                       /    \        /    |    \
                   [10]     [30]  [50]  [70]  [90]
 
-remove 90         [90] está no mínimo, e o irmão [70] também: funde com o 80
+remove 90         underflow, irmão [70] no mínimo: concatena 70, 80
                               [40]
                            /        \
                        [20]          [60]
                       /    \        /    \
                   [10]     [30]  [50]    [70 80]
 
-remove 50         [60] e [20] estão no mínimo: funde com o 40, a árvore encolhe
-                  depois [50] empresta da direita: o 60 desce, o 70 sobe
-                        [20 | 40 | 70]
-                       /    |    |    \
-                   [10]   [30]  [60]  [80]
+remove 50         underflow, irmão [70 80] tem sobra: redistribui
+                  o 60 desce e o 70 sobe
+                              [40]
+                           /        \
+                       [20]          [70]
+                      /    \        /    \
+                  [10]     [30]  [60]    [80]
 
-remove 40         chave interna, vizinhos no mínimo: funde [30] 40 [60]
-                  e apaga o 40 do nó fundido
-                           [20 | 70]
+remove 40         chave interna: troca pelo sucessor 60 e apaga da folha
+                  underflow, irmão [80] no mínimo: concatena 70, 80
+                  o pai fica vazio, irmão [20] no mínimo: concatena 20, 60
+                  a raiz fica vazia e a árvore encolhe
+                           [20 | 60]
                           /    |    \
-                      [10]  [30 60]  [80]
+                      [10]   [30]   [70 80]
 ```
 
 ## Percurso em ordem
@@ -483,11 +484,11 @@ private void emOrdem(No no) {
 
 | Operação | Nós visitados | Tempo de CPU (com busca linear no nó) |
 |---|---|---|
-| `contains` | \(O(\log_t n)\) | \(O(t \log_t n)\) |
-| `add` | \(O(\log_t n)\) | \(O(t \log_t n)\) |
-| `remove` | \(O(\log_t n)\) | \(O(t \log_t n)\) |
+| `contains` | \(O(\log_m n)\) | \(O(m \log_m n)\) |
+| `add` | \(O(\log_m n)\) | \(O(m \log_m n)\) |
+| `remove` | \(O(\log_m n)\) | \(O(m \log_m n)\) |
 
-No disco, o que pesa é a primeira coluna: cada nó visitado é uma leitura, e cada split escreve poucos blocos. Trocando a busca linear por busca binária, a busca faz \(O(\log n)\) comparações no total. Inserção e remoção ainda deslocam até \(O(t)\) posições por nó ajustado. Ao trocar uma chave interna pelo antecessor ou sucessor, o `remove` percorre parte do caminho duas vezes, o que não muda a ordem do custo.
+No disco, o que pesa é a primeira coluna: cada nó visitado é uma leitura, e cada split escreve poucos blocos. Trocando a busca linear por busca binária, a busca faz \(O(\log n)\) comparações no total. Inserção e remoção ainda deslocam até \(O(m)\) posições por nó ajustado. Ao trocar uma chave interna pelo antecessor ou sucessor, o `remove` percorre parte do caminho duas vezes, o que não muda a ordem do custo.
 
 ## Árvore B+
 
@@ -504,18 +505,18 @@ Bancos de dados e sistemas de arquivos costumam usar variações, principalmente
 
 Tente cada um antes de abrir o gabarito.
 
-1. Com \(t = 3\), quais são o mínimo e o máximo de chaves de um nó que não é a raiz?
-2. Insira `1, 2, 3, 4, 5, 6, 7` em uma árvore B com \(t = 2\). Como ela fica?
-3. Qual o maior número de chaves de uma árvore B com \(t = 2\) e altura 2?
+1. Com \(m = 6\), quais são o mínimo e o máximo de chaves de um nó que não é a raiz?
+2. Insira `1, 2, 3, 4, 5, 6, 7` em uma árvore B com \(m = 4\). Como ela fica?
+3. Qual o maior número de chaves de uma árvore B com \(m = 4\) e altura 2?
 4. Por que o split da raiz mantém todas as folhas no mesmo nível?
 5. Na árvore do exercício 2, remova o `3`. Como ela fica?
 
 {{< details title="Gabarito" >}}
-1. Mínimo \(t - 1 = 2\), máximo \(2t - 1 = 5\).
+1. Mínimo \(\lfloor 5/2 \rfloor = 2\), máximo \(m - 1 = 5\).
 2. A raiz é `[2 4]`, com as folhas `[1]`, `[3]` e `[5 6 7]`.
 3. \(4^3 - 1 = 63\): são \(1 + 4 + 16 = 21\) nós, cada um com 3 chaves.
 4. Porque o nível novo é criado **acima** de todos os outros. A distância até a raiz aumenta em 1 para todas as folhas ao mesmo tempo.
-5. A folha `[3]` está no mínimo e o irmão da direita tem sobra: o `4` desce e o `5` sobe. A raiz fica `[2 5]`, com as folhas `[1]`, `[4]` e `[6 7]`.
+5. A folha do `3` entra em *underflow*. O irmão da esquerda está no mínimo, mas o da direita tem sobra: redistribuição, o `4` desce e o `5` sobe. A raiz fica `[2 5]`, com as folhas `[1]`, `[4]` e `[6 7]`.
 {{< /details >}}
 
 {{< quiz titulo="Árvore B" >}}
@@ -528,7 +529,7 @@ O que acontece no split de um nó cheio?
 - [ ] O nó ganha um filho abaixo com a chave nova.
 - [ ] É feita uma rotação com o irmão.
 ---
-A mediana vira a divisória entre os dois nós, cada um com \(t - 1\) chaves.
+A mediana vira a divisória entre os dois nós, cada um respeitando o mínimo de chaves.
 {{< /questao >}}
 
 {{< questao >}}
@@ -536,7 +537,7 @@ Quando a altura de uma árvore B aumenta na inserção?
 
 - [ ] Sempre que uma folha é dividida.
 - [x] Somente quando a raiz é dividida.
-- [ ] A cada \(t\) inserções.
+- [ ] A cada \(m\) inserções.
 - [ ] Quando há um nó desbalanceado.
 ---
 O split de outros nós só aumenta a largura. A raiz dividida cria um nível acima.
@@ -554,14 +555,14 @@ Muitos filhos por nó fazem a base do logaritmo crescer.
 {{< /questao >}}
 
 {{< questao >}}
-Na remoção, o que fazer antes de descer para um filho com \(t - 1\) chaves quando os irmãos vizinhos também estão no mínimo?
+Na remoção, uma folha entrou em *underflow* e os irmãos vizinhos estão no mínimo. O que fazer?
 
-- [ ] Fazer um split no filho.
-- [x] Fundir o filho com um irmão e com a chave do pai que os separa.
+- [ ] Fazer um split na folha.
+- [x] Concatenar a folha com um irmão e com a chave do pai que os separa.
 - [ ] Mover uma chave direto de um irmão para o outro.
-- [ ] Remover o filho inteiro.
+- [ ] Deixar a folha abaixo do mínimo.
 ---
-O nó fundido fica com \(2t - 1\) chaves e pode perder uma sem quebrar as regras.
+O nó concatenado cabe no limite de \(m - 1\) chaves. O pai perde uma chave e também precisa ser verificado.
 {{< /questao >}}
 
 {{< /quiz >}}
@@ -569,11 +570,12 @@ O nó fundido fica com \(2t - 1\) chaves e pode perder uma sem quebrar as regras
 ## Resumo
 
 - A árvore B é uma árvore de busca com **várias chaves por nó** e todas as folhas no mesmo nível.
-- Com grau mínimo \(t\), cada nó (menos a raiz) tem de \(t - 1\) a \(2t - 1\) chaves.
-- A altura é \(O(\log_t n)\), o que significa poucas leituras de disco.
+- Com ordem \(m\), cada nó (menos a raiz) tem de \(\lfloor (m-1)/2 \rfloor\) a \(m - 1\) chaves.
+- A altura é \(O(\log_m n)\), o que significa poucas leituras de disco.
 - A inserção acontece na folha, e nós cheios são divididos na descida: a mediana sobe.
 - A árvore só cresce em altura quando a raiz é dividida.
-- Na remoção, um filho no mínimo é reforçado antes da descida: **empresta** de um irmão ou **funde** com ele.
+- A remoção também acontece na folha: chaves internas são trocadas pelo antecessor ou sucessor.
+- O *underflow* é resolvido com **redistribuição** (irmão com sobra) ou **concatenação** (irmão no mínimo).
 - A árvore só perde altura quando a raiz fica sem chaves.
 
 ## Notas
