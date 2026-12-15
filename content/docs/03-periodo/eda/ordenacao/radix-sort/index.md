@@ -48,7 +48,7 @@ Isso só funciona se cada passada for **estável**: elementos com o mesmo dígit
 
 Use ▶ para executar sozinho ou ▶| para avançar um passo por vez (◀ volta). A linha do pseudocódigo que está sendo executada fica acesa. Nas barras, **laranja** é o que está sendo comparado ou trocado, **azul** é o elemento em foco (o elemento lido) e **verde** é o que já está no lugar certo.
 
-{{< viz algoritmo="radix" >}}
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/radix-sort/)
 
 Observe a linha de dígitos: ela muda a cada passada, e os números que empatam em um dígito mantêm a ordem que tinham. É isso que faz o resultado final sair ordenado.
 

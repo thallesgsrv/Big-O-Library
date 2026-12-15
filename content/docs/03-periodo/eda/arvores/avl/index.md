@@ -326,7 +326,7 @@ A BST comum teria altura 6 para essa entrada. A AVL tem altura 2.
 
 A animação insere `30, 20, 10, 40, 50, 25, 5, 35, 8`. Passe pelos quatro casos (esquerda-esquerda, direita-direita, direita-esquerda e esquerda-direita) e acompanhe o balance de cada nó (`fb` na animação): ele fica laranja quando passa de ±1.
 
-{{< viz algoritmo="avl" >}}
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/avl/)
 
 ## Quanto custa?
 

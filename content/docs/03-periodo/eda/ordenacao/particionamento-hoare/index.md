@@ -145,6 +145,12 @@ Num teste meu, ordenando 1 milhão de inteiros aleatórios, o Lomuto (pivô no �
 
 Muitas implementações práticas de quick sort usam variações do esquema de Hoare. Para estudar, vale conhecer os dois: o Lomuto, pela clareza; o Hoare, pela esperteza.
 
+## Veja funcionando
+
+Veja os dois índices andando até se cruzarem.
+
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/particionamento-hoare/)
+
 ## Quanto custa?
 
 O particionamento é \(\Theta(n)\), como no Lomuto. O resto da análise do quick sort não muda: melhor caso e caso médio \(\Theta(n \log n)\); o pior caso \(\Theta(n^2)\) existe, mas com pivô no meio (ou aleatório) é raro. Continua **não estável** e **in-place**.

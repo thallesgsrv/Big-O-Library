@@ -16,7 +16,7 @@ Convenção: o que é do projeto tem prefixo **`bo-`** (parciais, classes CSS, s
 | `_default/materiais.html` | índice `/docs` (períodos e extras) |
 | `_default/lab.html`, `mapa.html`, `graficador.html` | páginas do laboratório (`content/lab/`) |
 | `_default/conselho.html`, `colaboradores.html` | Conselho dos Sábios e colaboradores |
-| `_shortcodes/` | `viz` (animações), `quiz` e `questao`, `fila`, `details` |
+| `_shortcodes/` | `quiz` e `questao`, `fila`, `details` |
 | `_markup/` | como o Markdown vira HTML (código, imagens, links, tabelas, alertas, fórmulas) |
 
 As páginas especiais são escolhidas pelo `layout:` no front matter do arquivo em `content/`.
@@ -51,7 +51,6 @@ Os demais (`head`, `navbar`, `sidebar`, `toc`, `footer`, `search`, `scripts/`, `
 | `js/core/` | scripts de todas as páginas (tema, menu, sumário, copiar código, leitura...), incluídos automaticamente |
 | `js/head/`, `js/vendor/` | script que roda no `<head>` e o FlexSearch |
 | `js/search/` | índice e janela da busca |
-| `viz/` | motor das animações de algoritmos (`docs/GUIA-ANIMACOES.md`) |
 | `quiz/` | motor dos quizzes (`docs/GUIA-QUIZ.md`) |
 | `graficador/` | graficador de funções (`expr.js` é testado; `graficador.js` é um arquivo único, sem testes) |
 | `json/search-data.json` | índice da busca, gerado pelo Hugo |

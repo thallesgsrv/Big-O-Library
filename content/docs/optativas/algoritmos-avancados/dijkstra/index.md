@@ -26,11 +26,6 @@ Ao final você deve conseguir:
 > - a página de [BFS](../bfs/);
 > - a página de [Heap e fila de prioridade](../../../03-periodo/eda/arvores/heap/).
 
-## Visualização
-
-Use ▶| para avançar um passo por vez e acompanhe a linha destacada no pseudocódigo. Vermelho é a aresta em análise, azul é o vértice extraído e verde são os vértices finalizados e os caminhos mínimos.
-
-{{< viz algoritmo="dijkstra" >}}
 
 ## Código
 

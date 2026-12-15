@@ -88,7 +88,6 @@ Depois é só preencher o conteúdo, conferir com `hugo server` e abrir um Pull 
 | Quero... | Onde ver |
 | :-- | :-- |
 | Escrever ou melhorar uma disciplina | [Guia de escrita](https://thallesgsrv.github.io/Big-O-Library/contribuir/) e [CONTRIBUTING.md](.github/CONTRIBUTING.md) |
-| Criar a animação de um algoritmo | [Guia de animações](docs/GUIA-ANIMACOES.md) |
 | Colocar um quiz em uma página | [Guia de quiz](docs/GUIA-QUIZ.md) |
 | Rodar as checagens antes do PR | [Checagens de qualidade](docs/DESENVOLVIMENTO.md#checagens-de-qualidade) |
 
@@ -101,9 +100,9 @@ content/docs/                 materiais: NN-periodo/disciplina/ e optativas/
 content/lab/                  laboratório: mapa de pré-requisitos e graficador
 content/contribuir.md         guia de escrita publicado no site
 data/                         disciplinas e pré-requisitos, Conselho dos Sábios
-docs/                         guias de desenvolvimento, animações, quiz e pedagógico
-themes/big-o-library/         tema: layouts, CSS, motor das animações, busca e fórmulas
-scripts/                      validação, acessibilidade, deploy e testes das animações
+docs/                         guias de desenvolvimento, quiz e pedagógico
+themes/big-o-library/         tema: layouts, CSS, busca e fórmulas
+scripts/                      validação, acessibilidade e deploy
 .github/                      guia de contribuição, modelos de issue e PR, workflows do CI
 hugo.yaml                     configuração do Hugo
 ```

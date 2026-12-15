@@ -57,7 +57,7 @@ jobs:
 
       - run: npm ci
 
-      - name: Testes das animações (viz.js)
+      - name: Testes
         run: npm test
 
       - name: CSS compilado está em dia

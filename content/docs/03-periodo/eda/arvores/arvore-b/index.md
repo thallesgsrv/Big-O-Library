@@ -480,6 +480,12 @@ private void emOrdem(No no) {
 }
 ```
 
+## Veja funcionando
+
+Veja os splits na inserção e a redistribuição na remoção.
+
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/arvore-b/)
+
 ## Quanto custa?
 
 | Operação | Nós visitados | Tempo de CPU (com busca linear no nó) |

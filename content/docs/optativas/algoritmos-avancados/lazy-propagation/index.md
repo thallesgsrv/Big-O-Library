@@ -24,11 +24,6 @@ Ao final você deve conseguir:
 >
 > - a página de [Segment tree](../segment-tree/).
 
-## Visualização
-
-Vetor `[5, 3, 8, 6, 2, 7, 4, 1]`. A animação soma 3 em `[2,5]` (repare nos selos laranja `+3` que ficam pendentes sem descer até as folhas) e depois consulta `soma[3,6]`, que força o empurrão (*push*) das pendências.
-
-{{< viz algoritmo="lazy" >}}
 
 ## Código
 

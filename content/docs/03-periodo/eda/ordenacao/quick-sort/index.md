@@ -90,7 +90,7 @@ Esses trechos formam a operação de partição: ela recebe os limites do pedaç
 
 Use ▶ para executar sozinho ou ▶| para avançar um passo por vez (◀ volta). A linha do pseudocódigo que está sendo executada fica acesa. Nas barras, **laranja** é o que está sendo comparado ou trocado, **azul** é o elemento em foco (o pivô) e **verde** é o que já está no lugar certo.
 
-{{< viz algoritmo="quick" >}}
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/quick-sort/)
 
 O **i** marca o fim da região dos menores ou iguais ao pivô e o **j** varre o trecho. Quando o laço termina, o pivô é trocado para logo depois dessa região, e ali ele fica para sempre.
 

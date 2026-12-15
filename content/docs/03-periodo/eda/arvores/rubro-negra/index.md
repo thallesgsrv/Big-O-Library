@@ -297,7 +297,7 @@ A rubro-negra ficou **mais funda** (altura 3, contra 2 da AVL), e isso é espera
 
 A animação insere `30, 20, 10, 40, 50, 25, 5, 35, 8`, a **mesma entrada da animação da AVL**, para você comparar. Passe pelos três casos e observe as cores. O anel laranja marca dois vermelhos seguidos, o azul marca o avô e o tio, e o verde marca o nó recém-inserido ou o que acabou de ser corrigido. Em cada nó, a letra `V` ou `P` repete a cor, para quem não distingue bem o vermelho.
 
-{{< viz algoritmo="rubronegra" >}}
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/rubro-negra/)
 
 ## Quanto custa?
 

@@ -184,9 +184,9 @@ A fila é `"c"` e `"d"`. Estamos tratando o array de forma **circular**: nenhum 
 
 ![Quatro estados de uma fila circular de capacidade 3, com o d voltando para a posição 0](fila-circular.webp)
 
-Execute a animação abaixo e acompanhe o `head` e o `tail`. Repare no `tail` voltando para o índice `0` e, mais adiante, na fila cheia sobrescrevendo o elemento mais antigo.
+Execute a animação no vizalg e acompanhe o `head` e o `tail`. Repare no `tail` voltando para o índice `0` e, mais adiante, na fila cheia sobrescrevendo o elemento mais antigo.
 
-{{< viz algoritmo="fila" >}}
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/fila/)
 
 ### Implementação
 

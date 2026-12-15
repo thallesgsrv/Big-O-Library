@@ -175,7 +175,7 @@ Assim como no `pop`, confiro se está vazia. A diferença é que aqui só devolv
 
 Execute passo a passo e acompanhe o `topo`: ele avança no `push`, volta no `pop`, e o `peek` não muda nada. No final, repare no `pop` com a pilha vazia.
 
-{{< viz algoritmo="pilha" >}}
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/pilha/)
 
 ## Usando a pilha
 

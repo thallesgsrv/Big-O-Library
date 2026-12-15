@@ -355,6 +355,12 @@ Três perguntas que sempre aparecem:
 - **E se o nó não tiver sucessor?** No caso 3 o nó tem filho direito, então o sucessor sempre existe. Só o maior valor da árvore não tem sucessor, e ele nunca tem dois filhos.
 - **Posso usar o predecessor, o maior da subárvore esquerda?** Pode. Só que a árvore que sai é diferente, então vale deixar essa escolha clara.
 
+## Veja funcionando
+
+Veja a busca, a inserção e a remoção na árvore, um passo por vez.
+
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/abb/)
+
 ## Quanto custa?
 
 `contains`, `add` e `remove` descem por **um único caminho**, da raiz até no máximo uma folha. O número de passos é, no máximo, a **altura** \(h\) da árvore: \(O(h)\).

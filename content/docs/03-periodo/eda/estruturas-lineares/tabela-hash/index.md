@@ -259,7 +259,9 @@ public Pedido remove(int chave) {
 
 Acompanhe o `put` de cinco chaves (repare no balde 1 recebendo três), depois um `get` que acha a chave, um `get` que não acha e um `remove`. Em cada passo, só o balde calculado pelo hash é percorrido.
 
-{{< viz algoritmo="hash" >}}
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/tabela-hash/)
+
+Para ver o endereçamento aberto (sondagem linear), há também a [animação de hash aberto](https://thallesgsrv.github.io/vizalg/algoritmos/hash-aberto/).
 
 ### Quanto custa?
 

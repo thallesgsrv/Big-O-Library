@@ -26,9 +26,6 @@ Ao final você deve conseguir:
 > - grafos e a lista de adjacência;
 > - a página de [Fila](../../../03-periodo/eda/estruturas-lineares/fila/).
 
-## Visualização
-
-{{< viz algoritmo="bfs" >}}
 
 ## Código
 

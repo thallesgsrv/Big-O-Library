@@ -72,7 +72,7 @@ Para \([7, 3, 9, 1, 5, 8, 2, 6]\), primeiro dividimos até chegar em elementos s
 
 Use ▶ para executar sozinho ou ▶| para avançar um passo por vez (◀ volta). A linha do pseudocódigo que está sendo executada fica acesa. Nas barras, **laranja** é o que está sendo comparado ou trocado, **azul** é o elemento em foco (um elemento que vai ser copiado) e **verde** é o que já está no lugar certo.
 
-{{< viz algoritmo="merge" >}}
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/merge-sort/)
 
 A linha tracejada separa as duas metades que estão sendo juntas, e a linha **aux** mostra o resultado parcial do merge. Note que o merge nunca volta atrás: cada elemento é copiado uma vez por nível.
 

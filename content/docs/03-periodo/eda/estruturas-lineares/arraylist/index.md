@@ -262,6 +262,12 @@ System.out.println(lista.indexOf("c"));  // 2
 System.out.println(lista.size());        // 3
 ```
 
+## Veja funcionando
+
+Veja o `add`, o `remove` e o crescimento do vetor passo a passo.
+
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/arraylist/)
+
 ## Quanto custa?
 
 | Operação | Custo |

@@ -262,13 +262,13 @@ Regras rápidas:
 
 Todos os parâmetros (`modo`, `embaralhar`, `fixa`…), as dicas e a lista de erros de build estão no [guia de quiz](https://github.com/thallesgsrv/Big-O-Library/blob/main/docs/GUIA-QUIZ.md).
 
-**Animação de algoritmo**, para páginas de ordenação, grafos e árvores. Se o algoritmo já existe no site, basta uma linha na página:
+**Animação de algoritmo.** As animações ficam no [vizalg](https://github.com/thallesgsrv/vizalg), o site complementar. Para ligar uma página a uma animação que já existe, coloque um link comum na página:
 
 ```markdown
-{{</* viz algoritmo="merge" */>}}
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/merge-sort/)
 ```
 
-Os algoritmos disponíveis hoje são `selection`, `insertion`, `merge`, `quick`, `counting`, `radix`, `bfs`, `dfs`, `dijkstra`, `segtree`, `lazy` e `lca`. Para animar um algoritmo novo, é preciso registrá-lo em `viz.js`; o passo a passo está no [guia de animações](https://github.com/thallesgsrv/Big-O-Library/blob/main/docs/GUIA-ANIMACOES.md).
+Para criar uma animação nova, siga o passo a passo do [README do vizalg](https://github.com/thallesgsrv/vizalg#adicionar-um-algoritmo).
 
 **Imagens e arquivos** ficam na mesma pasta do `index.md` e são referenciados só pelo nome:
 
@@ -342,7 +342,7 @@ Abra **http://localhost:1313/Big-O-Library/** (o `/Big-O-Library/` no final é n
 - [ ] Todo exercício tem o gabarito dentro de `details`, que já começa fechado (e não ficou solto no texto).
 - [ ] As fórmulas usam `\( \)` ou `$$ $$` e renderizam no `hugo server` (sem cifrões soltos no texto).
 - [ ] Se há quiz: cada pergunta tem uma única `[x]` (ou várias de propósito) e uma explicação.
-- [ ] Se há animação: o nome em `viz algoritmo="..."` existe em `viz.js`.
+- [ ] Se há animação: o link aponta para uma página que existe no vizalg.
 - [ ] Olhei a página no `hugo server`, no computador e no celular.
 
 ## Licença e conduta

@@ -46,7 +46,7 @@ Note que não fazemos trocas aos pares. Os elementos maiores que a chave **desli
 
 Use ▶ para executar sozinho ou ▶| para avançar um passo por vez (◀ volta). A linha do pseudocódigo que está sendo executada fica acesa. Nas barras, **laranja** é o que está sendo comparado ou trocado, **azul** é o elemento em foco (a chave) e **verde** é o que já está no lugar certo.
 
-{{< viz algoritmo="insertion" >}}
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/insertion-sort/)
 
 Veja o "buraco" aberto quando a chave sai do vetor: os maiores deslizam uma casa para a direita até a chave poder cair no lugar certo. Quanto mais ordenado o vetor, menos deslocamentos.
 

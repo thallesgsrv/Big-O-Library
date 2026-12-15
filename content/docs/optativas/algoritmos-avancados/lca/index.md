@@ -25,11 +25,6 @@ Ao final você deve conseguir:
 > - árvores e profundidade de um nó;
 > - a página de [DFS](../dfs/).
 
-## Visualização
-
-Consulta `LCA(H, J)`. A tabela mostra `up[k][v]` (o ancestral `2^k` níveis acima) e o número sob cada nó é a profundidade. Em azul está `u`, em laranja `v` e em verde o resultado.
-
-{{< viz algoritmo="lca" >}}
 
 ## Código
 

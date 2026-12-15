@@ -138,6 +138,12 @@ public boolean remove(int valor) {
 
 Em Java, o nó removido deixa de ser alcançável e o coletor de lixo cuida dele. Em linguagens como C, seria preciso liberar a memória manualmente.
 
+## Veja funcionando
+
+Veja os ponteiros sendo religados a cada inserção e remoção.
+
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/lista-encadeada/)
+
 ## Análise de custo
 
 | Operação | Lista encadeada | Array |

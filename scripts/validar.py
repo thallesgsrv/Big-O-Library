@@ -13,7 +13,6 @@ O que confere (as regras estão em content/contribuir.md):
   - weight inteiro e sem repetição entre páginas irmãs (mesmo nível da mesma pasta)
   - date válida e que não esteja no futuro (o Hugo não publica páginas com data futura)
   - descrição curta (aviso acima de 120 caracteres; o guia sugere ~90)
-  - {{< viz algoritmo="..." >}} só com algoritmos que existem em assets/viz/viz.js
   - data/disciplinas.yaml: ids únicos, pré-requisitos e co-requisitos que existem, sem ciclos, nó sem pasta com nome e período
   - data/conselho.yaml: foto existe em static/images/conselho/
   - baseadoEm aponta para alguém que está no Conselho
@@ -90,12 +89,6 @@ def to_date(v):
     return None
 
 
-def algoritmos_registrados() -> set[str]:
-    js = (TEMA / "assets" / "viz" / "viz.js").read_text(encoding="utf-8")
-    bloco = js[js.index("const ALGOS = {"):js.index("function mount")]
-    return set(re.findall(r"^    ([a-z]+): \{", bloco, re.M))
-
-
 def conselho() -> tuple[set[str], list[dict]]:
     dados = yaml.safe_load((RAIZ / "data" / "conselho.yaml").read_text(encoding="utf-8")) or {}
     profs = dados.get("professores") or []
@@ -112,7 +105,6 @@ def conselho() -> tuple[set[str], list[dict]]:
 def validar_paginas() -> None:
     hoje = dt.date.today()
     ids_conselho, _ = conselho()
-    viz_ok = algoritmos_registrados()
     por_pasta: dict[Path, list[tuple[Path, int]]] = defaultdict(list)
     n = 0
 
@@ -159,9 +151,6 @@ def validar_paginas() -> None:
             if str(b).lower() not in ids_conselho:
                 erro(onde, f"`baseadoEm`: '{b}' não está em data/conselho.yaml (pelo id ou github)")
 
-        for m in re.finditer(r"\{\{<\s*viz\s+algoritmo=\"([^\"]+)\"", corpo):
-            if m.group(1) not in viz_ok:
-                erro(onde, f"viz: algoritmo '{m.group(1)}' não existe em viz.js (existem: {', '.join(sorted(viz_ok))})")
 
     for pasta, itens in por_pasta.items():
         vistos: dict[int, Path] = {}

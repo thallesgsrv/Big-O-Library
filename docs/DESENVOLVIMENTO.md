@@ -81,19 +81,17 @@ data/disciplinas.yaml              disciplinas e pré-requisitos do mapa (com ou
 data/extras.yaml                   seções fora dos períodos (optativas e guias) e seus selos
 data/conselho.yaml                 Conselho dos Sábios
 data/graficador.yaml               exemplos do graficador de funções
-docs/                              guias para quem desenvolve: este arquivo, animações, quiz e pedagógico
+docs/                              guias para quem desenvolve: este arquivo, quiz e pedagógico
 themes/big-o-library/              tema do site (veja o README dentro da pasta)
 themes/big-o-library/layouts/      templates do site (páginas, cards, parciais bo-*)
 themes/big-o-library/assets/css/   estilo: variables.css, Tailwind compilado e projeto/ (CSS próprio, veja o README da pasta)
-themes/big-o-library/assets/viz/   motor das animações de algoritmos (viz.js / viz.css)
 themes/big-o-library/archetypes/   modelo para novas disciplinas
-scripts/                           validar.py, a11y.js, deploy.sh, importar_ppc.py, baixar_fontes.py, baixar_vendor.py, coauthor.sh e tests/ (testes das animações)
+scripts/                           validar.py, a11y.js, deploy.sh, importar_ppc.py, baixar_fontes.py, baixar_vendor.py, coauthor.sh e tests/
 package.json                       ferramentas de manutenção (CSS, testes, lint, a11y); contribuir não precisa de Node
 hugo.yaml                          configuração do Hugo
 .github/                           CONTRIBUTING, código de conduta, configuração dos links (lychee/), regras do markdownlint e workflows do CI
 ```
 
-Para criar uma animação de algoritmo, veja o [guia de animações](GUIA-ANIMACOES.md).
 Para colocar um quiz interativo em qualquer página, veja o [guia de quiz](GUIA-QUIZ.md).
 Para escrever ou reescrever um material, veja o [guia pedagógico](GUIA-PEDAGOGICO.md).
 
@@ -103,9 +101,9 @@ O CI roda tudo isto a cada Pull Request. Dá para rodar localmente antes de envi
 
 | Comando | O que confere |
 |---|---|
-| `python3 scripts/validar.py` | front matter (título, peso, descrição, autores, data), pesos repetidos, datas no futuro, algoritmos de animação inexistentes, pré-requisitos e ciclos no mapa, fotos do Conselho |
+| `python3 scripts/validar.py` | front matter (título, peso, descrição, autores, data), pesos repetidos, datas no futuro, pré-requisitos e ciclos no mapa, fotos do Conselho |
 | `npm run lint:md` | defeitos de renderização no Markdown: cabeçalho sem espaço, tabela com colunas erradas, link vazio, imagem sem texto alternativo |
-| `npm test` | animações: cada algoritmo termina certo (vetor ordenado, distâncias corretas...) |
+| `npm test` | testes do avaliador de expressões do graficador |
 | `npm run build:css` | recompila o CSS do tema; o CI falha se o `main.css` commitado estiver defasado |
 | `npm run a11y` | auditoria de acessibilidade (axe-core) em todas as páginas, nos temas claro e escuro. Precisa do site compilado com `hugo --baseURL / -d public-check` e de `CHROME_PATH` apontando para um Chrome/Chromium |
 

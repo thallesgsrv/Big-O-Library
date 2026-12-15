@@ -71,7 +71,7 @@ Percorrer de trás para frente é o que garante a estabilidade: de dois elemento
 
 Use ▶ para executar sozinho ou ▶| para avançar um passo por vez (◀ volta). A linha do pseudocódigo que está sendo executada fica acesa. Nas barras, **laranja** é o que está sendo comparado ou trocado, **azul** é o elemento em foco (o elemento lido) e **verde** é o que já está no lugar certo.
 
-{{< viz algoritmo="counting" >}}
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/counting-sort/)
 
 Repare que em nenhum momento dois elementos do vetor são comparados. As linhas **cont** e **saída** fazem todo o trabalho.
 

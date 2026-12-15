@@ -42,7 +42,7 @@ Quando `esq` passa de `dir`, não sobrou candidato e o alvo não está no array.
 
 Aqui procuramos o 23 em \([2, 5, 8, 12, 16, 23, 38, 56, 72, 91]\). As barras apagadas são as posições já descartadas. A busca linear precisaria olhar 6 elementos, e a binária olha só 3.
 
-{{< viz algoritmo="binary" >}}
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/busca-binaria/)
 
 ## Implementação
 

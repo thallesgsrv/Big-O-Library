@@ -48,7 +48,7 @@ A operação central é o `afunda`. Se só a raiz está fora do lugar, afundá-l
 
 A fase de **construção** chama `afunda` de baixo para cima, começando pelo último pai. Depois vem a **extração**. Os rótulos `pai`, `esq` e `dir` mostram quem está sendo comparado. Repare que a parte já ordenada (verde) cresce a partir do fim do array, enquanto o heap, na região sem apagar, encolhe.
 
-{{< viz algoritmo="heap" >}}
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/heap-sort/)
 
 ## Implementação
 

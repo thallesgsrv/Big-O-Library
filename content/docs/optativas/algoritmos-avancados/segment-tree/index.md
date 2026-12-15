@@ -25,11 +25,6 @@ Ao final você deve conseguir:
 > - arrays e recursão;
 > - a página de [Análise assintótica](../../../03-periodo/eda/analise-de-algoritmos/analise-assintotica/).
 
-## Visualização
-
-Vetor `[5, 3, 8, 6, 2, 7, 4, 1]`. A animação monta a árvore, consulta `soma[2,6]`, muda `a[3]` para 10 e consulta de novo. Em azul está o nó visitado, em verde os blocos que entram na resposta e em laranja os nós alterados.
-
-{{< viz algoritmo="segtree" >}}
 
 ## Código
 

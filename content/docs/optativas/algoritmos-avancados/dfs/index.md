@@ -26,9 +26,6 @@ Ao final você deve conseguir:
 > - a página de [Pilha](../../../03-periodo/eda/estruturas-lineares/pilha/);
 > - recursão.
 
-## Visualização
-
-{{< viz algoritmo="dfs" >}}
 
 ## Código
 

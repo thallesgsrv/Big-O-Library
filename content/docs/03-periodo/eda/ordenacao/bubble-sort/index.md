@@ -47,7 +47,7 @@ A barra `|` separa a parte final, que já está no lugar definitivo. Na rodada 4
 
 Use ▶ para executar sozinho ou ▶| para avançar um passo por vez. **Laranja** são os dois vizinhos sendo trocados, **azul** é um par que já estava em ordem e **verde** é o que já chegou ao lugar certo.
 
-{{< viz algoritmo="bubble" >}}
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/bubble-sort/)
 
 Repare que, na animação, os elementos pequenos só andam uma casa para a esquerda por rodada, enquanto os grandes podem andar muito para a direita. Esse comportamento assimétrico é uma característica conhecida do bubble sort.
 

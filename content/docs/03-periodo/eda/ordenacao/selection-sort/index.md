@@ -44,7 +44,7 @@ Na rodada 3 o menor já estava no lugar, então a troca não mudou nada. Depois 
 
 Use ▶ para executar sozinho ou ▶| para avançar um passo por vez (◀ volta). A linha do pseudocódigo que está sendo executada fica acesa. Nas barras, **laranja** é o que está sendo comparado ou trocado, **azul** é o elemento em foco (o menor encontrado até agora) e **verde** é o que já está no lugar certo.
 
-{{< viz algoritmo="selection" >}}
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/selection-sort/)
 
 Repare no contador de comparações: ele termina em 10 mesmo que o vetor já viesse ordenado. Tente prever, antes de apertar ▶|, qual vai ser o próximo "menor".
 

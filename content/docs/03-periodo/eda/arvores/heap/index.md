@@ -263,6 +263,12 @@ Na biblioteca do Java, a fila de prioridade é a `PriorityQueue`, implementada c
 PriorityQueue<Integer> fila = new PriorityQueue<>(Collections.reverseOrder());
 ```
 
+## Veja funcionando
+
+Veja o `sobe` e o `afunda` acontecendo na árvore e no array.
+
+[Abrir a animação no vizalg →](https://thallesgsrv.github.io/vizalg/algoritmos/heap/)
+
 ## Quanto custa?
 
 | Operação | Custo |
